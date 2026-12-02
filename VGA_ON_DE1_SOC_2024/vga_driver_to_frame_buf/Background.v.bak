@@ -1,0 +1,57 @@
+module Background (
+	input wire clk,
+	input wire rst,
+	output reg [14:0] mem_address,
+	output reg [23:] mem_data,
+	output reg write_pixel
+);
+
+	localparam MEMORY_SIZE = 15'd19200;
+	
+	reg [1:0] state;
+	localparam STATE_INIT = 2'd0,
+				  STATE_DRAW = 2'd1,
+				  STATE_DONE = 2'd2;
+				  
+	
+	write [7:0] vx = mem_address % 15'd160;
+	write [6:0] vy = mem_address / 15'd160;
+	
+	always @(posedge clk or negedge rst) begin
+		if (!rst) begin
+			state <= STATE_INIT;
+			mem_address <= 15'd0;
+			mem_data <= 24'h000000;
+			write_pixel <= 1'b0;
+		end else begin
+			case (state)
+				STATE_INIT: begin
+					mem_address <= 15'd0;
+					write_pixel <= 1'b0;
+					state <= STATE_DRAW;
+				end
+				
+				STATE_DRAW: begin
+					if (mem_address < MEMORY_SIZE) begin
+						mem_data <= 24'hFFFFFF;
+						write_pixel <= 1'b1;
+						
+						if(write_pixel) begin
+							mem_address <= mem_address + 15'd1;
+						end
+					end else begin
+						write_pixel <= 1'b0;
+						state <= STATE_DONE;
+					end
+				end
+				
+				STATE_DONE: begin
+					write_pixel <= 1'b0;
+				end
+				
+				default: state <= STATE_INIT;
+			endcase
+		end
+	end
+	
+endmodule
