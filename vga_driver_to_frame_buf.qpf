@@ -19,13 +19,14 @@
 #
 # Quartus Prime
 # Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-# Date created = 14:20:22  November 15, 2026
+# Date created = 13:52:38  October 31, 2024
 #
 # -------------------------------------------------------------------------- #
 
 QUARTUS_VERSION = "23.1"
-DATE = "14:20:22  November 15, 2026"
+DATE = "13:52:38  October 31, 2024"
 
 # Revisions
 
 PROJECT_REVISION = "vga_driver_to_frame_buf"
+PROJECT_REVISION = "vga_driver_memory_double_buf"
