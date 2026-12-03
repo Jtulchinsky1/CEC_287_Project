@@ -1,5 +1,5 @@
 Assembler report for vga_driver_to_frame_buf
-Wed Dec  2 20:42:26 2026
+Wed Dec  2 20:57:49 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -38,7 +38,7 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Wed Dec  2 20:42:26 2026 ;
+; Assembler Status      ; Successful - Wed Dec  2 20:57:49 2026 ;
 ; Revision Name         ; vga_driver_to_frame_buf               ;
 ; Top-level Entity Name ; vga_driver_to_frame_buf               ;
 ; Family                ; Cyclone V                             ;
@@ -67,8 +67,8 @@ https://fpgasoftware.intel.com/eula.
 +----------------+---------------------------------------------------------------------------------------------------------------------------+
 ; Option         ; Setting                                                                                                                   ;
 +----------------+---------------------------------------------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x06706613                                                                                                                ;
-; Checksum       ; 0x06706613                                                                                                                ;
+; JTAG usercode  ; 0x0676ADED                                                                                                                ;
+; Checksum       ; 0x0676ADED                                                                                                                ;
 +----------------+---------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -78,12 +78,12 @@ https://fpgasoftware.intel.com/eula.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Wed Dec  2 20:42:21 2026
+    Info: Processing started: Wed Dec  2 20:57:44 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
     Info: Peak virtual memory: 5252 megabytes
-    Info: Processing ended: Wed Dec  2 20:42:26 2026
+    Info: Processing ended: Wed Dec  2 20:57:49 2026
     Info: Elapsed time: 00:00:05
     Info: Total CPU time (on all processors): 00:00:05
 

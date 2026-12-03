@@ -223,55 +223,45 @@ movement_fsm movement(
 );
 
 // =========================================================================
-// SCENE PROGRESSION COUNTER (0 -> 1 -> 2 -> 0 as Mario exits right edge)
+// 8-SCENE WORLD 1-1 PROGRESSION (0..7)
 // =========================================================================
-reg [1:0] scene_idx;
+reg [2:0] scene_idx;
 always @(posedge clk or negedge rst) begin
 	if (!rst)
-		scene_idx <= 2'd0;
-	else if (next_scene) begin
-		if (scene_idx == 2'd2)
-			scene_idx <= 2'd0;
-		else
-			scene_idx <= scene_idx + 2'd1;
-	end
+		scene_idx <= 3'd0;
+	else if (next_scene)
+		scene_idx <= scene_idx + 3'd1; // Wraps naturally 0 -> 1 -> ... -> 7 -> 0
 end
 
 // =========================================================================
-// VIRTUAL COORDINATES (160x120) & SCENES
+// VIRTUAL COORDINATES (160x120) & SCENES 1..8
 // =========================================================================
 reg [7:0] vx;
 reg [6:0] vy;
 
-wire [23:0] scene1_color;
-wire [23:0] scene2_color;
-wire [23:0] scene3_color;
+wire [23:0] scene1_color, scene2_color, scene3_color, scene4_color;
+wire [23:0] scene5_color, scene6_color, scene7_color, scene8_color;
 
-scene1 u_scene1 (
-	.vx(vx),
-	.vy(vy),
-	.color(scene1_color)
-);
-
-scene2 u_scene2 (
-	.vx(vx),
-	.vy(vy),
-	.color(scene2_color)
-);
-
-scene3 u_scene3 (
-	.vx(vx),
-	.vy(vy),
-	.color(scene3_color)
-);
+scene1 u_scene1 (.vx(vx), .vy(vy), .color(scene1_color));
+scene2 u_scene2 (.vx(vx), .vy(vy), .color(scene2_color));
+scene3 u_scene3 (.vx(vx), .vy(vy), .color(scene3_color));
+scene4 u_scene4 (.vx(vx), .vy(vy), .color(scene4_color));
+scene5 u_scene5 (.vx(vx), .vy(vy), .color(scene5_color));
+scene6 u_scene6 (.vx(vx), .vy(vy), .color(scene6_color));
+scene7 u_scene7 (.vx(vx), .vy(vy), .color(scene7_color));
+scene8 u_scene8 (.vx(vx), .vy(vy), .color(scene8_color));
 
 reg [23:0] scene_rgb;
 always @(*) begin
 	case (scene_idx)
-		2'd0: scene_rgb = scene1_color;
-		2'd1: scene_rgb = scene2_color;
-		2'd2: scene_rgb = scene3_color;
-		default: scene_rgb = scene1_color;
+		3'd0: scene_rgb = scene1_color;
+		3'd1: scene_rgb = scene2_color;
+		3'd2: scene_rgb = scene3_color;
+		3'd3: scene_rgb = scene4_color;
+		3'd4: scene_rgb = scene5_color;
+		3'd5: scene_rgb = scene6_color;
+		3'd6: scene_rgb = scene7_color;
+		3'd7: scene_rgb = scene8_color;
 	endcase
 end
 
@@ -371,7 +361,7 @@ always @(posedge clk or negedge rst) begin
 	end
 end
 
-// Show current scene index on LEDR[9:8] and write address on LEDR[7:0]
-assign LEDR = {scene_idx, the_vga_draw_frame_write_mem_address[7:0]};
+// LEDR[9:7] shows current scene (0..7), LEDR[6:0] shows write address bits
+assign LEDR = {scene_idx, the_vga_draw_frame_write_mem_address[6:0]};
 
 endmodule
