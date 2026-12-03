@@ -1,0 +1,7 @@
+
+State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S
+Name S.LEFT S.RIGHT S.IDLE S.START 
+S.START 0 0 0 0 
+S.IDLE 0 0 1 1 
+S.RIGHT 0 1 0 1 
+S.LEFT 1 0 0 1 
