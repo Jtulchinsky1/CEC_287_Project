@@ -1,5 +1,5 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Wed Dec  2 20:28:02 2026
+Wed Dec  2 20:39:37 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -109,13 +109,13 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Wed Dec  2 20:28:02 2026          ;
+; Analysis & Synthesis Status     ; Successful - Wed Dec  2 20:39:37 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 180                                            ;
+; Total registers                 ; 157                                            ;
 ; Total pins                      ; 82                                             ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 2,359,296                                      ;
@@ -232,7 +232,9 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 1            ; 100.0%      ;
 ;     Processor 2            ;   0.0%      ;
 ;     Processor 3            ;   0.0%      ;
-;     Processors 4-16        ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processors 6-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -271,16 +273,16 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 462            ;
+; Estimate of Logic utilization (ALMs needed) ; 456            ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 744            ;
-;     -- 7 input functions                    ; 2              ;
-;     -- 6 input functions                    ; 170            ;
-;     -- 5 input functions                    ; 132            ;
-;     -- 4 input functions                    ; 92             ;
-;     -- <=3 input functions                  ; 348            ;
+; Combinational ALUT usage for logic          ; 728            ;
+;     -- 7 input functions                    ; 4              ;
+;     -- 6 input functions                    ; 173            ;
+;     -- 5 input functions                    ; 122            ;
+;     -- 4 input functions                    ; 93             ;
+;     -- <=3 input functions                  ; 336            ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 180            ;
+; Dedicated logic registers                   ; 157            ;
 ;                                             ;                ;
 ; I/O pins                                    ; 82             ;
 ; Total MLAB memory bits                      ; 0              ;
@@ -289,9 +291,9 @@ https://fpgasoftware.intel.com/eula.
 ; Total DSP Blocks                            ; 0              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 468            ;
-; Total fan-out                               ; 8652           ;
-; Average fan-out                             ; 6.29           ;
+; Maximum fan-out                             ; 445            ;
+; Total fan-out                               ; 8526           ;
+; Average fan-out                             ; 6.38           ;
 +---------------------------------------------+----------------+
 
 
@@ -300,16 +302,13 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
 ; Compilation Hierarchy Node                   ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                                          ; Entity Name             ; Library Name ;
 +----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
-; |vga_driver_to_frame_buf                     ; 744 (172)           ; 180 (52)                  ; 2359296           ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
-;    |debounce_switches:db|                    ; 34 (0)              ; 27 (0)                    ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|debounce_switches:db                                                                                                                                ; debounce_switches       ; work         ;
-;       |debounce:db0|                         ; 17 (17)             ; 14 (14)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0                                                                                                                   ; debounce                ; work         ;
-;       |debounce:db1|                         ; 17 (17)             ; 13 (13)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1                                                                                                                   ; debounce                ; work         ;
+; |vga_driver_to_frame_buf                     ; 728 (174)           ; 157 (54)                  ; 2359296           ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
 ;    |mario_sprite_rom_inline:u_mario_rom|     ; 21 (21)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom                                                                                                                 ; mario_sprite_rom_inline ; work         ;
-;    |movement_fsm:movement|                   ; 21 (21)             ; 13 (13)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement                                                                                                                               ; movement_fsm            ; work         ;
-;    |scene1:u_scene1|                         ; 81 (81)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene1:u_scene1                                                                                                                                     ; scene1                  ; work         ;
-;    |scene2:u_scene2|                         ; 56 (56)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene2:u_scene2                                                                                                                                     ; scene2                  ; work         ;
-;    |scene3:u_scene3|                         ; 51 (51)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene3:u_scene3                                                                                                                                     ; scene3                  ; work         ;
-;    |vga_frame_driver:my_frame_driver|        ; 308 (221)           ; 88 (61)                   ; 2359296           ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver                                                                                                                    ; vga_frame_driver        ; work         ;
+;    |movement_fsm:movement|                   ; 36 (36)             ; 14 (14)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement                                                                                                                               ; movement_fsm            ; work         ;
+;    |scene1:u_scene1|                         ; 80 (80)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene1:u_scene1                                                                                                                                     ; scene1                  ; work         ;
+;    |scene2:u_scene2|                         ; 54 (54)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene2:u_scene2                                                                                                                                     ; scene2                  ; work         ;
+;    |scene3:u_scene3|                         ; 55 (55)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene3:u_scene3                                                                                                                                     ; scene3                  ; work         ;
+;    |vga_frame_driver:my_frame_driver|        ; 308 (221)           ; 89 (62)                   ; 2359296           ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver                                                                                                                    ; vga_frame_driver        ; work         ;
 ;       |vga_driver:the_vga|                   ; 39 (39)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_driver:the_vga                                                                                                 ; vga_driver              ; work         ;
 ;       |vga_frame:the_vga_draw_frame|         ; 32 (0)              ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame                                                                                       ; vga_frame               ; work         ;
 ;          |altsyncram:altsyncram_component|   ; 32 (0)              ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component                                                       ; altsyncram              ; work         ;
@@ -677,206 +676,217 @@ Encoding Type:  One-Hot
 +--------------+---------+--------------+--------+-------------+-------+---------+
 
 
-+---------------------------------------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                                                            ;
-+-------------------------------------------------------+-------------------------------------------------------+
-; Register name                                         ; Reason for Removal                                    ;
-+-------------------------------------------------------+-------------------------------------------------------+
-; the_vga_draw_frame_write_mem_data[1,8,16,17]          ; Merged with the_vga_draw_frame_write_mem_data[0]      ;
-; the_vga_draw_frame_write_mem_data[2]                  ; Merged with the_vga_draw_frame_write_mem_data[10]     ;
-; the_vga_draw_frame_write_mem_data[0]                  ; Stuck at GND due to stuck port data_in                ;
-; debounce_switches:db|debounce:db19|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S.ZERO             ; Lost fanout                                           ;
-; movement_fsm:movement|S~8                             ; Lost fanout                                           ;
-; movement_fsm:movement|S~9                             ; Lost fanout                                           ;
-; movement_fsm:movement|S~10                            ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|S~4                  ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|S~5                  ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|S~8                  ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|S~9                  ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|S~10                 ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|S~11                 ; Lost fanout                                           ;
-; Background:bg_inst|state~6                            ; Lost fanout                                           ;
-; Background:bg_inst|state~7                            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S~4                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S~5                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S~6                ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db1|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db1|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db1|S~6                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db0|S~4                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db0|S~5                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db0|S~6                 ; Lost fanout                                           ;
-; Background:bg_inst|mem_address[8..14]                 ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|count[0..7]        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|count[0..7]         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|count[0..7]         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|count[0..7]         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|count[0..7]         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|count[0..7]         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|count[0..7]         ; Lost fanout                                           ;
-; Background:bg_inst|mem_address[0..7]                  ; Lost fanout                                           ;
-; vga_frame_driver:my_frame_driver|wr_id.MEM_INIT_WRITE ; Lost fanout                                           ;
-; Background:bg_inst|state.STATE_SETUP                  ; Lost fanout                                           ;
-; Background:bg_inst|state.STATE_PULSE                  ; Lost fanout                                           ;
-; Background:bg_inst|state.STATE_HOLD                   ; Lost fanout                                           ;
-; Background:bg_inst|state.STATE_DONE                   ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db19|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db18|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db17|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db16|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db15|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db14|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db13|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db12|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db11|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S.START            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S.ONE              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S.MAYBE_ONE        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S.ZERO             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S.MAYBE_ZERO       ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db10|S.ERROR            ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S.START             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S.ONE               ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S.MAYBE_ONE         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S.ZERO              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S.MAYBE_ZERO        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db7|S.ERROR             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S.START             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S.ONE               ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S.MAYBE_ONE         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S.ZERO              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S.MAYBE_ZERO        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db6|S.ERROR             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S.START             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S.ONE               ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S.MAYBE_ONE         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S.ZERO              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S.MAYBE_ZERO        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db5|S.ERROR             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S.START             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S.ONE               ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S.MAYBE_ONE         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S.ZERO              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S.MAYBE_ZERO        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db4|S.ERROR             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S.START             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S.ONE               ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S.MAYBE_ONE         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S.ZERO              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S.MAYBE_ZERO        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db3|S.ERROR             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S.START             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S.ONE               ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S.MAYBE_ONE         ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S.ZERO              ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S.MAYBE_ZERO        ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db2|S.ERROR             ; Lost fanout                                           ;
-; debounce_switches:db|debounce:db1|S.START             ; Merged with debounce_switches:db|debounce:db0|S.START ;
-; vga_frame_driver:my_frame_driver|S.START              ; Merged with debounce_switches:db|debounce:db0|S.START ;
-; wr_state.WR_HOLD                                      ; Merged with the_vga_draw_frame_write_a_pixel          ;
-; debounce_switches:db|debounce:db1|S.ERROR             ; Merged with debounce_switches:db|debounce:db0|S.ERROR ;
-; vga_frame_driver:my_frame_driver|S.ERROR              ; Merged with debounce_switches:db|debounce:db0|S.ERROR ;
-; debounce_switches:db|debounce:db0|S.ERROR             ; Stuck at GND due to stuck port data_in                ;
-; Total Number of Removed Registers = 321               ;                                                       ;
-+-------------------------------------------------------+-------------------------------------------------------+
++-----------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                        ;
++-------------------------------------------------------+---------------------------------------------------+
+; Register name                                         ; Reason for Removal                                ;
++-------------------------------------------------------+---------------------------------------------------+
+; the_vga_draw_frame_write_mem_data[1,8,16,17]          ; Merged with the_vga_draw_frame_write_mem_data[0]  ;
+; the_vga_draw_frame_write_mem_data[2]                  ; Merged with the_vga_draw_frame_write_mem_data[10] ;
+; the_vga_draw_frame_write_mem_data[0]                  ; Stuck at GND due to stuck port data_in            ;
+; movement_fsm:movement|mario_x[0]                      ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S.ZERO             ; Lost fanout                                       ;
+; movement_fsm:movement|S~8                             ; Lost fanout                                       ;
+; movement_fsm:movement|S~9                             ; Lost fanout                                       ;
+; movement_fsm:movement|S~10                            ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|S~4                  ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|S~5                  ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|S~8                  ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|S~9                  ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|S~10                 ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|S~11                 ; Lost fanout                                       ;
+; Background:bg_inst|state~6                            ; Lost fanout                                       ;
+; Background:bg_inst|state~7                            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S~4                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S~5                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S~6                ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S~6                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S~4                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S~5                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S~6                 ; Lost fanout                                       ;
+; Background:bg_inst|mem_address[8..14]                 ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|count[0..7]        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|count[0..7]         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|count[0..7]         ; Lost fanout                                       ;
+; Background:bg_inst|mem_address[0..7]                  ; Lost fanout                                       ;
+; vga_frame_driver:my_frame_driver|wr_id.MEM_INIT_WRITE ; Lost fanout                                       ;
+; Background:bg_inst|state.STATE_SETUP                  ; Lost fanout                                       ;
+; Background:bg_inst|state.STATE_PULSE                  ; Lost fanout                                       ;
+; Background:bg_inst|state.STATE_HOLD                   ; Lost fanout                                       ;
+; Background:bg_inst|state.STATE_DONE                   ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db19|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db18|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db17|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db16|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db15|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db14|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db13|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db12|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db11|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S.START            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S.ONE              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S.MAYBE_ONE        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S.ZERO             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S.MAYBE_ZERO       ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db10|S.ERROR            ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db7|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db6|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db5|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db4|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db3|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db2|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db1|S.ERROR             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S.START             ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S.ONE               ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S.MAYBE_ONE         ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S.ZERO              ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S.MAYBE_ZERO        ; Lost fanout                                       ;
+; debounce_switches:db|debounce:db0|S.ERROR             ; Lost fanout                                       ;
+; wr_state.WR_HOLD                                      ; Merged with the_vga_draw_frame_write_a_pixel      ;
+; vga_frame_driver:my_frame_driver|S.ERROR              ; Stuck at GND due to stuck port data_in            ;
+; Total Number of Removed Registers = 346               ;                                                   ;
++-------------------------------------------------------+---------------------------------------------------+
 
 
 +-----------------------------------------------------------------------------------------------------------------------------------------------+
@@ -955,14 +965,22 @@ Encoding Type:  One-Hot
 ; debounce_switches:db|debounce:db2|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ERROR                                  ;
 ; debounce_switches:db|debounce:db2|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ZERO                                   ;
 ; debounce_switches:db|debounce:db2|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ONE                                    ;
+; debounce_switches:db|debounce:db1|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.ERROR                                  ;
+; debounce_switches:db|debounce:db1|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.ZERO                                   ;
+; debounce_switches:db|debounce:db1|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.ONE                                    ;
+; debounce_switches:db|debounce:db0|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.ERROR                                  ;
+; debounce_switches:db|debounce:db0|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.ZERO                                   ;
+; debounce_switches:db|debounce:db0|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.ONE                                    ;
 ; debounce_switches:db|debounce:db11|count[1] ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.START                                 ;
-; debounce_switches:db|debounce:db10|count[0] ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.START                                 ;
+; debounce_switches:db|debounce:db10|count[1] ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.START                                 ;
 ; debounce_switches:db|debounce:db7|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.START                                  ;
-; debounce_switches:db|debounce:db6|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.START                                  ;
-; debounce_switches:db|debounce:db5|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.START                                  ;
+; debounce_switches:db|debounce:db6|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.START                                  ;
+; debounce_switches:db|debounce:db5|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.START                                  ;
 ; debounce_switches:db|debounce:db4|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.START                                  ;
 ; debounce_switches:db|debounce:db3|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.START                                  ;
 ; debounce_switches:db|debounce:db2|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.START                                  ;
+; debounce_switches:db|debounce:db1|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.START                                  ;
+; debounce_switches:db|debounce:db0|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.START                                  ;
 +---------------------------------------------+--------------------+----------------------------------------------------------------------------+
 
 
@@ -971,10 +989,10 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 180   ;
-; Number of registers using Synchronous Clear  ; 68    ;
+; Total registers                              ; 157   ;
+; Number of registers using Synchronous Clear  ; 52    ;
 ; Number of registers using Synchronous Load   ; 17    ;
-; Number of registers using Asynchronous Clear ; 157   ;
+; Number of registers using Asynchronous Clear ; 136   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
 ; Number of registers using Clock Enable       ; 137   ;
 ; Number of registers using Preset             ; 0     ;
@@ -986,11 +1004,8 @@ Encoding Type:  One-Hot
 +----------------------------------------+---------+
 ; Inverted Register                      ; Fan out ;
 +----------------------------------------+---------+
-; movement_fsm:movement|mario_x[5]       ; 5       ;
-; movement_fsm:movement|mario_x[3]       ; 3       ;
-; movement_fsm:movement|mario_x[4]       ; 3       ;
-; movement_fsm:movement|mario_x[2]       ; 3       ;
-; Total number of inverted registers = 4 ;         ;
+; movement_fsm:movement|mario_x[4]       ; 7       ;
+; Total number of inverted registers = 1 ;         ;
 +----------------------------------------+---------+
 
 
@@ -1000,30 +1015,29 @@ Encoding Type:  One-Hot
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                                                               ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 ; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|read_buf_mem_address[11]                                                                                                       ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[0]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[0]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|count[0]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[7]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[4]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[5]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[7]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[7]                                                                                                                     ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[1]                                                                                                                                ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[4]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[0]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[3]                                                                                                                      ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[6]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[3]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|count[5]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[2]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[3]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[7]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[2]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[2]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[7]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[1]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[7]                                                                                                                      ;
 ; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|count[2]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[2]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[4]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|count[5]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[4]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[3]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|count[6]                                                                                                                      ;
 ; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|count[4]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[7]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[7]                                                                                                                      ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[2]                                                                                                                                ;
-; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2|l2_w13_n0_mux_dataout ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[1]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[0]                                                                                                                      ;
+; 6:1                ; 7 bits    ; 28 LEs        ; 21 LEs               ; 7 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[3]                                                                                                                                ;
+; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2|l2_w23_n0_mux_dataout ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                           ;
 ; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                           ;
-; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_B[6]                                                                                                                       ;
+; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_B[0]                                                                                                                       ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -1655,14 +1669,14 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+-------+----------+-----------------------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "movement_fsm:movement"                                                                                         ;
-+------------+--------+----------+----------------------------------------------------------------------------------------------------------+
-; Port       ; Type   ; Severity ; Details                                                                                                  ;
-+------------+--------+----------+----------------------------------------------------------------------------------------------------------+
-; mario_x[0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                      ;
-; frame      ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
-+------------+--------+----------+----------------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "movement_fsm:movement"                                                                    ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; mario_x[0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; frame      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -1713,15 +1727,15 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------+--------+----------+-------------------------------------------------------------------------------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "debounce_switches:db"                                                                                                                                 ;
-+-------------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
-; Port        ; Type   ; Severity ; Details                                                                                                                                        ;
-+-------------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
-; SW          ; Input  ; Warning  ; Input port expression (10 bits) is smaller than the input port (18 bits) it drives.  Extra input bit(s) "SW[17..10]" will be connected to GND. ;
-; SW_db       ; Output ; Warning  ; Output or bidir port (18 bits) is wider than the port expression (10 bits) it drives; bit(s) "SW_db[17..10]" have no fanouts                   ;
-; SW_db[9..2] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                            ;
-+-------------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "debounce_switches:db"                                                                                                                           ;
++-------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                                                                                        ;
++-------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+; SW    ; Input  ; Warning  ; Input port expression (10 bits) is smaller than the input port (18 bits) it drives.  Extra input bit(s) "SW[17..10]" will be connected to GND. ;
+; SW_db ; Output ; Warning  ; Output or bidir port (18 bits) is wider than the port expression (10 bits) it drives; bit(s) "SW_db[17..10]" have no fanouts                   ;
+; SW_db ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                            ;
++-------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------+
@@ -1729,30 +1743,29 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 180                         ;
-;     CLR               ; 19                          ;
-;     CLR SCLR          ; 16                          ;
+; arriav_ff             ; 157                         ;
+;     CLR               ; 12                          ;
 ;     CLR SLD           ; 2                           ;
-;     ENA               ; 17                          ;
-;     ENA CLR           ; 53                          ;
+;     ENA               ; 15                          ;
+;     ENA CLR           ; 55                          ;
 ;     ENA CLR SCLR      ; 52                          ;
 ;     ENA CLR SLD       ; 15                          ;
 ;     plain             ; 6                           ;
-; arriav_lcell_comb     ; 746                         ;
-;     arith             ; 94                          ;
+; arriav_lcell_comb     ; 730                         ;
+;     arith             ; 86                          ;
 ;         0 data inputs ; 1                           ;
-;         1 data inputs ; 82                          ;
-;         2 data inputs ; 11                          ;
-;     extend            ; 2                           ;
-;         7 data inputs ; 2                           ;
-;     normal            ; 610                         ;
+;         1 data inputs ; 81                          ;
+;         2 data inputs ; 4                           ;
+;     extend            ; 4                           ;
+;         7 data inputs ; 4                           ;
+;     normal            ; 600                         ;
 ;         0 data inputs ; 2                           ;
 ;         1 data inputs ; 2                           ;
-;         2 data inputs ; 113                         ;
-;         3 data inputs ; 101                         ;
-;         4 data inputs ; 90                          ;
-;         5 data inputs ; 132                         ;
-;         6 data inputs ; 170                         ;
+;         2 data inputs ; 108                         ;
+;         3 data inputs ; 102                         ;
+;         4 data inputs ; 91                          ;
+;         5 data inputs ; 122                         ;
+;         6 data inputs ; 173                         ;
 ;     shared            ; 40                          ;
 ;         1 data inputs ; 16                          ;
 ;         2 data inputs ; 14                          ;
@@ -1762,7 +1775,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; stratixv_ram_block    ; 288                         ;
 ;                       ;                             ;
 ; Max LUT depth         ; 8.00                        ;
-; Average LUT depth     ; 3.15                        ;
+; Average LUT depth     ; 3.20                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1781,7 +1794,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Wed Dec  2 20:27:54 2026
+    Info: Processing started: Wed Dec  2 20:39:28 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file movement_fsm.v
@@ -1848,16 +1861,16 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/mux_
     Info (12023): Found entity 1: mux_6hb File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/mux_6hb.tdf Line: 23
 Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 46
 Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 139
-Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 219
-Warning (10240): Verilog HDL Always Construct warning at movement_fsm.v(66): inferring latch(es) for variable "frame", which holds its previous value in one or more paths through the always construct File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
-Info (10041): Inferred latch for "frame[0]" at movement_fsm.v(66) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
-Info (10041): Inferred latch for "frame[1]" at movement_fsm.v(66) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
-Info (10041): Inferred latch for "frame[2]" at movement_fsm.v(66) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
-Info (12128): Elaborating entity "scene1" for hierarchy "scene1:u_scene1" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 235
-Info (12128): Elaborating entity "scene2" for hierarchy "scene2:u_scene2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 241
-Info (12128): Elaborating entity "scene3" for hierarchy "scene3:u_scene3" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 247
-Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 283
-Warning (12241): 5 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 223
+Warning (10240): Verilog HDL Always Construct warning at movement_fsm.v(60): inferring latch(es) for variable "frame", which holds its previous value in one or more paths through the always construct File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
+Info (10041): Inferred latch for "frame[0]" at movement_fsm.v(60) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
+Info (10041): Inferred latch for "frame[1]" at movement_fsm.v(60) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
+Info (10041): Inferred latch for "frame[2]" at movement_fsm.v(60) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
+Info (12128): Elaborating entity "scene1" for hierarchy "scene1:u_scene1" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 254
+Info (12128): Elaborating entity "scene2" for hierarchy "scene2:u_scene2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 260
+Info (12128): Elaborating entity "scene3" for hierarchy "scene3:u_scene3" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 266
+Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 302
+Warning (12241): 4 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "HEX0[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
     Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
@@ -1889,11 +1902,11 @@ Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
     Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 80
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 309 registers lost all their fanouts during netlist optimizations.
+Info (17049): 338 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Warning (21074): Design contains 9 input pin(s) that do not drive logic
+Warning (21074): Design contains 11 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
     Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
     Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
@@ -1903,15 +1916,17 @@ Warning (21074): Design contains 9 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
     Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
     Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-Info (21057): Implemented 1152 device resources after synthesis - the final resource count might be different
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+Info (21057): Implemented 1136 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 67 output pins
-    Info (21061): Implemented 782 logic cells
+    Info (21061): Implemented 766 logic cells
     Info (21064): Implemented 288 RAM segments
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 44 warnings
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 46 warnings
     Info: Peak virtual memory: 4915 megabytes
-    Info: Processing ended: Wed Dec  2 20:28:02 2026
-    Info: Elapsed time: 00:00:08
+    Info: Processing ended: Wed Dec  2 20:39:37 2026
+    Info: Elapsed time: 00:00:09
     Info: Total CPU time (on all processors): 00:00:15
 
 

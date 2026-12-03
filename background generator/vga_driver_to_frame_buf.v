@@ -208,6 +208,8 @@ wire frame_tick = frame_done && !frame_done_check;
 
 wire [8:0] mario_x;
 wire left;
+wire [2:0] frame;
+wire next_scene;
 
 movement_fsm movement(
 	.clk(clk),
@@ -215,8 +217,25 @@ movement_fsm movement(
 	.frame_tick(frame_tick),
 	.KEY(KEY[2:0]),
 	.mario_x(mario_x),
-	.left(left)
+	.left(left),
+	.frame(frame),
+	.next_scene(next_scene)
 );
+
+// =========================================================================
+// SCENE PROGRESSION COUNTER (0 -> 1 -> 2 -> 0 as Mario exits right edge)
+// =========================================================================
+reg [1:0] scene_idx;
+always @(posedge clk or negedge rst) begin
+	if (!rst)
+		scene_idx <= 2'd0;
+	else if (next_scene) begin
+		if (scene_idx == 2'd2)
+			scene_idx <= 2'd0;
+		else
+			scene_idx <= scene_idx + 2'd1;
+	end
+end
 
 // =========================================================================
 // VIRTUAL COORDINATES (160x120) & SCENES
@@ -248,16 +267,16 @@ scene3 u_scene3 (
 
 reg [23:0] scene_rgb;
 always @(*) begin
-	case (SW_db[1:0])
-		2'b00: scene_rgb = scene1_color;
-		2'b01: scene_rgb = scene1_color;
-		2'b10: scene_rgb = scene2_color;
-		2'b11: scene_rgb = scene3_color;
+	case (scene_idx)
+		2'd0: scene_rgb = scene1_color;
+		2'd1: scene_rgb = scene2_color;
+		2'd2: scene_rgb = scene3_color;
+		default: scene_rgb = scene1_color;
 	endcase
 end
 
 // =========================================================================
-// MARIO COORDINATES & SPRITE ROM LOOKUP (Full subtraction prevents slicing)
+// MARIO COORDINATES & SPRITE ROM LOOKUP
 // =========================================================================
 wire [7:0] mario_vx = mario_x[8:1];
 localparam [6:0] MARIO_VY = 7'd88; // 88 + 16 = 104 (top of ground)
@@ -352,7 +371,7 @@ always @(posedge clk or negedge rst) begin
 	end
 end
 
-// Just so I can see the address being calculated
-assign LEDR = the_vga_draw_frame_write_mem_address[9:0];
+// Show current scene index on LEDR[9:8] and write address on LEDR[7:0]
+assign LEDR = {scene_idx, the_vga_draw_frame_write_mem_address[7:0]};
 
 endmodule
