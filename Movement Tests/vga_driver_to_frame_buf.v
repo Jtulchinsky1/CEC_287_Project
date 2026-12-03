@@ -77,9 +77,11 @@ module vga_driver_to_frame_buf (
     // =========================================================================	
 		
 		wire [8:0] mario_x;
+		wire [7:0] mario_y;
 		wire left;
+		wire [2:0] frame;
 		
-		movement_fsm movement( .clk(clk), .rst(rst), .frame_tick(frame_tick), .KEY(KEY[2:0]), .mario_x(mario_x), .left(left));
+		movement_fsm movement( .clk(clk), .rst(rst), .frame_tick(frame_tick), .KEY(KEY[2:0]), .mario_x(mario_x), .mario_y(mario_y), .left(left), .frame(frame));
 		
 	 
 
@@ -89,16 +91,14 @@ module vga_driver_to_frame_buf (
     wire [8:0] log_x = xPixel[9:1];
     wire [7:0] log_y = yPixel[8:1];
 
-    localparam [7:0] MARIO_Y = 8'd192; // 192 + 16 = 208 (top of ground)
-
     wire in_box = ({1'b0, log_x} >= {1'b0, mario_x}) &&
                   ({1'b0, log_x} <  {1'b0, mario_x} + 10'd16) &&
-                  ({1'b0, log_y} >= {1'b0, MARIO_Y}) &&
-                  ({1'b0, log_y} <  {1'b0, MARIO_Y} + 9'd16);
+                  ({1'b0, log_y} >= {1'b0, mario_y}) &&
+                  ({1'b0, log_y} <  {1'b0, mario_y} + 9'd16);
 
     wire [3:0] rel_x = log_x[3:0] - mario_x[3:0];
-    wire [3:0] rel_y = log_y[3:0] - MARIO_Y[3:0];
-    wire [3:0] rom_x = ~KEY[2] ? ~rel_x : rel_x;
+    wire [3:0] rel_y = log_y[3:0] - mario_y[3:0];
+    wire [3:0] rom_x = left ? ~rel_x : rel_x;
 
     // =========================================================================
     // 3. INLINE SPRITE ROM LOOKUP
