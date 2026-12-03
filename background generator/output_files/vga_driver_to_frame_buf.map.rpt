@@ -1,5 +1,5 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Tue Dec  1 20:49:59 2026
+Wed Dec  2 20:09:56 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -10,7 +10,79 @@ Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
   2. Analysis & Synthesis Summary
   3. Analysis & Synthesis Settings
   4. Parallel Compilation
-  5. Analysis & Synthesis Messages
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. State Machine - |vga_driver_to_frame_buf|wr_state
+ 10. State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S
+ 11. State Machine - |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|wr_id
+ 12. State Machine - |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|S
+ 13. State Machine - |vga_driver_to_frame_buf|Background:bg_inst|state
+ 14. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|S
+ 15. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|S
+ 16. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|S
+ 17. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|S
+ 18. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|S
+ 19. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|S
+ 20. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|S
+ 21. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|S
+ 22. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|S
+ 23. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|S
+ 24. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|S
+ 25. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|S
+ 26. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|S
+ 27. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|S
+ 28. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|S
+ 29. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|S
+ 30. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|S
+ 31. State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|S
+ 32. Registers Removed During Synthesis
+ 33. Removed Registers Triggering Further Register Optimizations
+ 34. General Register Statistics
+ 35. Inverted Register Statistics
+ 36. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 37. Source assignments for vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated
+ 38. Source assignments for vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated
+ 39. Source assignments for vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated
+ 40. Parameter Settings for User Entity Instance: Top-level Entity: |vga_driver_to_frame_buf
+ 41. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db0
+ 42. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db1
+ 43. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db2
+ 44. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db3
+ 45. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db4
+ 46. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db5
+ 47. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db6
+ 48. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db7
+ 49. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db10
+ 50. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db11
+ 51. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db12
+ 52. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db13
+ 53. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db14
+ 54. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db15
+ 55. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db16
+ 56. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db17
+ 57. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db18
+ 58. Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db19
+ 59. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver
+ 60. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component
+ 61. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component
+ 62. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component
+ 63. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_driver:the_vga
+ 64. Parameter Settings for User Entity Instance: movement_fsm:movement
+ 65. altsyncram Parameter Settings by Entity Instance
+ 66. Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom"
+ 67. Port Connectivity Checks: "movement_fsm:movement"
+ 68. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame"
+ 69. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory1"
+ 70. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0"
+ 71. Port Connectivity Checks: "vga_frame_driver:my_frame_driver"
+ 72. Port Connectivity Checks: "Background:bg_inst"
+ 73. Port Connectivity Checks: "debounce_switches:db"
+ 74. Post-Synthesis Netlist Statistics for Top Partition
+ 75. Elapsed Time Per Partition
+ 76. Analysis & Synthesis Messages
+ 77. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -34,22 +106,27 @@ https://fpgasoftware.intel.com/eula.
 
 
 
-+------------------------------------------------------------------------------+
-; Analysis & Synthesis Summary                                                 ;
-+-----------------------------+------------------------------------------------+
-; Analysis & Synthesis Status ; Failed - Tue Dec  1 20:49:59 2026              ;
-; Quartus Prime Version       ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
-; Revision Name               ; vga_driver_to_frame_buf                        ;
-; Top-level Entity Name       ; vga_driver_to_frame_buf                        ;
-; Family                      ; Cyclone V                                      ;
-; Logic utilization (in ALMs) ; N/A until Partition Merge                      ;
-; Total registers             ; N/A until Partition Merge                      ;
-; Total pins                  ; N/A until Partition Merge                      ;
-; Total virtual pins          ; N/A until Partition Merge                      ;
-; Total block memory bits     ; N/A until Partition Merge                      ;
-; Total PLLs                  ; N/A until Partition Merge                      ;
-; Total DLLs                  ; N/A until Partition Merge                      ;
-+-----------------------------+------------------------------------------------+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++---------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Wed Dec  2 20:09:56 2026          ;
+; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
+; Revision Name                   ; vga_driver_to_frame_buf                        ;
+; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
+; Family                          ; Cyclone V                                      ;
+; Logic utilization (in ALMs)     ; N/A                                            ;
+; Total registers                 ; 180                                            ;
+; Total pins                      ; 82                                             ;
+; Total virtual pins              ; 0                                              ;
+; Total block memory bits         ; 2,359,296                                      ;
+; Total DSP Blocks                ; 0                                              ;
+; Total HSSI RX PCSs              ; 0                                              ;
+; Total HSSI PMA RX Deserializers ; 0                                              ;
+; Total HSSI TX PCSs              ; 0                                              ;
+; Total HSSI PMA TX Serializers   ; 0                                              ;
+; Total PLLs                      ; 0                                              ;
+; Total DLLs                      ; 0                                              ;
++---------------------------------+------------------------------------------------+
 
 
 +-------------------------------------------------------------------------------------------------------------------------------------+
@@ -149,11 +226,1555 @@ https://fpgasoftware.intel.com/eula.
 ; Maximum allowed            ; 16          ;
 ;                            ;             ;
 ; Average used               ; 1.00        ;
-; Maximum used               ; 1           ;
+; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processors 6-16        ;   0.0%      ;
 +----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                          ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                      ; Library ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------------+---------+
+; movement_fsm.v                   ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v            ;         ;
+; mario_sprite_rom.v               ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/mario_sprite_rom.v        ;         ;
+; Background.v                     ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/Background.v              ;         ;
+; vga_frame_driver.v               ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v        ;         ;
+; vga_frame.v                      ; yes             ; User Wizard-Generated File   ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v               ;         ;
+; debounce.v                       ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v                ;         ;
+; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v ;         ;
+; vga_driver.v                     ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver.v              ;         ;
+; scenes.v                         ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v                  ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf                          ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc                   ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc                             ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_decode.inc                          ;         ;
+; aglobal231.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/aglobal231.inc                          ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/a_rdenreg.inc                           ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc                              ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc                              ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc                            ;         ;
+; db/altsyncram_1go1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf    ;         ;
+; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_8la.tdf         ;         ;
+; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_11a.tdf         ;         ;
+; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/mux_6hb.tdf            ;         ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimate of Logic utilization (ALMs needed) ; 454            ;
+;                                             ;                ;
+; Combinational ALUT usage for logic          ; 728            ;
+;     -- 7 input functions                    ; 2              ;
+;     -- 6 input functions                    ; 170            ;
+;     -- 5 input functions                    ; 123            ;
+;     -- 4 input functions                    ; 75             ;
+;     -- <=3 input functions                  ; 358            ;
+;                                             ;                ;
+; Dedicated logic registers                   ; 180            ;
+;                                             ;                ;
+; I/O pins                                    ; 82             ;
+; Total MLAB memory bits                      ; 0              ;
+; Total block memory bits                     ; 2359296        ;
+;                                             ;                ;
+; Total DSP Blocks                            ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 468            ;
+; Total fan-out                               ; 8564           ;
+; Average fan-out                             ; 6.30           ;
++---------------------------------------------+----------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                           ;
++----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; Compilation Hierarchy Node                   ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                                          ; Entity Name             ; Library Name ;
++----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; |vga_driver_to_frame_buf                     ; 728 (164)           ; 180 (52)                  ; 2359296           ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
+;    |debounce_switches:db|                    ; 34 (0)              ; 27 (0)                    ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|debounce_switches:db                                                                                                                                ; debounce_switches       ; work         ;
+;       |debounce:db0|                         ; 17 (17)             ; 14 (14)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0                                                                                                                   ; debounce                ; work         ;
+;       |debounce:db1|                         ; 17 (17)             ; 13 (13)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1                                                                                                                   ; debounce                ; work         ;
+;    |mario_sprite_rom_inline:u_mario_rom|     ; 24 (24)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom                                                                                                                 ; mario_sprite_rom_inline ; work         ;
+;    |movement_fsm:movement|                   ; 21 (21)             ; 13 (13)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement                                                                                                                               ; movement_fsm            ; work         ;
+;    |scene1:u_scene1|                         ; 77 (77)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene1:u_scene1                                                                                                                                     ; scene1                  ; work         ;
+;    |scene2:u_scene2|                         ; 67 (67)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene2:u_scene2                                                                                                                                     ; scene2                  ; work         ;
+;    |scene3:u_scene3|                         ; 33 (33)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene3:u_scene3                                                                                                                                     ; scene3                  ; work         ;
+;    |vga_frame_driver:my_frame_driver|        ; 308 (221)           ; 88 (61)                   ; 2359296           ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver                                                                                                                    ; vga_frame_driver        ; work         ;
+;       |vga_driver:the_vga|                   ; 39 (39)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_driver:the_vga                                                                                                 ; vga_driver              ; work         ;
+;       |vga_frame:the_vga_draw_frame|         ; 32 (0)              ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame                                                                                       ; vga_frame               ; work         ;
+;          |altsyncram:altsyncram_component|   ; 32 (0)              ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component                                                       ; altsyncram              ; work         ;
+;             |altsyncram_1go1:auto_generated| ; 32 (0)              ; 2 (2)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated                        ; altsyncram_1go1         ; work         ;
+;                |decode_11a:rden_decode|      ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode ; decode_11a              ; work         ;
+;                |decode_8la:decode3|          ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3     ; decode_8la              ; work         ;
+;                |mux_6hb:mux2|                ; 24 (24)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2           ; mux_6hb                 ; work         ;
+;       |vga_frame:vga_memory0|                ; 8 (0)               ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory0                                                                                              ; vga_frame               ; work         ;
+;          |altsyncram:altsyncram_component|   ; 8 (0)               ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component                                                              ; altsyncram              ; work         ;
+;             |altsyncram_1go1:auto_generated| ; 8 (0)               ; 2 (2)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated                               ; altsyncram_1go1         ; work         ;
+;                |decode_11a:rden_decode|      ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode        ; decode_11a              ; work         ;
+;                |decode_8la:decode3|          ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3            ; decode_8la              ; work         ;
+;       |vga_frame:vga_memory1|                ; 8 (0)               ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory1                                                                                              ; vga_frame               ; work         ;
+;          |altsyncram:altsyncram_component|   ; 8 (0)               ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component                                                              ; altsyncram              ; work         ;
+;             |altsyncram_1go1:auto_generated| ; 8 (0)               ; 2 (2)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated                               ; altsyncram_1go1         ; work         ;
+;                |decode_11a:rden_decode|      ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode        ; decode_11a              ; work         ;
+;                |decode_8la:decode3|          ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3            ; decode_8la              ; work         ;
++----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                         ;
++-----------------------------------------------------------------------------------------------------------------------------------------+------+-------------+--------------+--------------+--------------+--------------+--------+------+
+; Name                                                                                                                                    ; Type ; Mode        ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF  ;
++-----------------------------------------------------------------------------------------------------------------------------------------+------+-------------+--------------+--------------+--------------+--------------+--------+------+
+; vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port ; 32768        ; 24           ; --           ; --           ; 786432 ; None ;
+; vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|ALTSYNCRAM        ; AUTO ; Single Port ; 32768        ; 24           ; --           ; --           ; 786432 ; None ;
+; vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|ALTSYNCRAM        ; AUTO ; Single Port ; 32768        ; 24           ; --           ; --           ; 786432 ; None ;
++-----------------------------------------------------------------------------------------------------------------------------------------+------+-------------+--------------+--------------+--------------+--------------+--------+------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|wr_state                            ;
++-------------------+-------------------+------------------+-------------------+
+; Name              ; wr_state.WR_SETUP ; wr_state.WR_HOLD ; wr_state.WR_PULSE ;
++-------------------+-------------------+------------------+-------------------+
+; wr_state.WR_SETUP ; 0                 ; 0                ; 0                 ;
+; wr_state.WR_PULSE ; 1                 ; 0                ; 1                 ;
+; wr_state.WR_HOLD  ; 1                 ; 1                ; 0                 ;
++-------------------+-------------------+------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S ;
++---------+--------+---------+--------+----------------------------+
+; Name    ; S.LEFT ; S.RIGHT ; S.IDLE ; S.START                    ;
++---------+--------+---------+--------+----------------------------+
+; S.START ; 0      ; 0       ; 0      ; 0                          ;
+; S.IDLE  ; 0      ; 0       ; 1      ; 1                          ;
+; S.RIGHT ; 0      ; 1       ; 0      ; 1                          ;
+; S.LEFT  ; 1      ; 0       ; 0      ; 1                          ;
++---------+--------+---------+--------+----------------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|wr_id                             ;
++----------------------------+----------------------+----------------------------+----------------------------+
+; Name                       ; wr_id.MEM_INIT_WRITE ; wr_id.MEM_M0_WRITE_M1_READ ; wr_id.MEM_M0_READ_M1_WRITE ;
++----------------------------+----------------------+----------------------------+----------------------------+
+; wr_id.MEM_INIT_WRITE       ; 0                    ; 0                          ; 0                          ;
+; wr_id.MEM_M0_READ_M1_WRITE ; 1                    ; 0                          ; 1                          ;
+; wr_id.MEM_M0_WRITE_M1_READ ; 1                    ; 1                          ; 0                          ;
++----------------------------+----------------------+----------------------------+----------------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|S                            ;
++------------------+---------------+-----------------+------------------+------------+---------+---------+
+; Name             ; S.RFM_DRAWING ; S.RFM_INIT_WAIT ; S.RFM_INIT_START ; S.W2M_DONE ; S.ERROR ; S.START ;
++------------------+---------------+-----------------+------------------+------------+---------+---------+
+; S.START          ; 0             ; 0               ; 0                ; 0          ; 0       ; 0       ;
+; S.W2M_DONE       ; 0             ; 0               ; 0                ; 1          ; 0       ; 1       ;
+; S.RFM_INIT_START ; 0             ; 0               ; 1                ; 0          ; 0       ; 1       ;
+; S.RFM_INIT_WAIT  ; 0             ; 1               ; 0                ; 0          ; 0       ; 1       ;
+; S.RFM_DRAWING    ; 1             ; 0               ; 0                ; 0          ; 0       ; 1       ;
+; S.ERROR          ; 0             ; 0               ; 0                ; 0          ; 1       ; 1       ;
++------------------+---------------+-----------------+------------------+------------+---------+---------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|Background:bg_inst|state                               ;
++-------------------+------------------+------------------+-------------------+-------------------+
+; Name              ; state.STATE_DONE ; state.STATE_HOLD ; state.STATE_PULSE ; state.STATE_SETUP ;
++-------------------+------------------+------------------+-------------------+-------------------+
+; state.STATE_SETUP ; 0                ; 0                ; 0                 ; 0                 ;
+; state.STATE_PULSE ; 0                ; 0                ; 1                 ; 1                 ;
+; state.STATE_HOLD  ; 0                ; 1                ; 0                 ; 1                 ;
+; state.STATE_DONE  ; 1                ; 0                ; 0                 ; 1                 ;
++-------------------+------------------+------------------+-------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|S  ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|S   ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; Name         ; S.ERROR ; S.MAYBE_ZERO ; S.ZERO ; S.MAYBE_ONE ; S.ONE ; S.START ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+; S.START      ; 0       ; 0            ; 0      ; 0           ; 0     ; 0       ;
+; S.ONE        ; 0       ; 0            ; 0      ; 0           ; 1     ; 1       ;
+; S.MAYBE_ONE  ; 0       ; 0            ; 0      ; 1           ; 0     ; 1       ;
+; S.ZERO       ; 0       ; 0            ; 1      ; 0           ; 0     ; 1       ;
+; S.MAYBE_ZERO ; 0       ; 1            ; 0      ; 0           ; 0     ; 1       ;
+; S.ERROR      ; 1       ; 0            ; 0      ; 0           ; 0     ; 1       ;
++--------------+---------+--------------+--------+-------------+-------+---------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                            ;
++-------------------------------------------------------+-------------------------------------------------------+
+; Register name                                         ; Reason for Removal                                    ;
++-------------------------------------------------------+-------------------------------------------------------+
+; the_vga_draw_frame_write_mem_data[1,8,16,17]          ; Merged with the_vga_draw_frame_write_mem_data[0]      ;
+; the_vga_draw_frame_write_mem_data[2]                  ; Merged with the_vga_draw_frame_write_mem_data[10]     ;
+; the_vga_draw_frame_write_mem_data[0]                  ; Stuck at GND due to stuck port data_in                ;
+; debounce_switches:db|debounce:db19|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S.ZERO             ; Lost fanout                                           ;
+; movement_fsm:movement|S~8                             ; Lost fanout                                           ;
+; movement_fsm:movement|S~9                             ; Lost fanout                                           ;
+; movement_fsm:movement|S~10                            ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|S~4                  ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|S~5                  ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|S~8                  ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|S~9                  ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|S~10                 ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|S~11                 ; Lost fanout                                           ;
+; Background:bg_inst|state~6                            ; Lost fanout                                           ;
+; Background:bg_inst|state~7                            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S~4                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S~5                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S~6                ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db1|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db1|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db1|S~6                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db0|S~4                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db0|S~5                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db0|S~6                 ; Lost fanout                                           ;
+; Background:bg_inst|mem_address[8..14]                 ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|count[0..7]        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|count[0..7]         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|count[0..7]         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|count[0..7]         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|count[0..7]         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|count[0..7]         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|count[0..7]         ; Lost fanout                                           ;
+; Background:bg_inst|mem_address[0..7]                  ; Lost fanout                                           ;
+; vga_frame_driver:my_frame_driver|wr_id.MEM_INIT_WRITE ; Lost fanout                                           ;
+; Background:bg_inst|state.STATE_SETUP                  ; Lost fanout                                           ;
+; Background:bg_inst|state.STATE_PULSE                  ; Lost fanout                                           ;
+; Background:bg_inst|state.STATE_HOLD                   ; Lost fanout                                           ;
+; Background:bg_inst|state.STATE_DONE                   ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db19|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db18|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db17|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db16|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db15|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db14|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db13|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db12|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db11|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S.START            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S.ONE              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S.MAYBE_ONE        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S.ZERO             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S.MAYBE_ZERO       ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db10|S.ERROR            ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S.START             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S.ONE               ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S.MAYBE_ONE         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S.ZERO              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S.MAYBE_ZERO        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db7|S.ERROR             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S.START             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S.ONE               ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S.MAYBE_ONE         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S.ZERO              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S.MAYBE_ZERO        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db6|S.ERROR             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S.START             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S.ONE               ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S.MAYBE_ONE         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S.ZERO              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S.MAYBE_ZERO        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db5|S.ERROR             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S.START             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S.ONE               ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S.MAYBE_ONE         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S.ZERO              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S.MAYBE_ZERO        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db4|S.ERROR             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S.START             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S.ONE               ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S.MAYBE_ONE         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S.ZERO              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S.MAYBE_ZERO        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db3|S.ERROR             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S.START             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S.ONE               ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S.MAYBE_ONE         ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S.ZERO              ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S.MAYBE_ZERO        ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db2|S.ERROR             ; Lost fanout                                           ;
+; debounce_switches:db|debounce:db1|S.START             ; Merged with debounce_switches:db|debounce:db0|S.START ;
+; vga_frame_driver:my_frame_driver|S.START              ; Merged with debounce_switches:db|debounce:db0|S.START ;
+; wr_state.WR_HOLD                                      ; Merged with the_vga_draw_frame_write_a_pixel          ;
+; debounce_switches:db|debounce:db1|S.ERROR             ; Merged with debounce_switches:db|debounce:db0|S.ERROR ;
+; vga_frame_driver:my_frame_driver|S.ERROR              ; Merged with debounce_switches:db|debounce:db0|S.ERROR ;
+; debounce_switches:db|debounce:db0|S.ERROR             ; Stuck at GND due to stuck port data_in                ;
+; Total Number of Removed Registers = 321               ;                                                       ;
++-------------------------------------------------------+-------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                   ;
++---------------------------------------------+--------------------+----------------------------------------------------------------------------+
+; Register name                               ; Reason for Removal ; Registers Removed due to This Register                                     ;
++---------------------------------------------+--------------------+----------------------------------------------------------------------------+
+; Background:bg_inst|state~6                  ; Lost Fanouts       ; Background:bg_inst|mem_address[14], Background:bg_inst|mem_address[13],    ;
+;                                             ;                    ; Background:bg_inst|mem_address[0], Background:bg_inst|mem_address[1],      ;
+;                                             ;                    ; Background:bg_inst|mem_address[2], Background:bg_inst|mem_address[3],      ;
+;                                             ;                    ; Background:bg_inst|mem_address[4], Background:bg_inst|mem_address[5],      ;
+;                                             ;                    ; Background:bg_inst|state.STATE_SETUP, Background:bg_inst|state.STATE_HOLD, ;
+;                                             ;                    ; Background:bg_inst|state.STATE_DONE                                        ;
+; debounce_switches:db|debounce:db19|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db19|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db19|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db19|S.ERROR                                 ;
+; debounce_switches:db|debounce:db18|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db18|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db18|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db18|S.ERROR                                 ;
+; debounce_switches:db|debounce:db17|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db17|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db17|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db17|S.ERROR                                 ;
+; debounce_switches:db|debounce:db16|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db16|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db16|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db16|S.ERROR                                 ;
+; debounce_switches:db|debounce:db15|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db15|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db15|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db15|S.ERROR                                 ;
+; debounce_switches:db|debounce:db14|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db14|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db14|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db14|S.ERROR                                 ;
+; debounce_switches:db|debounce:db13|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db13|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db13|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db13|S.ERROR                                 ;
+; debounce_switches:db|debounce:db12|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db12|S.ONE,                                  ;
+;                                             ;                    ; debounce_switches:db|debounce:db12|S.MAYBE_ZERO,                           ;
+;                                             ;                    ; debounce_switches:db|debounce:db12|S.ERROR                                 ;
+; debounce_switches:db|debounce:db12|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db12|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db12|count[7]                                ;
+; debounce_switches:db|debounce:db19|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db19|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db19|count[7]                                ;
+; debounce_switches:db|debounce:db18|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db18|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db18|count[7]                                ;
+; debounce_switches:db|debounce:db17|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db17|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db17|count[7]                                ;
+; debounce_switches:db|debounce:db16|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db16|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db16|count[7]                                ;
+; debounce_switches:db|debounce:db15|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db15|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db15|count[7]                                ;
+; debounce_switches:db|debounce:db14|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db14|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db14|count[7]                                ;
+; debounce_switches:db|debounce:db13|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db13|count[6],                               ;
+;                                             ;                    ; debounce_switches:db|debounce:db13|count[7]                                ;
+; Background:bg_inst|state~7                  ; Lost Fanouts       ; Background:bg_inst|state.STATE_PULSE                                       ;
+; debounce_switches:db|debounce:db11|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.ERROR                                 ;
+; debounce_switches:db|debounce:db11|S~5      ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.ZERO                                  ;
+; debounce_switches:db|debounce:db11|S~6      ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.ONE                                   ;
+; debounce_switches:db|debounce:db10|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.ERROR                                 ;
+; debounce_switches:db|debounce:db10|S~5      ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.ZERO                                  ;
+; debounce_switches:db|debounce:db10|S~6      ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.ONE                                   ;
+; debounce_switches:db|debounce:db7|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.ERROR                                  ;
+; debounce_switches:db|debounce:db7|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.ZERO                                   ;
+; debounce_switches:db|debounce:db7|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.ONE                                    ;
+; debounce_switches:db|debounce:db6|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.ERROR                                  ;
+; debounce_switches:db|debounce:db6|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.ZERO                                   ;
+; debounce_switches:db|debounce:db6|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.ONE                                    ;
+; debounce_switches:db|debounce:db5|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.ERROR                                  ;
+; debounce_switches:db|debounce:db5|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.ZERO                                   ;
+; debounce_switches:db|debounce:db5|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.ONE                                    ;
+; debounce_switches:db|debounce:db4|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.ERROR                                  ;
+; debounce_switches:db|debounce:db4|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.ZERO                                   ;
+; debounce_switches:db|debounce:db4|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.ONE                                    ;
+; debounce_switches:db|debounce:db3|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.ERROR                                  ;
+; debounce_switches:db|debounce:db3|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.ZERO                                   ;
+; debounce_switches:db|debounce:db3|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.ONE                                    ;
+; debounce_switches:db|debounce:db2|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ERROR                                  ;
+; debounce_switches:db|debounce:db2|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ZERO                                   ;
+; debounce_switches:db|debounce:db2|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ONE                                    ;
+; debounce_switches:db|debounce:db11|count[1] ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.START                                 ;
+; debounce_switches:db|debounce:db10|count[0] ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.START                                 ;
+; debounce_switches:db|debounce:db7|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.START                                  ;
+; debounce_switches:db|debounce:db6|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.START                                  ;
+; debounce_switches:db|debounce:db5|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.START                                  ;
+; debounce_switches:db|debounce:db4|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.START                                  ;
+; debounce_switches:db|debounce:db3|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.START                                  ;
+; debounce_switches:db|debounce:db2|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.START                                  ;
++---------------------------------------------+--------------------+----------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 180   ;
+; Number of registers using Synchronous Clear  ; 68    ;
+; Number of registers using Synchronous Load   ; 17    ;
+; Number of registers using Asynchronous Clear ; 157   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 137   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; movement_fsm:movement|mario_x[5]       ; 5       ;
+; movement_fsm:movement|mario_x[3]       ; 3       ;
+; movement_fsm:movement|mario_x[4]       ; 3       ;
+; movement_fsm:movement|mario_x[2]       ; 3       ;
+; Total number of inverted registers = 4 ;         ;
++----------------------------------------+---------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|read_buf_mem_address[11]                                                                                                       ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[0]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[0]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|count[0]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[7]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[4]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[5]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[7]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[7]                                                                                                                     ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[1]                                                                                                                                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[4]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[0]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[3]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|count[2]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[2]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[4]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|count[5]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|count[4]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[7]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[7]                                                                                                                      ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[2]                                                                                                                                ;
+; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2|l2_w13_n0_mux_dataout ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                           ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                           ;
+; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_B[6]                                                                                                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated ;
++---------------------------------+--------------------+------+--------------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                             ;
++---------------------------------+--------------------+------+--------------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                              ;
++---------------------------------+--------------------+------+--------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated ;
++---------------------------------+--------------------+------+--------------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                             ;
++---------------------------------+--------------------+------+--------------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                              ;
++---------------------------------+--------------------+------+--------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                                    ;
++---------------------------------+--------------------+------+---------------------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                                     ;
++---------------------------------+--------------------+------+---------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |vga_driver_to_frame_buf ;
++----------------------+------------------+-----------------------------------------------+
+; Parameter Name       ; Value            ; Type                                          ;
++----------------------+------------------+-----------------------------------------------+
+; START                ; 00000000         ; Unsigned Binary                               ;
+; W2M_INIT             ; 00000001         ; Unsigned Binary                               ;
+; W2M_COND             ; 00000010         ; Unsigned Binary                               ;
+; W2M_INC              ; 00000011         ; Unsigned Binary                               ;
+; W2M_DONE             ; 00000100         ; Unsigned Binary                               ;
+; RFM_INIT_START       ; 00000101         ; Unsigned Binary                               ;
+; RFM_INIT_WAIT        ; 00000110         ; Unsigned Binary                               ;
+; RFM_DRAWING          ; 00000111         ; Unsigned Binary                               ;
+; ERROR                ; 11111111         ; Unsigned Binary                               ;
+; MEMORY_SIZE          ; 0100101100000000 ; Unsigned Binary                               ;
+; PIXEL_VIRTUAL_SIZE   ; 0000000000000100 ; Unsigned Binary                               ;
+; VGA_WIDTH            ; 0000001010000000 ; Unsigned Binary                               ;
+; VGA_HEIGHT           ; 0000000111100000 ; Unsigned Binary                               ;
+; VIRTUAL_PIXEL_WIDTH  ; 0000000010100000 ; Unsigned Binary                               ;
+; VIRTUAL_PIXEL_HEIGHT ; 0000000001111000 ; Unsigned Binary                               ;
++----------------------+------------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db0 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db1 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db2 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db3 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db4 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db5 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db6 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db7 ;
++----------------+----------+----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                               ;
++----------------+----------+----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                    ;
+; START          ; 000      ; Unsigned Binary                                    ;
+; ONE            ; 001      ; Unsigned Binary                                    ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                    ;
+; ZERO           ; 011      ; Unsigned Binary                                    ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                    ;
+; ERROR          ; 111      ; Unsigned Binary                                    ;
++----------------+----------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db10 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db11 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db12 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db13 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db14 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db15 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db16 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db17 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db18 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce_switches:db|debounce:db19 ;
++----------------+----------+-----------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                ;
++----------------+----------+-----------------------------------------------------+
+; CALMING_WINDOW ; 01100100 ; Unsigned Binary                                     ;
+; START          ; 000      ; Unsigned Binary                                     ;
+; ONE            ; 001      ; Unsigned Binary                                     ;
+; MAYBE_ONE      ; 010      ; Unsigned Binary                                     ;
+; ZERO           ; 011      ; Unsigned Binary                                     ;
+; MAYBE_ZERO     ; 100      ; Unsigned Binary                                     ;
+; ERROR          ; 111      ; Unsigned Binary                                     ;
++----------------+----------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver ;
++----------------------+------------------+-------------------------------------+
+; Parameter Name       ; Value            ; Type                                ;
++----------------------+------------------+-------------------------------------+
+; START                ; 00000000         ; Unsigned Binary                     ;
+; W2M_DONE             ; 00000100         ; Unsigned Binary                     ;
+; RFM_INIT_START       ; 00000101         ; Unsigned Binary                     ;
+; RFM_INIT_WAIT        ; 00000110         ; Unsigned Binary                     ;
+; RFM_DRAWING          ; 00000111         ; Unsigned Binary                     ;
+; ERROR                ; 11111111         ; Unsigned Binary                     ;
+; MEMORY_SIZE          ; 0100101100000000 ; Unsigned Binary                     ;
+; PIXEL_VIRTUAL_SIZE   ; 0000000000000100 ; Unsigned Binary                     ;
+; VGA_WIDTH            ; 0000001010000000 ; Unsigned Binary                     ;
+; VGA_HEIGHT           ; 0000000111100000 ; Unsigned Binary                     ;
+; VIRTUAL_PIXEL_WIDTH  ; 0000000010100000 ; Unsigned Binary                     ;
+; VIRTUAL_PIXEL_HEIGHT ; 0000000001111000 ; Unsigned Binary                     ;
+; MEM_INIT_WRITE       ; 00               ; Unsigned Binary                     ;
+; MEM_M0_READ_M1_WRITE ; 01               ; Unsigned Binary                     ;
+; MEM_M0_WRITE_M1_READ ; 10               ; Unsigned Binary                     ;
+; MEM_ERROR            ; 11               ; Unsigned Binary                     ;
++----------------------+------------------+-------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                                                    ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                                 ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                              ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                            ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                            ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                                          ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                                 ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                                                                 ;
+; WIDTH_A                            ; 24                   ; Signed Integer                                                          ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer                                                          ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer                                                          ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                                 ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                                 ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                                 ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; WIDTH_B                            ; 1                    ; Untyped                                                                 ;
+; WIDTHAD_B                          ; 1                    ; Untyped                                                                 ;
+; NUMWORDS_B                         ; 1                    ; Untyped                                                                 ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                                 ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                                 ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                                 ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                                                                 ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                                 ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                                 ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                                 ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                 ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                 ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer                                                          ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                                 ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                                 ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                 ;
+; INIT_FILE                          ; image.mif            ; Untyped                                                                 ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                                 ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                                 ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                                                 ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                                                                 ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                                 ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                                 ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                                                 ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                                 ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                                 ;
+; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                                                 ;
+; CBXI_PARAMETER                     ; altsyncram_1go1      ; Untyped                                                                 ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                                                    ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                                 ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                              ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                            ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                            ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                                          ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                                 ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                                                                 ;
+; WIDTH_A                            ; 24                   ; Signed Integer                                                          ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer                                                          ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer                                                          ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                                 ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                                 ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                                 ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; WIDTH_B                            ; 1                    ; Untyped                                                                 ;
+; WIDTHAD_B                          ; 1                    ; Untyped                                                                 ;
+; NUMWORDS_B                         ; 1                    ; Untyped                                                                 ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                                 ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                                 ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                                 ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                                                                 ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                                 ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                                 ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                                 ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                 ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                 ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer                                                          ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                                 ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                                 ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                 ;
+; INIT_FILE                          ; image.mif            ; Untyped                                                                 ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                                 ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                                 ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                                                 ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                                                                 ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                                 ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                                 ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                                                 ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                                 ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                                 ;
+; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                                                 ;
+; CBXI_PARAMETER                     ; altsyncram_1go1      ; Untyped                                                                 ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+--------------------------------------------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                                                           ;
++------------------------------------+----------------------+--------------------------------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                                        ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                                     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                                   ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                                   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                                                 ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                                        ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                                                                        ;
+; WIDTH_A                            ; 24                   ; Signed Integer                                                                 ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer                                                                 ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer                                                                 ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                                        ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                                        ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                                        ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                                        ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                                        ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                                        ;
+; WIDTH_B                            ; 1                    ; Untyped                                                                        ;
+; WIDTHAD_B                          ; 1                    ; Untyped                                                                        ;
+; NUMWORDS_B                         ; 1                    ; Untyped                                                                        ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                                        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                                        ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                                        ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                                                                        ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                                        ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                                        ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                                        ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                        ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                                        ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                                        ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                        ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                                        ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer                                                                 ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                                        ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                                        ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                                                        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                                                        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                        ;
+; INIT_FILE                          ; image.mif            ; Untyped                                                                        ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                                        ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                                        ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                                                        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                                        ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                                                                        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                                        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                                        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                                        ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                                                        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                                        ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                                        ;
+; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                                                        ;
+; CBXI_PARAMETER                     ; altsyncram_1go1      ; Untyped                                                                        ;
++------------------------------------+----------------------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_driver:the_vga ;
++----------------+----------------------------------+----------------------------------------------+
+; Parameter Name ; Value                            ; Type                                         ;
++----------------+----------------------------------+----------------------------------------------+
+; HA_END         ; 1001111111                       ; Unsigned Binary                              ;
+; HS_STA         ; 00000000000000000000001010001111 ; Unsigned Binary                              ;
+; HS_END         ; 00000000000000000000001011101111 ; Unsigned Binary                              ;
+; WIDTH          ; 1100011111                       ; Unsigned Binary                              ;
+; VA_END         ; 0111011111                       ; Unsigned Binary                              ;
+; VS_STA         ; 00000000000000000000000111101001 ; Unsigned Binary                              ;
+; VS_END         ; 00000000000000000000000111101011 ; Unsigned Binary                              ;
+; HEIGHT         ; 1000001100                       ; Unsigned Binary                              ;
++----------------+----------------------------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: movement_fsm:movement ;
++----------------+-------+-------------------------------------------+
+; Parameter Name ; Value ; Type                                      ;
++----------------+-------+-------------------------------------------+
+; START          ; 000   ; Unsigned Binary                           ;
+; IDLE           ; 001   ; Unsigned Binary                           ;
+; RIGHT          ; 010   ; Unsigned Binary                           ;
+; LEFT           ; 011   ; Unsigned Binary                           ;
++----------------+-------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                                                          ;
++-------------------------------------------+-----------------------------------------------------------------------------------------------+
+; Name                                      ; Value                                                                                         ;
++-------------------------------------------+-----------------------------------------------------------------------------------------------+
+; Number of entity instances                ; 3                                                                                             ;
+; Entity Instance                           ; vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component        ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                                                                   ;
+;     -- WIDTH_A                            ; 24                                                                                            ;
+;     -- NUMWORDS_A                         ; 32768                                                                                         ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                  ;
+;     -- WIDTH_B                            ; 1                                                                                             ;
+;     -- NUMWORDS_B                         ; 1                                                                                             ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                                        ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                  ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                          ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                                     ;
+; Entity Instance                           ; vga_frame_driver:my_frame_driver|vga_frame:vga_memory1|altsyncram:altsyncram_component        ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                                                                   ;
+;     -- WIDTH_A                            ; 24                                                                                            ;
+;     -- NUMWORDS_A                         ; 32768                                                                                         ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                  ;
+;     -- WIDTH_B                            ; 1                                                                                             ;
+;     -- NUMWORDS_B                         ; 1                                                                                             ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                                        ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                  ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                          ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                                     ;
+; Entity Instance                           ; vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                                                                   ;
+;     -- WIDTH_A                            ; 24                                                                                            ;
+;     -- NUMWORDS_A                         ; 32768                                                                                         ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                  ;
+;     -- WIDTH_B                            ; 1                                                                                             ;
+;     -- NUMWORDS_B                         ; 1                                                                                             ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                                        ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                  ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                          ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                                     ;
++-------------------------------------------+-----------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom" ;
++----------------+-------+----------+-----------------------------+
+; Port           ; Type  ; Severity ; Details                     ;
++----------------+-------+----------+-----------------------------+
+; frame_id[2..1] ; Input ; Info     ; Stuck at GND                ;
++----------------+-------+----------+-----------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "movement_fsm:movement"                                                                                         ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                                                  ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; mario_x[0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                      ;
+; frame      ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame"                                                                                                                       ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                                                                                                                                                            ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; address ; Input ; Warning  ; Input port expression (16 bits) is wider than the input port (15 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory1"                                                                                                                              ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                                                                                                                                                            ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; address ; Input ; Warning  ; Input port expression (16 bits) is wider than the input port (15 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0"                                                                                                                              ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                                                                                                                                                            ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; address ; Input ; Warning  ; Input port expression (16 bits) is wider than the input port (15 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++---------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "vga_frame_driver:my_frame_driver"                                                   ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; x    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; y    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Background:bg_inst"                                                                        ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                             ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; mem_address ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; mem_data    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; write_pixel ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "debounce_switches:db"                                                                                                                                 ;
++-------------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                                                                                        ;
++-------------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+; SW          ; Input  ; Warning  ; Input port expression (10 bits) is smaller than the input port (18 bits) it drives.  Extra input bit(s) "SW[17..10]" will be connected to GND. ;
+; SW_db       ; Output ; Warning  ; Output or bidir port (18 bits) is wider than the port expression (10 bits) it drives; bit(s) "SW_db[17..10]" have no fanouts                   ;
+; SW_db[9..2] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                            ;
++-------------+--------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 180                         ;
+;     CLR               ; 19                          ;
+;     CLR SCLR          ; 16                          ;
+;     CLR SLD           ; 2                           ;
+;     ENA               ; 17                          ;
+;     ENA CLR           ; 53                          ;
+;     ENA CLR SCLR      ; 52                          ;
+;     ENA CLR SLD       ; 15                          ;
+;     plain             ; 6                           ;
+; arriav_lcell_comb     ; 730                         ;
+;     arith             ; 94                          ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 82                          ;
+;         2 data inputs ; 11                          ;
+;     extend            ; 2                           ;
+;         7 data inputs ; 2                           ;
+;     normal            ; 594                         ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 2                           ;
+;         2 data inputs ; 118                         ;
+;         3 data inputs ; 106                         ;
+;         4 data inputs ; 73                          ;
+;         5 data inputs ; 123                         ;
+;         6 data inputs ; 170                         ;
+;     shared            ; 40                          ;
+;         1 data inputs ; 16                          ;
+;         2 data inputs ; 14                          ;
+;         3 data inputs ; 8                           ;
+;         4 data inputs ; 2                           ;
+; boundary_port         ; 82                          ;
+; stratixv_ram_block    ; 288                         ;
+;                       ;                             ;
+; Max LUT depth         ; 7.00                        ;
+; Average LUT depth     ; 3.03                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
 
 
 +-------------------------------+
@@ -162,9 +1783,13 @@ https://fpgasoftware.intel.com/eula.
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Tue Dec  1 20:49:54 2026
+    Info: Processing started: Wed Dec  2 20:09:47 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file movement_fsm.v
+    Info (12023): Found entity 1: movement_fsm File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file mario_sprite_rom.v
+    Info (12023): Found entity 1: mario_sprite_rom_inline File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/mario_sprite_rom.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file background.v
     Info (12023): Found entity 1: Background File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/Background.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
@@ -178,12 +1803,123 @@ Info (12021): Found 1 design units, including 1 entities, in source file vga_dri
     Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver.v
     Info (12023): Found entity 1: vga_driver File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver.v Line: 11
-Error (10171): Verilog HDL syntax error at scenes.v(1) near end of file ;  expecting ";" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 1
-Info (12021): Found 0 design units, including 0 entities, in source file scenes.v
-Error: Quartus Prime Analysis & Synthesis was unsuccessful. 1 error, 0 warnings
-    Error: Peak virtual memory: 4784 megabytes
-    Error: Processing ended: Tue Dec  1 20:49:59 2026
-    Error: Elapsed time: 00:00:05
-    Error: Total CPU time (on all processors): 00:00:11
+Info (12021): Found 3 design units, including 3 entities, in source file scenes.v
+    Info (12023): Found entity 1: scene1 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 6
+    Info (12023): Found entity 2: scene2 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 80
+    Info (12023): Found entity 3: scene3 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 152
+Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at vga_driver_to_frame_buf.v(191): object "idx_location" assigned a value but never read File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 191
+Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 112
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 8
+Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 59
+Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 95
+Info (12128): Elaborating entity "Background" for hierarchy "Background:bg_inst" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 135
+Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 161
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 157
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 214
+Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 51
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
+Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
+Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
+    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
+    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
+    Info (12134): Parameter "init_file" = "image.mif"
+    Info (12134): Parameter "intended_device_family" = "Cyclone IV E"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+    Info (12134): Parameter "numwords_a" = "32768"
+    Info (12134): Parameter "operation_mode" = "SINGLE_PORT"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "power_up_uninitialized" = "FALSE"
+    Info (12134): Parameter "read_during_write_mode_port_a" = "NEW_DATA_NO_NBE_READ"
+    Info (12134): Parameter "widthad_a" = "15"
+    Info (12134): Parameter "width_a" = "24"
+    Info (12134): Parameter "width_byteena_a" = "1"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_1go1.tdf
+    Info (12023): Found entity 1: altsyncram_1go1 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 34
+Info (12128): Elaborating entity "altsyncram_1go1" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated" File: c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Critical Warning (127003): Can't find Memory Initialization File or Hexadecimal (Intel-Format) File C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/image.mif -- setting all initial values to 0 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_8la.tdf
+    Info (12023): Found entity 1: decode_8la File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_8la.tdf Line: 23
+Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 44
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_11a.tdf
+    Info (12023): Found entity 1: decode_11a File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_11a.tdf Line: 23
+Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 45
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_6hb.tdf
+    Info (12023): Found entity 1: mux_6hb File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/mux_6hb.tdf Line: 23
+Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 46
+Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 139
+Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 219
+Warning (10240): Verilog HDL Always Construct warning at movement_fsm.v(66): inferring latch(es) for variable "frame", which holds its previous value in one or more paths through the always construct File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
+Info (10041): Inferred latch for "frame[0]" at movement_fsm.v(66) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
+Info (10041): Inferred latch for "frame[1]" at movement_fsm.v(66) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
+Info (10041): Inferred latch for "frame[2]" at movement_fsm.v(66) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 66
+Info (12128): Elaborating entity "scene1" for hierarchy "scene1:u_scene1" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 235
+Info (12128): Elaborating entity "scene2" for hierarchy "scene2:u_scene2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 241
+Info (12128): Elaborating entity "scene3" for hierarchy "scene3:u_scene3" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 247
+Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 283
+Warning (12241): 5 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX0[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX1[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX2[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX3[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 80
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 309 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 9 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+Info (21057): Implemented 1136 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 67 output pins
+    Info (21061): Implemented 766 logic cells
+    Info (21064): Implemented 288 RAM segments
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 44 warnings
+    Info: Peak virtual memory: 4915 megabytes
+    Info: Processing ended: Wed Dec  2 20:09:56 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:15
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg.
 
 

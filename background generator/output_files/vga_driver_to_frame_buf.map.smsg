@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at movement_fsm.v(6): object "left" differs only in case from object "LEFT" in the same scope File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 6
+Warning (10268): Verilog HDL information at vga_driver.v(60): always construct contains both blocking and non-blocking assignments File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver.v Line: 60

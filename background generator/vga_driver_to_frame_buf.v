@@ -118,17 +118,22 @@ wire [9:0]x; // current x
 wire [9:0]y; // current y - 10 bits = 1024 ... a little bit more than we need
 
 /* the 3 signals to set to write to the picture */
-wire [14:0] the_vga_draw_frame_write_mem_address;
-wire [23:0] the_vga_draw_frame_write_mem_data;
-wire the_vga_draw_frame_write_a_pixel;
+reg [14:0] the_vga_draw_frame_write_mem_address;
+reg [23:0] the_vga_draw_frame_write_mem_data;
+reg the_vga_draw_frame_write_a_pixel;
+
+wire [14:0] bg_mem_address;
+wire [23:0] bg_mem_data;
+wire bg_write_pixel;
 
 Background bg_inst (
 	.clk (clk),
 	.rst (rst),
-	.mem_address (the_vga_draw_frame_write_mem_address),
-	.mem_data ( the_vga_draw_frame_write_mem_data),
-	.write_pixel (the_vga_draw_frame_write_a_pixel)
+	.mem_address (bg_mem_address),
+	.mem_data (bg_mem_data),
+	.write_pixel (bg_write_pixel)
 );
+
 /* This is the frame driver point that you can write to the draw_frame */
 vga_frame_driver my_frame_driver(
 	.clk(clk),
@@ -188,6 +193,164 @@ reg [14:0] idx_location;
  - FLAG logic is a bad way to approach this, but I was lazy - I should implement this as an FSM for the button grabs.  */
 reg flag1;
 reg flag2;
+
+// =========================================================================
+// 60Hz FRAME TICK & MARIO MOVEMENT FSM
+// =========================================================================
+reg frame_done_check;
+always @(posedge clk or negedge rst) begin
+	if (!rst)
+		frame_done_check <= 1'b0;
+	else
+		frame_done_check <= frame_done;
+end
+wire frame_tick = frame_done && !frame_done_check;
+
+wire [8:0] mario_x;
+wire left;
+
+movement_fsm movement(
+	.clk(clk),
+	.rst(rst),
+	.frame_tick(frame_tick),
+	.KEY(KEY[2:0]),
+	.mario_x(mario_x),
+	.left(left)
+);
+
+// =========================================================================
+// VIRTUAL COORDINATES (160x120) & SCENES
+// =========================================================================
+reg [7:0] vx;
+reg [6:0] vy;
+
+wire [23:0] scene1_color;
+wire [23:0] scene2_color;
+wire [23:0] scene3_color;
+
+scene1 u_scene1 (
+	.vx(vx),
+	.vy(vy),
+	.color(scene1_color)
+);
+
+scene2 u_scene2 (
+	.vx(vx),
+	.vy(vy),
+	.color(scene2_color)
+);
+
+scene3 u_scene3 (
+	.vx(vx),
+	.vy(vy),
+	.color(scene3_color)
+);
+
+reg [23:0] scene_rgb;
+always @(*) begin
+	case (SW_db[1:0])
+		2'b00: scene_rgb = scene1_color;
+		2'b01: scene_rgb = scene1_color;
+		2'b10: scene_rgb = scene2_color;
+		2'b11: scene_rgb = scene3_color;
+	endcase
+end
+
+// =========================================================================
+// MARIO COORDINATES & SPRITE ROM LOOKUP (Full subtraction prevents slicing)
+// =========================================================================
+wire [7:0] mario_vx = mario_x[8:1];
+localparam [6:0] MARIO_VY = 7'd88; // 88 + 16 = 104 (top of ground)
+
+wire in_box = (vx >= mario_vx) &&
+              (vx <  mario_vx + 8'd16) &&
+              (vy >= MARIO_VY) &&
+              (vy <  MARIO_VY + 7'd16);
+
+wire [7:0] diff_x = vx - mario_vx;
+wire [6:0] diff_y = vy - MARIO_VY;
+
+wire [3:0] rel_x = diff_x[3:0];
+wire [3:0] rel_y = diff_y[3:0];
+wire [3:0] rom_x = left ? ~rel_x : rel_x;
+
+wire [3:0] mario_color;
+mario_sprite_rom_inline u_mario_rom (
+	.frame_id ({2'b00, left}),
+	.row (rel_y),
+	.col (rom_x),
+	.color_idx (mario_color)
+);
+
+wire draw_mario = in_box && (mario_color != 4'h0);
+
+reg [23:0] mario_rgb;
+always @(*) begin
+	case (mario_color)
+		4'h1: mario_rgb = 24'hD82800; // Mario Red
+		4'h2: mario_rgb = 24'hFC9838; // Skin / Peach
+		4'h3: mario_rgb = 24'h887000; // Hair / Boots Brown
+		default: mario_rgb = 24'h5C94FC;
+	endcase
+end
+
+wire [23:0] final_rgb = draw_mario ? mario_rgb : scene_rgb;
+
+// =========================================================================
+// WRITE TO FRAME BUFFER (Only during !active_pixels to prevent scanline lines)
+// =========================================================================
+wire [14:0] calc_addr = ({7'd0, vx} * 15'd120) + {8'd0, vy};
+
+reg [1:0] wr_state;
+localparam WR_SETUP = 2'd0,
+           WR_PULSE = 2'd1,
+           WR_HOLD  = 2'd2;
+
+always @(posedge clk or negedge rst) begin
+	if (!rst) begin
+		wr_state                             <= WR_SETUP;
+		idx_location                         <= 15'd0;
+		vx                                   <= 8'd0;
+		vy                                   <= 7'd0;
+		the_vga_draw_frame_write_mem_address <= 15'd0;
+		the_vga_draw_frame_write_mem_data    <= 24'd0;
+		the_vga_draw_frame_write_a_pixel     <= 1'b0;
+	end else if (!active_pixels) begin
+		case (wr_state)
+			WR_SETUP: begin
+				the_vga_draw_frame_write_a_pixel     <= 1'b0;
+				idx_location                         <= calc_addr;
+				the_vga_draw_frame_write_mem_address <= calc_addr;
+				the_vga_draw_frame_write_mem_data    <= final_rgb;
+				wr_state                             <= WR_PULSE;
+			end
+
+			WR_PULSE: begin
+				the_vga_draw_frame_write_a_pixel <= 1'b1;
+				wr_state                         <= WR_HOLD;
+			end
+
+			WR_HOLD: begin
+				the_vga_draw_frame_write_a_pixel <= 1'b0;
+				if (vx == VIRTUAL_PIXEL_WIDTH - 1) begin
+					vx <= 8'd0;
+					if (vy == VIRTUAL_PIXEL_HEIGHT - 1)
+						vy <= 7'd0;
+					else
+						vy <= vy + 7'd1;
+				end else begin
+					vx <= vx + 8'd1;
+				end
+				wr_state <= WR_SETUP;
+			end
+
+			default: wr_state <= WR_SETUP;
+		endcase
+	end else begin
+		the_vga_draw_frame_write_a_pixel <= 1'b0;
+		wr_state                         <= WR_SETUP;
+	end
+end
 
 // Just so I can see the address being calculated
 assign LEDR = the_vga_draw_frame_write_mem_address[9:0];
