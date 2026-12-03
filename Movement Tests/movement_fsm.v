@@ -18,15 +18,15 @@ parameter  START = 4'd0,
 			  FALL_R = 4'd8,
 			  FALL_L = 4'd9;
 
-reg floor = 8'd192;			  
+reg [7:0] floor = 8'd192;			  
 			  
-reg [2:0] S;
-reg [2:0] NS;
+reg [3:0] S;
+reg [3:0] NS;
 reg [7:0] velocity;
 reg gravity;
 
-wire left_btn = (KEY[0] == 1'b0 && KEY[2] == 1'b1);
-wire right_btn = (KEY[2] == 1'b0 && KEY[1] == 1'b1);
+wire left_btn = (KEY[2] == 1'b0 && KEY[0] == 1'b1);
+wire right_btn = (KEY[0] == 1'b0 && KEY[2] == 1'b1);
 wire jump_btn = (KEY[1] == 1'b0);
 
 always @(posedge clk or negedge rst) begin
@@ -212,12 +212,14 @@ end
 always @(posedge clk or negedge rst) begin
 		if(rst == 1'b0) begin
 			mario_x <= 9'd60;
+			mario_y <= floor;
 			left <= 1'b0;
 			frame <= 3'd0;
 			velocity <= 8'd0;
 			gravity <= 1'b0;
 		end
 		else if (frame_tick) begin
+			gravity <= ~gravity;
 			case(S)
 				START: begin
 					mario_x <= 9'd60;

@@ -98,7 +98,7 @@ module vga_driver_to_frame_buf (
 
     wire [3:0] rel_x = log_x[3:0] - mario_x[3:0];
     wire [3:0] rel_y = log_y[3:0] - mario_y[3:0];
-    wire [3:0] rom_x = ~KEY[2] ? ~rel_x : rel_x;
+    wire [3:0] rom_x = left ? ~rel_x : rel_x;
 
     // =========================================================================
     // 3. INLINE SPRITE ROM LOOKUP
