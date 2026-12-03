@@ -1,4 +1,4 @@
-// scenes.v - Holds all Mario scene modules in one file
+// scenes.v - Holds all Mario scene modules in one file (Blocks scaled 1.5x to 12x12)
 
 // =========================================================================
 // SCENE 1: World 1-1 Opening (Hills, Clouds, Question/Brick Blocks, Ground)
@@ -17,6 +17,9 @@ module scene1 (
                       HILL_GREEN  = 24'h00A800,
                       BLACK       = 24'h000000;
 
+    // 12-pixel tile offsets for the 5-block cluster (vx: 68..127 -> 5 * 12 = 60 px)
+    wire [7:0] cluster_x = vx - 8'd68;
+
     always @(*) begin
         color = SKY_BLUE;
 
@@ -34,29 +37,35 @@ module scene1 (
             color = CLOUD_WHITE;
         end
 
-        // Low Floating Blocks Row (vy: 72..79, 8x8 virtual pixel tiles)
-        if (vy >= 7'd72 && vy < 7'd80) begin
-            // Single "?" Block (vx: 40..47)
-            if (vx >= 8'd40 && vx < 8'd48) begin
-                if (vx == 8'd40 || vx == 8'd47 || vy == 7'd72 || vy == 7'd79)
+        // Low Floating Blocks Row (vy: 68..79, 12x12 virtual pixel tiles)
+        if (vy >= 7'd68 && vy < 7'd80) begin
+            // Single "?" Block (vx: 36..47 -> 12x12)
+            if (vx >= 8'd36 && vx < 8'd48) begin
+                if (vx == 8'd36 || vx == 8'd47 || vy == 7'd68 || vy == 7'd79)
                     color = BLACK;
                 else
                     color = BLOCK_GOLD;
             end
-            // Brick-?-Brick-?-Brick Cluster (vx: 72..111)
-            else if (vx >= 8'd72 && vx < 8'd112) begin
-                if (vx[2:0] == 3'd0 || vx[2:0] == 3'd7 || vy == 7'd72 || vy == 7'd79)
+            // Brick-?-Brick-?-Brick Cluster (vx: 68..127 -> five 12x12 blocks)
+            else if (vx >= 8'd68 && vx < 8'd128) begin
+                if (cluster_x == 8'd0  || cluster_x == 8'd11 ||
+                    cluster_x == 8'd12 || cluster_x == 8'd23 ||
+                    cluster_x == 8'd24 || cluster_x == 8'd35 ||
+                    cluster_x == 8'd36 || cluster_x == 8'd47 ||
+                    cluster_x == 8'd48 || cluster_x == 8'd59 ||
+                    vy == 7'd68 || vy == 7'd79)
                     color = BLACK;
-                else if ((vx >= 8'd80 && vx < 8'd88) || (vx >= 8'd96 && vx < 8'd104))
+                else if ((cluster_x >= 8'd12 && cluster_x < 8'd24) ||
+                         (cluster_x >= 8'd36 && cluster_x < 8'd48))
                     color = BLOCK_GOLD; // "?" blocks
                 else
                     color = BLOCK_BRN;  // Brick blocks
             end
         end
 
-        // High "?" Block above cluster (vy: 40..47, vx: 88..95)
-        if (vy >= 7'd40 && vy < 7'd48 && vx >= 8'd88 && vx < 8'd96) begin
-            if (vx == 8'd88 || vx == 8'd95 || vy == 7'd40 || vy == 7'd47)
+        // High "?" Block above cluster (vy: 34..45, vx: 92..103 -> 12x12)
+        if (vy >= 7'd34 && vy < 7'd46 && vx >= 8'd92 && vx < 8'd104) begin
+            if (vx == 8'd92 || vx == 8'd103 || vy == 7'd34 || vy == 7'd45)
                 color = BLACK;
             else
                 color = BLOCK_GOLD;
@@ -92,6 +101,9 @@ module scene2 (
                       CLOUD_WHITE = 24'hFCFCFC,
                       BLACK       = 24'h000000;
 
+    // 12-pixel tile offset for the 3-block bridge (vx: 92..127 -> 3 * 12 = 36 px)
+    wire [7:0] bridge_x = vx - 8'd92;
+
     always @(*) begin
         color = SKY_BLUE;
 
@@ -126,9 +138,12 @@ module scene2 (
             else color = PIPE_GREEN;
         end
 
-        // Floating Brick Bridge over the Pit (vy: 64..71, vx: 96..119)
-        if (vy >= 7'd64 && vy < 7'd72 && vx >= 8'd96 && vx < 8'd120) begin
-            if (vx[2:0] == 3'd0 || vx[2:0] == 3'd7 || vy == 7'd64 || vy == 7'd71)
+        // Floating Brick Bridge over the Pit (vy: 60..71, vx: 92..127 -> three 12x12 blocks)
+        if (vy >= 7'd60 && vy < 7'd72 && vx >= 8'd92 && vx < 8'd128) begin
+            if (bridge_x == 8'd0  || bridge_x == 8'd11 ||
+                bridge_x == 8'd12 || bridge_x == 8'd23 ||
+                bridge_x == 8'd24 || bridge_x == 8'd35 ||
+                vy == 7'd60 || vy == 7'd71)
                 color = BLACK;
             else
                 color = BLOCK_BRN;
@@ -165,35 +180,42 @@ module scene3 (
     always @(*) begin
         color = SKY_BLUE;
 
-        // Ascending Brick Staircase (4 steps, each 8x8 virtual pixels, vx: 16..47)
-        if (vy >= 7'd72 && vy < 7'd104 && vx >= 8'd16 && vx < 8'd48) begin
-            if ((vx >= 8'd40) ||
-                (vx >= 8'd32 && vy >= 7'd80) ||
-                (vx >= 8'd24 && vy >= 7'd88) ||
-                (vx >= 8'd16 && vy >= 7'd96)) begin
-                if (vx[2:0] == 3'd0 || vx[2:0] == 3'd7 || vy[2:0] == 3'd0 || vy[2:0] == 3'd7)
+        // Ascending Brick Staircase (4 steps, each 12x12 virtual pixels, vx: 8..55)
+        if (vy >= 7'd56 && vy < 7'd104 && vx >= 8'd8 && vx < 8'd56) begin
+            if ((vx >= 8'd44) ||
+                (vx >= 8'd32 && vy >= 7'd68) ||
+                (vx >= 8'd20 && vy >= 7'd80) ||
+                (vx >= 8'd8  && vy >= 7'd92)) begin
+                if (vx == 8'd8  || vx == 8'd19 ||
+                    vx == 8'd20 || vx == 8'd31 ||
+                    vx == 8'd32 || vx == 8'd43 ||
+                    vx == 8'd44 || vx == 8'd55 ||
+                    vy == 7'd56 || vy == 7'd67 ||
+                    vy == 7'd68 || vy == 7'd79 ||
+                    vy == 7'd80 || vy == 7'd91 ||
+                    vy == 7'd92 || vy == 7'd103)
                     color = BLACK;
                 else
                     color = BLOCK_BRN;
             end
         end
 
-        // Flagpole Base Block (vx: 76..83, vy: 96..103)
-        if (vy >= 7'd96 && vy < 7'd104 && vx >= 8'd76 && vx < 8'd84) begin
-            if (vx == 8'd76 || vx == 8'd83 || vy == 7'd96 || vy == 7'd103)
+        // Flagpole Base Block (vx: 74..85, vy: 92..103 -> 12x12)
+        if (vy >= 7'd92 && vy < 7'd104 && vx >= 8'd74 && vx < 8'd86) begin
+            if (vx == 8'd74 || vx == 8'd85 || vy == 7'd92 || vy == 7'd103)
                 color = BLACK;
             else
                 color = BLOCK_BRN;
         end
 
-        // Flagpole Shaft & Top Finial (vx: 79..80, vy: 32..95)
-        if (vy >= 7'd32 && vy < 7'd96 && vx >= 8'd79 && vx <= 8'd80)
+        // Flagpole Shaft & Top Finial (vx: 79..80, vy: 28..91)
+        if (vy >= 7'd28 && vy < 7'd92 && vx >= 8'd79 && vx <= 8'd80)
             color = POLE_WHITE;
-        if (vy >= 7'd28 && vy < 7'd32 && vx >= 8'd78 && vx <= 8'd81)
+        if (vy >= 7'd24 && vy < 7'd28 && vx >= 8'd78 && vx <= 8'd81)
             color = FLAG_GREEN;
 
-        // Green Flag (vx: 67..78, vy: 34..43)
-        if (vy >= 7'd34 && vy < 7'd44 && vx >= 8'd67 && vx < 8'd79)
+        // Green Flag (vx: 67..78, vy: 30..39)
+        if (vy >= 7'd30 && vy < 7'd40 && vx >= 8'd67 && vx < 8'd79)
             color = FLAG_GREEN;
 
         // Castle on Right (vx: 112..143, vy: 68..103)
