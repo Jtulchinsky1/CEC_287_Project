@@ -1,0 +1,365 @@
+module vga_driver_to_frame_buf	(
+    	//////////// ADC //////////
+	//output		          		ADC_CONVST,
+	//output		          		ADC_DIN,
+	//input 		          		ADC_DOUT,
+	//output		          		ADC_SCLK,
+
+	//////////// Audio //////////
+	//input 		          		AUD_ADCDAT,
+	//inout 		          		AUD_ADCLRCK,
+	//inout 		          		AUD_BCLK,
+	//output		          		AUD_DACDAT,
+	//inout 		          		AUD_DACLRCK,
+	//output		          		AUD_XCK,
+
+	//////////// CLOCK //////////
+	//input 		          		CLOCK2_50,
+	//input 		          		CLOCK3_50,
+	//input 		          		CLOCK4_50,
+	input 		          		CLOCK_50,
+
+	//////////// SDRAM //////////
+	//output		    [12:0]		DRAM_ADDR,
+	//output		     [1:0]		DRAM_BA,
+	//output		          		DRAM_CAS_N,
+	//output		          		DRAM_CKE,
+	//output		          		DRAM_CLK,
+	//output		          		DRAM_CS_N,
+	//inout 		    [15:0]		DRAM_DQ,
+	//output		          		DRAM_LDQM,
+	//output		          		DRAM_RAS_N,
+	//output		          		DRAM_UDQM,
+	//output		          		DRAM_WE_N,
+
+	//////////// I2C for Audio and Video-In //////////
+	//output		          		FPGA_I2C_SCLK,
+	//inout 		          		FPGA_I2C_SDAT,
+
+	//////////// SEG7 //////////
+	output		     [6:0]		HEX0,
+	output		     [6:0]		HEX1,
+	output		     [6:0]		HEX2,
+	output		     [6:0]		HEX3,
+	//output		     [6:0]		HEX4,
+	//output		     [6:0]		HEX5,
+
+	//////////// IR //////////
+	//input 		          		IRDA_RXD,
+	//output		          		IRDA_TXD,
+
+	//////////// KEY //////////
+	input 		     [3:0]		KEY,
+
+	//////////// LED //////////
+	output		     [9:0]		LEDR,
+
+	//////////// PS2 //////////
+	//inout 		          		PS2_CLK,
+	//inout 		          		PS2_CLK2,
+	//inout 		          		PS2_DAT,
+	//inout 		          		PS2_DAT2,
+
+	//////////// SW //////////
+	input 		     [9:0]		SW,
+
+	//////////// Video-In //////////
+	//input 		          		TD_CLK27,
+	//input 		     [7:0]		TD_DATA,
+	//input 		          		TD_HS,
+	//output		          		TD_RESET_N,
+	//input 		          		TD_VS,
+
+	//////////// VGA //////////
+	output		          		VGA_BLANK_N,
+	output		     [7:0]		VGA_B,
+	output		          		VGA_CLK,
+	output		     [7:0]		VGA_G,
+	output		          		VGA_HS,
+	output		     [7:0]		VGA_R,
+	output		          		VGA_SYNC_N,
+	output		          		VGA_VS
+
+	//////////// GPIO_0, GPIO_0 connect to GPIO Default //////////
+	//inout 		    [35:0]		GPIO_0,
+
+	//////////// GPIO_1, GPIO_1 connect to GPIO Default //////////
+	//inout 		    [35:0]		GPIO_1
+
+);
+
+// Turn off all displays.
+assign	HEX0		=	7'h00;
+assign	HEX1		=	7'h00;
+assign	HEX2		=	7'h00;
+assign	HEX3		=	7'h00;
+
+// DONE STANDARD PORT DECLARATION ABOVE
+/* HANDLE SIGNALS FOR CIRCUIT */
+wire clk;
+wire rst;
+
+assign clk = CLOCK_50;
+assign rst = ~SW[9];
+
+wire [9:0]SW_db;
+
+debounce_switches db(
+.clk(clk),
+.rst(rst),
+.SW(SW), 
+.SW_db(SW_db)
+);
+
+// VGA DRIVER
+wire active_pixels; // is on when we're in the active draw space
+wire frame_done;
+wire [9:0]x; // current x
+wire [9:0]y; // current y - 10 bits = 1024 ... a little bit more than we need
+
+/* the 3 signals to set to write to the picture */
+reg [14:0] the_vga_draw_frame_write_mem_address;
+reg [23:0] the_vga_draw_frame_write_mem_data;
+reg the_vga_draw_frame_write_a_pixel;
+
+wire [14:0] bg_mem_address;
+wire [23:0] bg_mem_data;
+wire bg_write_pixel;
+
+Background bg_inst (
+	.clk (clk),
+	.rst (rst),
+	.mem_address (bg_mem_address),
+	.mem_data (bg_mem_data),
+	.write_pixel (bg_write_pixel)
+);
+
+/* This is the frame driver point that you can write to the draw_frame */
+vga_frame_driver my_frame_driver(
+	.clk(clk),
+	.rst(rst),
+
+	.active_pixels(active_pixels),
+	.frame_done(frame_done),
+
+	.x(x),
+	.y(y),
+
+	.VGA_BLANK_N(VGA_BLANK_N),
+	.VGA_CLK(VGA_CLK),
+	.VGA_HS(VGA_HS),
+	.VGA_SYNC_N(VGA_SYNC_N),
+	.VGA_VS(VGA_VS),
+	.VGA_B(VGA_B),
+	.VGA_G(VGA_G),
+	.VGA_R(VGA_R),
+
+	/* writes to the frame buf - you need to figure out how x and y or other details provide a translation */
+	.the_vga_draw_frame_write_mem_address(the_vga_draw_frame_write_mem_address),
+	.the_vga_draw_frame_write_mem_data(the_vga_draw_frame_write_mem_data),
+	.the_vga_draw_frame_write_a_pixel(the_vga_draw_frame_write_a_pixel)
+);
+
+reg [15:0]i;
+reg [7:0]S;
+reg [7:0]NS;
+parameter 
+	START 			= 8'd0,
+	// W2M is write to memory
+	W2M_INIT 		= 8'd1,
+	W2M_COND 		= 8'd2,
+	W2M_INC 			= 8'd3,
+	W2M_DONE 		= 8'd4,
+	// The RFM = READ_FROM_MEMOERY reading cycles
+	RFM_INIT_START = 8'd5,
+	RFM_INIT_WAIT 	= 8'd6,
+	RFM_DRAWING 	= 8'd7,
+	ERROR 			= 8'hFF;
+
+parameter MEMORY_SIZE = 16'd19200; // 160*120 // Number of memory spots ... highly reduced since memory is slow
+parameter PIXEL_VIRTUAL_SIZE = 16'd4; // Pixels per spot - therefore 4x4 pixels are drawn per memory location
+
+/* ACTUAL VGA RESOLUTION */
+parameter VGA_WIDTH = 16'd640; 
+parameter VGA_HEIGHT = 16'd480;
+
+/* Our reduced RESOLUTION 160 by 120 needs a memory of 19,200 words each 24 bits wide */
+parameter VIRTUAL_PIXEL_WIDTH = VGA_WIDTH/PIXEL_VIRTUAL_SIZE; // 160
+parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
+
+/* idx_location stores all the locations in the */
+reg [14:0] idx_location;
+/* !!!!!!!!!NOTE!!!!!!!
+ - FLAG logic is a bad way to approach this, but I was lazy - I should implement this as an FSM for the button grabs.  */
+reg flag1;
+reg flag2;
+
+// =========================================================================
+// 60Hz FRAME TICK & MARIO MOVEMENT FSM
+// =========================================================================
+reg frame_done_check;
+always @(posedge clk or negedge rst) begin
+	if (!rst)
+		frame_done_check <= 1'b0;
+	else
+		frame_done_check <= frame_done;
+end
+wire frame_tick = frame_done && !frame_done_check;
+
+wire [8:0] mario_x;
+wire left;
+
+movement_fsm movement(
+	.clk(clk),
+	.rst(rst),
+	.frame_tick(frame_tick),
+	.KEY(KEY[2:0]),
+	.mario_x(mario_x),
+	.left(left)
+);
+
+// =========================================================================
+// VIRTUAL COORDINATES (160x120) & SCENES
+// =========================================================================
+reg [7:0] vx;
+reg [6:0] vy;
+
+wire [23:0] scene1_color;
+wire [23:0] scene2_color;
+wire [23:0] scene3_color;
+
+scene1 u_scene1 (
+	.vx(vx),
+	.vy(vy),
+	.color(scene1_color)
+);
+
+scene2 u_scene2 (
+	.vx(vx),
+	.vy(vy),
+	.color(scene2_color)
+);
+
+scene3 u_scene3 (
+	.vx(vx),
+	.vy(vy),
+	.color(scene3_color)
+);
+
+reg [23:0] scene_rgb;
+always @(*) begin
+	case (SW_db[1:0])
+		2'b00: scene_rgb = scene1_color;
+		2'b01: scene_rgb = scene1_color;
+		2'b10: scene_rgb = scene2_color;
+		2'b11: scene_rgb = scene3_color;
+	endcase
+end
+
+// =========================================================================
+// MARIO COORDINATES & SPRITE ROM LOOKUP
+// =========================================================================
+wire [7:0] mario_vx = mario_x[8:1];
+localparam [6:0] MARIO_VY = 7'd88; // 88 + 16 = 104 (top of ground)
+
+wire in_box = (vx >= mario_vx) &&
+              (vx <  mario_vx + 8'd16) &&
+              (vy >= MARIO_VY) &&
+              (vy <  MARIO_VY + 7'd16);
+
+wire [3:0] rel_x = vx[3:0] - mario_vx[3:0];
+wire [3:0] rel_y = vy[3:0] - MARIO_VY[3:0];
+wire [3:0] rom_x = left ? ~rel_x : rel_x;
+
+wire [3:0] mario_color;
+mario_sprite_rom_inline u_mario_rom (
+	.frame_id ({2'b00, left}),
+	.row (rel_y),
+	.col (rom_x),
+	.color_idx (mario_color)
+);
+
+wire draw_mario = in_box && (mario_color != 4'h0);
+
+reg [23:0] mario_rgb;
+always @(*) begin
+	case (mario_color)
+		4'h1: mario_rgb = 24'hD82800; // Mario Red
+		4'h2: mario_rgb = 24'hFC9838; // Skin / Peach
+		4'h3: mario_rgb = 24'h887000; // Hair / Boots Brown
+		default: mario_rgb = 24'h5C94FC;
+	endcase
+end
+
+wire [23:0] final_rgb = draw_mario ? mario_rgb : scene_rgb;
+
+// =========================================================================
+// WRITE TO FRAME BUFFER (Background clear on reset, then Scene + Mario)
+// =========================================================================
+wire bg_done = (bg_mem_address >= 15'd19200) && !bg_write_pixel;
+
+reg [1:0] wr_state;
+localparam WR_SETUP = 2'd0,
+           WR_PULSE = 2'd1,
+           WR_HOLD  = 2'd2;
+
+always @(posedge clk or negedge rst) begin
+	if (!rst) begin
+		wr_state                             <= WR_SETUP;
+		idx_location                         <= 15'd0;
+		vx                                   <= 8'd0;
+		vy                                   <= 7'd0;
+		the_vga_draw_frame_write_mem_address <= 15'd0;
+		the_vga_draw_frame_write_mem_data    <= 24'd0;
+		the_vga_draw_frame_write_a_pixel     <= 1'b0;
+	end else begin
+		if (!bg_done) begin
+			the_vga_draw_frame_write_mem_address <= bg_mem_address;
+			the_vga_draw_frame_write_mem_data    <= bg_mem_data;
+			the_vga_draw_frame_write_a_pixel     <= bg_write_pixel;
+			wr_state                             <= WR_SETUP;
+			idx_location                         <= 15'd0;
+			vx                                   <= 8'd0;
+			vy                                   <= 7'd0;
+		end else begin
+			case (wr_state)
+				WR_SETUP: begin
+					the_vga_draw_frame_write_a_pixel     <= 1'b0;
+					the_vga_draw_frame_write_mem_address <= idx_location;
+					the_vga_draw_frame_write_mem_data    <= final_rgb;
+					wr_state                             <= WR_PULSE;
+				end
+
+				WR_PULSE: begin
+					the_vga_draw_frame_write_a_pixel <= 1'b1;
+					wr_state                         <= WR_HOLD;
+				end
+
+				WR_HOLD: begin
+					the_vga_draw_frame_write_a_pixel <= 1'b0;
+					if (vx == VIRTUAL_PIXEL_WIDTH - 1) begin
+						vx <= 8'd0;
+						if (vy == VIRTUAL_PIXEL_HEIGHT - 1) begin
+							vy           <= 7'd0;
+							idx_location <= 15'd0;
+						end else begin
+							vy           <= vy + 7'd1;
+							idx_location <= idx_location + 15'd1;
+						end
+					end else begin
+						vx           <= vx + 8'd1;
+						idx_location <= idx_location + 15'd1;
+					end
+					wr_state <= WR_SETUP;
+				end
+
+				default: wr_state <= WR_SETUP;
+			endcase
+		end
+	end
+end
+
+// LEDR[9] lights up once Background finishes and Scene+Mario writer is active
+assign LEDR = {bg_done, the_vga_draw_frame_write_mem_address[8:0]};
+
+endmodule
