@@ -188,11 +188,18 @@ parameter VIRTUAL_PIXEL_WIDTH = VGA_WIDTH/PIXEL_VIRTUAL_SIZE; // 160
 parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
 
 localparam [7:0] MARIO_H   = 8'd16;
+localparam [7:0] GOOMBA_SZ = 8'd12; // 25% smaller than 16x16 (12x12 virtual pixels)
 localparam [7:0] GROUND_VY = 8'd104;
 
 // Symmetric Mario body bounds inside his 16x16 sprite (3px transparent margin each side)
 localparam [7:0] BODY_L = 8'd3;
 localparam [7:0] BODY_R = 8'd12;
+
+// Flagpole win states (Climb to top of pole -> Slide down to base block)
+localparam [1:0] WIN_NONE  = 2'd0,
+                 WIN_CLIMB = 2'd1,
+                 WIN_SLIDE = 2'd2,
+                 WIN_DONE  = 2'd3;
 
 /* idx_location stores all the locations in the */
 reg [14:0] idx_location;
@@ -332,12 +339,13 @@ function is_solid;
 endfunction
 
 // =========================================================================
-// BI-DIRECTIONAL WALLS, UNDERSIDE HEAD-BONK, FLOOR HEIGHT & FLAGPOLE
+// BI-DIRECTIONAL WALLS, UNDERSIDE HEAD-BONK, FLOOR HEIGHT & FLAGPOLE WIN
 // =========================================================================
 reg [8:0] prev_mario_x;
 reg [7:0] screen_vx;       // Mario X in virtual coordinates (0..159)
 reg [2:0] scene_idx;
-reg       flag_reached;    // High once Mario touches Scene 8 flagpole shaft
+reg [1:0] win_state;       // WIN_NONE -> WIN_CLIMB -> WIN_SLIDE -> WIN_DONE
+reg [6:0] win_vy;          // Override virtual Y during flagpole climb & slide
 
 wire signed [8:0] raw_dx  = $signed(mario_x - prev_mario_x);
 wire signed [7:0] step_vx = (raw_dx > 9'sd0) ? 8'sd1 :
@@ -505,21 +513,55 @@ always @(*) begin
 	dynamic_floor = (mario_top_vy + 8'd8) << 1; // 88 -> 192 on ground
 end
 
+// =========================================================================
+// SCENE PROGRESSION & FLAGPOLE WIN ANIMATION (Climb to Top -> Slide Down)
+// =========================================================================
 always @(posedge clk or negedge rst) begin
 	if (!rst) begin
 		prev_mario_x <= 9'd60;
 		screen_vx    <= 8'd8;
 		scene_idx    <= 3'd0;
-		flag_reached <= 1'b0;
+		win_state    <= WIN_NONE;
+		win_vy       <= 7'd88;
 	end else if (frame_tick) begin
 		prev_mario_x <= mario_x;
 
-		if (!flag_reached) begin
-			screen_vx <= next_vx;
-			scene_idx <= next_scene_idx;
-			if (pole_touch)
-				flag_reached <= 1'b1;
-		end
+		case (win_state)
+			WIN_NONE: begin
+				screen_vx <= next_vx;
+				scene_idx <= next_scene_idx;
+				if (pole_touch) begin
+					win_state <= WIN_CLIMB;
+					screen_vx <= 8'd72;       // Center Mario on flagpole shaft (vx: 79..80)
+					win_vy    <= cur_vy[6:0]; // Start climb from current height
+				end
+			end
+
+			WIN_CLIMB: begin
+				screen_vx <= 8'd72;
+				if (win_vy > 7'd24) begin
+					win_vy <= win_vy - 7'd1;  // Rise smoothly to top finial (vy = 24)
+				end else begin
+					win_vy    <= 7'd24;
+					win_state <= WIN_SLIDE;
+				end
+			end
+
+			WIN_SLIDE: begin
+				screen_vx <= 8'd72;
+				if (win_vy < 7'd76) begin
+					win_vy <= win_vy + 7'd1;  // Slide down onto flagpole base block (feet at 92)
+				end else begin
+					win_vy    <= 7'd76;
+					win_state <= WIN_DONE;
+				end
+			end
+
+			WIN_DONE: begin
+				screen_vx <= 8'd72;
+				win_vy    <= 7'd76;           // Hold at base of flagpole until SW[9] reset
+			end
+		endcase
 	end
 end
 
@@ -556,10 +598,11 @@ always @(*) begin
 end
 
 // =========================================================================
-// MARIO & GOOMBA COORDINATES & 16x16 SPRITE ROM LOOKUPS
+// MARIO & 25%-SHRUNK GOOMBA (12x12) SPRITE ROM LOOKUPS
 // =========================================================================
 wire [7:0] mario_vx = screen_vx;
-wire [6:0] mario_vy = cur_vy[6:0];
+wire [6:0] mario_vy = (win_state != WIN_NONE) ? win_vy : cur_vy[6:0];
+wire       mario_dir = (win_state != WIN_NONE) ? 1'b0 : left;
 
 wire in_box = (vx >= mario_vx) &&
               (vx <  mario_vx + 8'd16) &&
@@ -571,30 +614,51 @@ wire [6:0] diff_y = vy - mario_vy;
 
 wire [3:0] rel_x = diff_x[3:0];
 wire [3:0] rel_y = diff_y[3:0];
-wire [3:0] rom_x = left ? ~rel_x : rel_x;
+wire [3:0] rom_x = mario_dir ? ~rel_x : rel_x;
 
 wire [3:0] mario_color;
 mario_sprite_rom_inline u_mario_rom (
-	.frame_id ({2'b00, left}),
+	.frame_id ({2'b00, mario_dir}),
 	.row (rel_y),
 	.col (rom_x),
 	.color_idx (mario_color)
 );
 
-// Goomba virtual coordinates (scaled from 320x240 logical space to 160x120)
+// Goomba shrunk by 25%: 12x12 virtual bounding box sitting flush on GROUND_VY (104 - 12 = 92)
 wire [7:0] goomba_vx = goomba_x[8:1];
-wire [6:0] goomba_vy = (goomba_y[7:1] >= 7'd8) ? (goomba_y[7:1] - 7'd8) : 7'd0;
+wire [6:0] goomba_vy = (goomba_y[7:1] >= 7'd4) ? (goomba_y[7:1] - 7'd4) : 7'd0;
 
 wire in_goomba_box = (vx >= goomba_vx) &&
-                     (vx <  goomba_vx + 8'd16) &&
+                     (vx <  goomba_vx + GOOMBA_SZ) &&
                      (vy >= goomba_vy) &&
-                     (vy <  goomba_vy + 7'd16);
+                     (vy <  goomba_vy + GOOMBA_SZ[6:0]);
 
 wire [7:0] g_diff_x = vx - goomba_vx;
 wire [6:0] g_diff_y = vy - goomba_vy;
 
-wire [3:0] g_rel_x = g_diff_x[3:0];
-wire [3:0] g_rel_y = g_diff_y[3:0];
+// Nearest-neighbor 3/4 scale map (0..11 -> 0..15) so 16x16 ROM renders cleanly at 12x12
+function [3:0] scale_12_to_16;
+	input [3:0] idx;
+	begin
+		case (idx)
+			4'd0:  scale_12_to_16 = 4'd0;
+			4'd1:  scale_12_to_16 = 4'd1;
+			4'd2:  scale_12_to_16 = 4'd3;
+			4'd3:  scale_12_to_16 = 4'd4;
+			4'd4:  scale_12_to_16 = 4'd5;
+			4'd5:  scale_12_to_16 = 4'd7;
+			4'd6:  scale_12_to_16 = 4'd8;
+			4'd7:  scale_12_to_16 = 4'd9;
+			4'd8:  scale_12_to_16 = 4'd11;
+			4'd9:  scale_12_to_16 = 4'd12;
+			4'd10: scale_12_to_16 = 4'd13;
+			default: scale_12_to_16 = 4'd15;
+		endcase
+	end
+endfunction
+
+wire [3:0] g_rel_x = scale_12_to_16(g_diff_x[3:0]);
+wire [3:0] g_rel_y = scale_12_to_16(g_diff_y[3:0]);
 wire [3:0] g_rom_x = walk_flip ? ~g_rel_x : g_rel_x;
 
 wire [3:0] goomba_color;
@@ -681,6 +745,6 @@ always @(posedge clk or negedge rst) begin
 end
 
 // LEDR[9:7] shows current scene (0..7), LEDR[6] shows flagpole win, LEDR[5:0] shows write address
-assign LEDR = {scene_idx, flag_reached, the_vga_draw_frame_write_mem_address[5:0]};
+assign LEDR = {scene_idx, (win_state != WIN_NONE), the_vga_draw_frame_write_mem_address[5:0]};
 
 endmodule
