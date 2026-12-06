@@ -3,51 +3,83 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -15.464
-TNS   : -39636.156
+Slack : -18.368
+TNS   : -39302.540
 
 Type  : Slow 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.423
+Slack : 0.327
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'CLOCK_50'
+Slack : -1.427
+TNS   : -52.335
+
+Type  : Slow 1100mV 85C Model Removal 'CLOCK_50'
+Slack : 0.796
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -2.174
-TNS   : -28712.892
+TNS   : -28748.860
 
 Type  : Slow 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -15.403
-TNS   : -37555.532
+Slack : -18.288
+TNS   : -37278.686
 
 Type  : Slow 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.409
+Slack : 0.302
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'CLOCK_50'
+Slack : -1.346
+TNS   : -48.391
+
+Type  : Slow 1100mV 0C Model Removal 'CLOCK_50'
+Slack : 0.735
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -2.174
-TNS   : -28633.533
+TNS   : -28666.449
 
 Type  : Fast 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -8.394
-TNS   : -23357.358
+Slack : -10.030
+TNS   : -23226.326
 
 Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.197
+Slack : 0.176
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'CLOCK_50'
+Slack : -0.551
+TNS   : -15.076
+
+Type  : Fast 1100mV 85C Model Removal 'CLOCK_50'
+Slack : 0.452
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -2.174
-TNS   : -29064.666
+TNS   : -29090.427
 
 Type  : Fast 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -7.566
-TNS   : -19536.733
+Slack : -9.107
+TNS   : -19431.504
 
 Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.187
+Slack : 0.167
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'CLOCK_50'
+Slack : -0.409
+TNS   : -10.687
+
+Type  : Fast 1100mV 0C Model Removal 'CLOCK_50'
+Slack : 0.406
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -2.174
-TNS   : -29552.229
+TNS   : -29583.217
 
 ------------------------------------------------------------
