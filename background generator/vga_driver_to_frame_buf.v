@@ -187,6 +187,9 @@ parameter VGA_HEIGHT = 16'd480;
 parameter VIRTUAL_PIXEL_WIDTH = VGA_WIDTH/PIXEL_VIRTUAL_SIZE; // 160
 parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
 
+localparam [7:0] MARIO_H   = 8'd16;
+localparam [7:0] GROUND_VY = 8'd104;
+
 /* idx_location stores all the locations in the */
 reg [14:0] idx_location;
 /* !!!!!!!!!NOTE!!!!!!!
@@ -195,7 +198,7 @@ reg flag1;
 reg flag2;
 
 // =========================================================================
-// 60Hz FRAME TICK & MARIO MOVEMENT FSM
+// 60Hz FRAME TICK & MARIO MOVEMENT FSM (Unchanged movement_fsm)
 // =========================================================================
 reg frame_done_check;
 always @(posedge clk or negedge rst) begin
@@ -207,9 +210,9 @@ end
 wire frame_tick = frame_done && !frame_done_check;
 
 wire [8:0] mario_x;
+wire [7:0] mario_y;
 wire left;
 wire [2:0] frame;
-wire next_scene;
 
 movement_fsm movement(
 	.clk(clk),
@@ -217,20 +220,249 @@ movement_fsm movement(
 	.frame_tick(frame_tick),
 	.KEY(KEY[2:0]),
 	.mario_x(mario_x),
+	.mario_y(mario_y),
 	.left(left),
-	.frame(frame),
-	.next_scene(next_scene)
+	.frame(frame)
 );
 
 // =========================================================================
-// 8-SCENE WORLD 1-1 PROGRESSION (0..7)
+// SOLID BOX, PIPE & STAIRCASE COLLISION MAP FOR ALL 8 SCENES (160x120)
 // =========================================================================
+function is_solid;
+	input [2:0] sc;
+	input [7:0] px;
+	input [7:0] py;
+	begin
+		is_solid = 1'b0;
+
+		// Solid ground across all scenes (no pit falls)
+		if (py >= GROUND_VY) begin
+			is_solid = 1'b1;
+		end else begin
+			case (sc)
+				// SCENE 1: Low "?" block + 5-block cluster + high "?" block
+				3'd0: begin
+					if (py >= 8'd68 && py < 8'd80 && px >= 8'd36 && px < 8'd48) is_solid = 1'b1;
+					else if (py >= 8'd68 && py < 8'd80 && px >= 8'd68 && px < 8'd128) is_solid = 1'b1;
+					else if (py >= 8'd34 && py < 8'd46 && px >= 8'd92 && px < 8'd104) is_solid = 1'b1;
+				end
+
+				// SCENE 2: 3 warp pipes
+				3'd1: begin
+					if (py >= 8'd88 && px >= 8'd20 && px <= 8'd37) is_solid = 1'b1;
+					else if (py >= 8'd80 && px >= 8'd68 && px <= 8'd85) is_solid = 1'b1;
+					else if (py >= 8'd72 && px >= 8'd116 && px <= 8'd133) is_solid = 1'b1;
+				end
+
+				// SCENE 3: Tall pipe + 3-block floating bridge
+				3'd2: begin
+					if (py >= 8'd72 && px >= 8'd44 && px <= 8'd61) is_solid = 1'b1;
+					else if (py >= 8'd60 && py < 8'd72 && px >= 8'd84 && px < 8'd120) is_solid = 1'b1;
+				end
+
+				// SCENE 4: Low "?" block + high 6-brick row
+				3'd3: begin
+					if (py >= 8'd68 && py < 8'd80 && px >= 8'd48 && px < 8'd60) is_solid = 1'b1;
+					else if (py >= 8'd34 && py < 8'd46 && px >= 8'd64 && px < 8'd136) is_solid = 1'b1;
+				end
+
+				// SCENE 5: High 4-block tier + low "?" + right brick pair
+				3'd4: begin
+					if (py >= 8'd34 && py < 8'd46 && px >= 8'd24 && px < 8'd72) is_solid = 1'b1;
+					else if (py >= 8'd68 && py < 8'd80 && px >= 8'd60 && px < 8'd72) is_solid = 1'b1;
+					else if (py >= 8'd68 && py < 8'd80 && px >= 8'd96 && px < 8'd120) is_solid = 1'b1;
+				end
+
+				// SCENE 6: Twin 4-step brick pyramids
+				3'd5: begin
+					if (py >= 8'd56 && px >= 8'd52 && px < 8'd64) is_solid = 1'b1;
+					else if (py >= 8'd68 && px >= 8'd40 && px < 8'd64) is_solid = 1'b1;
+					else if (py >= 8'd80 && px >= 8'd28 && px < 8'd64) is_solid = 1'b1;
+					else if (py >= 8'd92 && px >= 8'd16 && px < 8'd64) is_solid = 1'b1;
+					else if (py >= 8'd56 && px >= 8'd96 && px < 8'd108) is_solid = 1'b1;
+					else if (py >= 8'd68 && px >= 8'd96 && px < 8'd120) is_solid = 1'b1;
+					else if (py >= 8'd80 && px >= 8'd96 && px < 8'd132) is_solid = 1'b1;
+					else if (py >= 8'd92 && px >= 8'd96 && px < 8'd144) is_solid = 1'b1;
+				end
+
+				// SCENE 7: 2 pipes + 4-block row
+				3'd6: begin
+					if (py >= 8'd86 && px >= 8'd20 && px <= 8'd37) is_solid = 1'b1;
+					else if (py >= 8'd68 && py < 8'd80 && px >= 8'd56 && px < 8'd104) is_solid = 1'b1;
+					else if (py >= 8'd86 && px >= 8'd122 && px <= 8'd139) is_solid = 1'b1;
+				end
+
+				// SCENE 8: 4-step staircase + flagpole base block
+				3'd7: begin
+					if (py >= 8'd56 && px >= 8'd44 && px < 8'd56) is_solid = 1'b1;
+					else if (py >= 8'd68 && px >= 8'd32 && px < 8'd56) is_solid = 1'b1;
+					else if (py >= 8'd80 && px >= 8'd20 && px < 8'd56) is_solid = 1'b1;
+					else if (py >= 8'd92 && px >= 8'd8  && px < 8'd56) is_solid = 1'b1;
+					else if (py >= 8'd92 && px >= 8'd74 && px < 8'd86) is_solid = 1'b1;
+				end
+			endcase
+		end
+	end
+endfunction
+
+// =========================================================================
+// BOUNDARY CLAMP, BOX/PIPE COLLISION, FLAGPOLE TRIGGER & 8-SCENE PROGRESSION
+// =========================================================================
+reg [8:0] prev_mario_x;
+reg [7:0] prev_mario_y;
+reg [7:0] screen_vx;       // Mario X in virtual coordinates (0..159)
+reg [7:0] screen_vy;       // Mario Y in virtual coordinates (0..104)
 reg [2:0] scene_idx;
+reg       flag_reached;    // High when Mario touches Scene 8 flagpole
+reg [6:0] win_timer;       // Brief celebration pause before restarting Scene 1
+
+wire signed [8:0] raw_dx  = $signed(mario_x - prev_mario_x);
+wire signed [7:0] step_vx = (raw_dx > 9'sd0) ? 8'sd1 :
+                            (raw_dx < 9'sd0) ? -8'sd1 : 8'sd0;
+
+// Convert movement_fsm's mario_y (floor=192) into virtual Y (floor=88)
+wire [7:0] raw_target_vy = (mario_y[7:1] >= 7'd8) ? ({1'b0, mario_y[7:1]} - 8'd8) : 8'd0;
+wire signed [8:0] raw_dy = $signed({1'b0, raw_target_vy}) - $signed({1'b0, prev_mario_y});
+
+// Combinational collision resolution
+reg [7:0] cand_vx;
+reg [7:0] next_vx;
+reg signed [8:0] cand_vy_s;
+reg [7:0] cand_vy;
+reg [7:0] next_vy;
+reg [2:0] next_scene_idx;
+reg       hit_wall;
+reg       hit_head;
+reg       on_surface;
+reg       pole_touch;
+
+always @(*) begin
+	next_vx        = screen_vx;
+	next_vy        = screen_vy;
+	next_scene_idx = scene_idx;
+	cand_vx        = screen_vx;
+	cand_vy_s      = 9'sd0;
+	cand_vy        = screen_vy;
+	hit_wall       = 1'b0;
+	hit_head       = 1'b0;
+	on_surface     = 1'b0;
+	pole_touch     = 1'b0;
+
+	// -----------------------------------------------------------------
+	// 1. HORIZONTAL MOVEMENT & BOX/PIPE WALL COLLISION
+	// -----------------------------------------------------------------
+	if (step_vx > 8'sd0) begin
+		if (screen_vx >= 8'd159) begin
+			next_vx        = 8'd0;
+			next_scene_idx = scene_idx + 3'd1;
+		end else begin
+			cand_vx = screen_vx + 8'd1;
+			hit_wall = is_solid(scene_idx, cand_vx + 8'd12, screen_vy + 8'd2)  ||
+			           is_solid(scene_idx, cand_vx + 8'd12, screen_vy + 8'd8)  ||
+			           is_solid(scene_idx, cand_vx + 8'd12, screen_vy + MARIO_H - 8'd2);
+			next_vx = hit_wall ? screen_vx : cand_vx;
+		end
+	end else if (step_vx < 8'sd0) begin
+		if (screen_vx == 8'd0) begin
+			next_vx = 8'd0;
+		end else begin
+			cand_vx = screen_vx - 8'd1;
+			hit_wall = is_solid(scene_idx, cand_vx + 8'd3, screen_vy + 8'd2)  ||
+			           is_solid(scene_idx, cand_vx + 8'd3, screen_vy + 8'd8)  ||
+			           is_solid(scene_idx, cand_vx + 8'd3, screen_vy + MARIO_H - 8'd2);
+			next_vx = hit_wall ? screen_vx : cand_vx;
+		end
+	end
+
+	// -----------------------------------------------------------------
+	// 2. VERTICAL MOVEMENT, BOX TOP LANDING & UNDERSIDE HEAD BONK
+	// -----------------------------------------------------------------
+	cand_vy_s = $signed({1'b0, screen_vy}) + raw_dy;
+	if (cand_vy_s < 9'sd0)
+		cand_vy = 8'd0;
+	else if (cand_vy_s > 9'sd88)
+		cand_vy = 8'd88;
+	else
+		cand_vy = cand_vy_s[7:0];
+
+	if (raw_dy < 9'sd0) begin
+		// Rising (jumping up): check head bonk against bottom of boxes
+		hit_head = is_solid(next_scene_idx, next_vx + 8'd4,  cand_vy + 8'd1) ||
+		           is_solid(next_scene_idx, next_vx + 8'd11, cand_vy + 8'd1);
+		next_vy = hit_head ? screen_vy : cand_vy;
+	end else begin
+		// Standing or descending: check if feet rest on a box/pipe/stair top or floor
+		on_surface = is_solid(next_scene_idx, next_vx + 8'd4,  screen_vy + MARIO_H) ||
+		             is_solid(next_scene_idx, next_vx + 8'd11, screen_vy + MARIO_H);
+
+		if (raw_dy == 9'sd0) begin
+			// Walking off the edge of a box/pipe smoothly drops Mario back down
+			if (!on_surface && screen_vy < 8'd88)
+				next_vy = (screen_vy + 8'd2 > 8'd88) ? 8'd88 : (screen_vy + 8'd2);
+			else
+				next_vy = screen_vy;
+		end else begin
+			// Descending from a jump: land on top of any box/pipe/stair hit by feet
+			if (is_solid(next_scene_idx, next_vx + 8'd4,  cand_vy + MARIO_H) ||
+			    is_solid(next_scene_idx, next_vx + 8'd11, cand_vy + MARIO_H)) begin
+				if (is_solid(next_scene_idx, next_vx + 8'd4,  cand_vy + MARIO_H - 8'd1) ||
+				    is_solid(next_scene_idx, next_vx + 8'd11, cand_vy + MARIO_H - 8'd1))
+					next_vy = cand_vy - 8'd1;
+				else
+					next_vy = cand_vy;
+			end else begin
+				next_vy = cand_vy;
+			end
+		end
+	end
+
+	// -----------------------------------------------------------------
+	// 3. FLAGPOLE COLLISION IN SCENE 8 (vx: 78..82, vy: 20..92)
+	// -----------------------------------------------------------------
+	pole_touch = (next_scene_idx == 3'd7) &&
+	             ((next_vx + 8'd12) >= 8'd78) &&
+	             ((next_vx + 8'd3)  <= 8'd82) &&
+	             ((next_vy + MARIO_H) >= 8'd20) &&
+	             (next_vy <= 8'd92);
+end
+
 always @(posedge clk or negedge rst) begin
-	if (!rst)
-		scene_idx <= 3'd0;
-	else if (next_scene)
-		scene_idx <= scene_idx + 3'd1; // Wraps naturally 0 -> 1 -> ... -> 7 -> 0
+	if (!rst) begin
+		prev_mario_x <= 9'd60;
+		prev_mario_y <= 8'd88;
+		screen_vx    <= 8'd8;
+		screen_vy    <= 8'd88;
+		scene_idx    <= 3'd0;
+		flag_reached <= 1'b0;
+		win_timer    <= 7'd0;
+	end else if (frame_tick) begin
+		prev_mario_x <= mario_x;
+		prev_mario_y <= raw_target_vy;
+
+		if (flag_reached) begin
+			// Slide Mario down flagpole to the base block (vy = 76) and reset after 90 frames
+			if (screen_vy < 8'd76)
+				screen_vy <= screen_vy + 8'd1;
+
+			if (win_timer >= 7'd90) begin
+				flag_reached <= 1'b0;
+				win_timer    <= 7'd0;
+				scene_idx    <= 3'd0;
+				screen_vx    <= 8'd8;
+				screen_vy    <= 8'd88;
+			end else begin
+				win_timer <= win_timer + 7'd1;
+			end
+		end else begin
+			screen_vx <= next_vx;
+			screen_vy <= next_vy;
+			scene_idx <= next_scene_idx;
+			if (pole_touch) begin
+				flag_reached <= 1'b1;
+				win_timer    <= 7'd0;
+			end
+		end
+	end
 end
 
 // =========================================================================
@@ -266,18 +498,18 @@ always @(*) begin
 end
 
 // =========================================================================
-// MARIO COORDINATES & SPRITE ROM LOOKUP
+// MARIO COORDINATES & ORIGINAL 16x16 SPRITE ROM LOOKUP
 // =========================================================================
-wire [7:0] mario_vx = mario_x[8:1];
-localparam [6:0] MARIO_VY = 7'd88; // 88 + 16 = 104 (top of ground)
+wire [7:0] mario_vx = screen_vx;
+wire [6:0] mario_vy = screen_vy[6:0];
 
 wire in_box = (vx >= mario_vx) &&
               (vx <  mario_vx + 8'd16) &&
-              (vy >= MARIO_VY) &&
-              (vy <  MARIO_VY + 7'd16);
+              (vy >= mario_vy) &&
+              (vy <  mario_vy + 7'd16);
 
 wire [7:0] diff_x = vx - mario_vx;
-wire [6:0] diff_y = vy - MARIO_VY;
+wire [6:0] diff_y = vy - mario_vy;
 
 wire [3:0] rel_x = diff_x[3:0];
 wire [3:0] rel_y = diff_y[3:0];
@@ -361,7 +593,7 @@ always @(posedge clk or negedge rst) begin
 	end
 end
 
-// LEDR[9:7] shows current scene (0..7), LEDR[6:0] shows write address bits
-assign LEDR = {scene_idx, the_vga_draw_frame_write_mem_address[6:0]};
+// LEDR[9:7] shows current scene (0..7), LEDR[6] shows flagpole capture, LEDR[5:0] shows write address
+assign LEDR = {scene_idx, flag_reached, the_vga_draw_frame_write_mem_address[5:0]};
 
 endmodule
