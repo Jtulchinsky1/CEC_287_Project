@@ -1,5 +1,5 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Wed Dec  2 20:39:37 2026
+Thu Dec  3 11:17:22 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -70,19 +70,20 @@ Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
  62. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component
  63. Parameter Settings for User Entity Instance: vga_frame_driver:my_frame_driver|vga_driver:the_vga
  64. Parameter Settings for User Entity Instance: movement_fsm:movement
- 65. altsyncram Parameter Settings by Entity Instance
- 66. Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom"
- 67. Port Connectivity Checks: "movement_fsm:movement"
- 68. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame"
- 69. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory1"
- 70. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0"
- 71. Port Connectivity Checks: "vga_frame_driver:my_frame_driver"
- 72. Port Connectivity Checks: "Background:bg_inst"
- 73. Port Connectivity Checks: "debounce_switches:db"
- 74. Post-Synthesis Netlist Statistics for Top Partition
- 75. Elapsed Time Per Partition
- 76. Analysis & Synthesis Messages
- 77. Analysis & Synthesis Suppressed Messages
+ 65. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 66. altsyncram Parameter Settings by Entity Instance
+ 67. Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom"
+ 68. Port Connectivity Checks: "movement_fsm:movement"
+ 69. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame"
+ 70. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory1"
+ 71. Port Connectivity Checks: "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0"
+ 72. Port Connectivity Checks: "vga_frame_driver:my_frame_driver"
+ 73. Port Connectivity Checks: "Background:bg_inst"
+ 74. Port Connectivity Checks: "debounce_switches:db"
+ 75. Post-Synthesis Netlist Statistics for Top Partition
+ 76. Elapsed Time Per Partition
+ 77. Analysis & Synthesis Messages
+ 78. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -109,13 +110,13 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Wed Dec  2 20:39:37 2026          ;
+; Analysis & Synthesis Status     ; Successful - Thu Dec  3 11:17:22 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 157                                            ;
+; Total registers                 ; 211                                            ;
 ; Total pins                      ; 82                                             ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 2,359,296                                      ;
@@ -234,38 +235,47 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 3            ;   0.0%      ;
 ;     Processor 4            ;   0.0%      ;
 ;     Processor 5            ;   0.0%      ;
-;     Processors 6-16        ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                          ;
-+----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                      ; Library ;
-+----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------------+---------+
-; movement_fsm.v                   ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v            ;         ;
-; mario_sprite_rom.v               ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/mario_sprite_rom.v        ;         ;
-; Background.v                     ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/Background.v              ;         ;
-; vga_frame_driver.v               ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v        ;         ;
-; vga_frame.v                      ; yes             ; User Wizard-Generated File   ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v               ;         ;
-; debounce.v                       ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v                ;         ;
-; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v ;         ;
-; vga_driver.v                     ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver.v              ;         ;
-; scenes.v                         ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v                  ;         ;
-; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf                          ;         ;
-; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc                   ;         ;
-; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc                             ;         ;
-; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_decode.inc                          ;         ;
-; aglobal231.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/aglobal231.inc                          ;         ;
-; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/a_rdenreg.inc                           ;         ;
-; altrom.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc                              ;         ;
-; altram.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc                              ;         ;
-; altdpram.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc                            ;         ;
-; db/altsyncram_1go1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf    ;         ;
-; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_8la.tdf         ;         ;
-; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_11a.tdf         ;         ;
-; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/mux_6hb.tdf            ;         ;
-+----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------------+---------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                    ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                ; Library ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------+---------+
+; movement_fsm.v                   ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/movement_fsm.v             ;         ;
+; mario_sprite_rom.v               ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/mario_sprite_rom.v         ;         ;
+; Background.v                     ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/Background.v               ;         ;
+; vga_frame_driver.v               ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v         ;         ;
+; vga_frame.v                      ; yes             ; User Wizard-Generated File   ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame.v                ;         ;
+; debounce.v                       ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/debounce.v                 ;         ;
+; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v  ;         ;
+; vga_driver.v                     ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver.v               ;         ;
+; scenes.v                         ; yes             ; User Verilog HDL File        ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v                   ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf                    ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc             ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc                       ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_decode.inc                    ;         ;
+; aglobal231.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/aglobal231.inc                    ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/a_rdenreg.inc                     ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc                        ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc                        ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc                      ;         ;
+; db/altsyncram_1go1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/altsyncram_1go1.tdf     ;         ;
+; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/decode_8la.tdf          ;         ;
+; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/decode_11a.tdf          ;         ;
+; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/mux_6hb.tdf             ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_divide.tdf                    ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/abs_divider.inc                   ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/sign_div_unsign.inc               ;         ;
+; db/lpm_divide_3am.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/lpm_divide_3am.tdf      ;         ;
+; db/sign_div_unsign_9kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/sign_div_unsign_9kh.tdf ;         ;
+; db/alt_u_div_ose.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/alt_u_div_ose.tdf       ;         ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------------------------------+---------+
 
 
 +--------------------------------------------------------------+
@@ -273,16 +283,16 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 456            ;
+; Estimate of Logic utilization (ALMs needed) ; 1301           ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 728            ;
-;     -- 7 input functions                    ; 4              ;
-;     -- 6 input functions                    ; 173            ;
-;     -- 5 input functions                    ; 122            ;
-;     -- 4 input functions                    ; 93             ;
-;     -- <=3 input functions                  ; 336            ;
+; Combinational ALUT usage for logic          ; 1922           ;
+;     -- 7 input functions                    ; 59             ;
+;     -- 6 input functions                    ; 612            ;
+;     -- 5 input functions                    ; 349            ;
+;     -- 4 input functions                    ; 220            ;
+;     -- <=3 input functions                  ; 682            ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 157            ;
+; Dedicated logic registers                   ; 211            ;
 ;                                             ;                ;
 ; I/O pins                                    ; 82             ;
 ; Total MLAB memory bits                      ; 0              ;
@@ -291,9 +301,9 @@ https://fpgasoftware.intel.com/eula.
 ; Total DSP Blocks                            ; 0              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 445            ;
-; Total fan-out                               ; 8526           ;
-; Average fan-out                             ; 6.38           ;
+; Maximum fan-out                             ; 499            ;
+; Total fan-out                               ; 14265          ;
+; Average fan-out                             ; 5.52           ;
 +---------------------------------------------+----------------+
 
 
@@ -302,12 +312,21 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
 ; Compilation Hierarchy Node                   ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                                          ; Entity Name             ; Library Name ;
 +----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
-; |vga_driver_to_frame_buf                     ; 728 (174)           ; 157 (54)                  ; 2359296           ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
-;    |mario_sprite_rom_inline:u_mario_rom|     ; 21 (21)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom                                                                                                                 ; mario_sprite_rom_inline ; work         ;
-;    |movement_fsm:movement|                   ; 36 (36)             ; 14 (14)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement                                                                                                                               ; movement_fsm            ; work         ;
-;    |scene1:u_scene1|                         ; 80 (80)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene1:u_scene1                                                                                                                                     ; scene1                  ; work         ;
-;    |scene2:u_scene2|                         ; 54 (54)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene2:u_scene2                                                                                                                                     ; scene2                  ; work         ;
-;    |scene3:u_scene3|                         ; 55 (55)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene3:u_scene3                                                                                                                                     ; scene3                  ; work         ;
+; |vga_driver_to_frame_buf                     ; 1922 (1013)         ; 211 (86)                  ; 2359296           ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
+;    |lpm_divide:Div0|                         ; 37 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|lpm_divide:Div0                                                                                                                                     ; lpm_divide              ; work         ;
+;       |lpm_divide_3am:auto_generated|        ; 37 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|lpm_divide:Div0|lpm_divide_3am:auto_generated                                                                                                       ; lpm_divide_3am          ; work         ;
+;          |sign_div_unsign_9kh:divider|       ; 37 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|lpm_divide:Div0|lpm_divide_3am:auto_generated|sign_div_unsign_9kh:divider                                                                           ; sign_div_unsign_9kh     ; work         ;
+;             |alt_u_div_ose:divider|          ; 37 (37)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|lpm_divide:Div0|lpm_divide_3am:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider                                                     ; alt_u_div_ose           ; work         ;
+;    |mario_sprite_rom_inline:u_mario_rom|     ; 25 (25)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom                                                                                                                 ; mario_sprite_rom_inline ; work         ;
+;    |movement_fsm:movement|                   ; 94 (94)             ; 36 (36)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement                                                                                                                               ; movement_fsm            ; work         ;
+;    |scene1:u_scene1|                         ; 87 (87)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene1:u_scene1                                                                                                                                     ; scene1                  ; work         ;
+;    |scene2:u_scene2|                         ; 89 (89)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene2:u_scene2                                                                                                                                     ; scene2                  ; work         ;
+;    |scene3:u_scene3|                         ; 41 (41)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene3:u_scene3                                                                                                                                     ; scene3                  ; work         ;
+;    |scene4:u_scene4|                         ; 46 (46)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene4:u_scene4                                                                                                                                     ; scene4                  ; work         ;
+;    |scene5:u_scene5|                         ; 31 (31)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene5:u_scene5                                                                                                                                     ; scene5                  ; work         ;
+;    |scene6:u_scene6|                         ; 22 (22)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene6:u_scene6                                                                                                                                     ; scene6                  ; work         ;
+;    |scene7:u_scene7|                         ; 68 (68)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene7:u_scene7                                                                                                                                     ; scene7                  ; work         ;
+;    |scene8:u_scene8|                         ; 61 (61)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|scene8:u_scene8                                                                                                                                     ; scene8                  ; work         ;
 ;    |vga_frame_driver:my_frame_driver|        ; 308 (221)           ; 89 (62)                   ; 2359296           ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver                                                                                                                    ; vga_frame_driver        ; work         ;
 ;       |vga_driver:the_vga|                   ; 39 (39)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_driver:the_vga                                                                                                 ; vga_driver              ; work         ;
 ;       |vga_frame:the_vga_draw_frame|         ; 32 (0)              ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame                                                                                       ; vga_frame               ; work         ;
@@ -354,16 +373,22 @@ Encoding Type:  One-Hot
 
 
 Encoding Type:  One-Hot
-+------------------------------------------------------------------+
-; State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S ;
-+---------+--------+---------+--------+----------------------------+
-; Name    ; S.LEFT ; S.RIGHT ; S.IDLE ; S.START                    ;
-+---------+--------+---------+--------+----------------------------+
-; S.START ; 0      ; 0       ; 0      ; 0                          ;
-; S.IDLE  ; 0      ; 0       ; 1      ; 1                          ;
-; S.RIGHT ; 0      ; 1       ; 0      ; 1                          ;
-; S.LEFT  ; 1      ; 0       ; 0      ; 1                          ;
-+---------+--------+---------+--------+----------------------------+
++--------------------------------------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S                                             ;
++----------+----------+----------+--------+----------+----------+--------+--------+---------+--------+---------+
+; Name     ; S.FALL_L ; S.FALL_R ; S.FALL ; S.JUMP_L ; S.JUMP_R ; S.JUMP ; S.LEFT ; S.RIGHT ; S.IDLE ; S.START ;
++----------+----------+----------+--------+----------+----------+--------+--------+---------+--------+---------+
+; S.START  ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 0       ;
+; S.IDLE   ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 1      ; 1       ;
+; S.RIGHT  ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 1       ; 0      ; 1       ;
+; S.LEFT   ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 1      ; 0       ; 0      ; 1       ;
+; S.JUMP   ; 0        ; 0        ; 0      ; 0        ; 0        ; 1      ; 0      ; 0       ; 0      ; 1       ;
+; S.JUMP_R ; 0        ; 0        ; 0      ; 0        ; 1        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.JUMP_L ; 0        ; 0        ; 0      ; 1        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.FALL   ; 0        ; 0        ; 1      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.FALL_R ; 0        ; 1        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.FALL_L ; 1        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
++----------+----------+----------+--------+----------+----------+--------+--------+---------+--------+---------+
 
 
 Encoding Type:  One-Hot
@@ -681,10 +706,11 @@ Encoding Type:  One-Hot
 +-------------------------------------------------------+---------------------------------------------------+
 ; Register name                                         ; Reason for Removal                                ;
 +-------------------------------------------------------+---------------------------------------------------+
+; movement_fsm:movement|mario_x[0]                      ; Stuck at GND due to stuck port data_in            ;
+; prev_mario_x[0]                                       ; Stuck at GND due to stuck port data_in            ;
 ; the_vga_draw_frame_write_mem_data[1,8,16,17]          ; Merged with the_vga_draw_frame_write_mem_data[0]  ;
 ; the_vga_draw_frame_write_mem_data[2]                  ; Merged with the_vga_draw_frame_write_mem_data[10] ;
 ; the_vga_draw_frame_write_mem_data[0]                  ; Stuck at GND due to stuck port data_in            ;
-; movement_fsm:movement|mario_x[0]                      ; Lost fanout                                       ;
 ; debounce_switches:db|debounce:db19|S.MAYBE_ONE        ; Lost fanout                                       ;
 ; debounce_switches:db|debounce:db18|S.MAYBE_ONE        ; Lost fanout                                       ;
 ; debounce_switches:db|debounce:db17|S.MAYBE_ONE        ; Lost fanout                                       ;
@@ -709,9 +735,10 @@ Encoding Type:  One-Hot
 ; debounce_switches:db|debounce:db13|S.ZERO             ; Lost fanout                                       ;
 ; debounce_switches:db|debounce:db12|S.START            ; Lost fanout                                       ;
 ; debounce_switches:db|debounce:db12|S.ZERO             ; Lost fanout                                       ;
-; movement_fsm:movement|S~8                             ; Lost fanout                                       ;
-; movement_fsm:movement|S~9                             ; Lost fanout                                       ;
-; movement_fsm:movement|S~10                            ; Lost fanout                                       ;
+; movement_fsm:movement|S~14                            ; Lost fanout                                       ;
+; movement_fsm:movement|S~15                            ; Lost fanout                                       ;
+; movement_fsm:movement|S~16                            ; Lost fanout                                       ;
+; movement_fsm:movement|S~17                            ; Lost fanout                                       ;
 ; vga_frame_driver:my_frame_driver|S~4                  ; Lost fanout                                       ;
 ; vga_frame_driver:my_frame_driver|S~5                  ; Lost fanout                                       ;
 ; vga_frame_driver:my_frame_driver|S~8                  ; Lost fanout                                       ;
@@ -885,103 +912,105 @@ Encoding Type:  One-Hot
 ; debounce_switches:db|debounce:db0|S.ERROR             ; Lost fanout                                       ;
 ; wr_state.WR_HOLD                                      ; Merged with the_vga_draw_frame_write_a_pixel      ;
 ; vga_frame_driver:my_frame_driver|S.ERROR              ; Stuck at GND due to stuck port data_in            ;
-; Total Number of Removed Registers = 346               ;                                                   ;
+; Total Number of Removed Registers = 348               ;                                                   ;
 +-------------------------------------------------------+---------------------------------------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------+
-; Removed Registers Triggering Further Register Optimizations                                                                                   ;
-+---------------------------------------------+--------------------+----------------------------------------------------------------------------+
-; Register name                               ; Reason for Removal ; Registers Removed due to This Register                                     ;
-+---------------------------------------------+--------------------+----------------------------------------------------------------------------+
-; Background:bg_inst|state~6                  ; Lost Fanouts       ; Background:bg_inst|mem_address[14], Background:bg_inst|mem_address[13],    ;
-;                                             ;                    ; Background:bg_inst|mem_address[0], Background:bg_inst|mem_address[1],      ;
-;                                             ;                    ; Background:bg_inst|mem_address[2], Background:bg_inst|mem_address[3],      ;
-;                                             ;                    ; Background:bg_inst|mem_address[4], Background:bg_inst|mem_address[5],      ;
-;                                             ;                    ; Background:bg_inst|state.STATE_SETUP, Background:bg_inst|state.STATE_HOLD, ;
-;                                             ;                    ; Background:bg_inst|state.STATE_DONE                                        ;
-; debounce_switches:db|debounce:db19|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db19|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db19|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db19|S.ERROR                                 ;
-; debounce_switches:db|debounce:db18|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db18|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db18|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db18|S.ERROR                                 ;
-; debounce_switches:db|debounce:db17|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db17|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db17|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db17|S.ERROR                                 ;
-; debounce_switches:db|debounce:db16|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db16|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db16|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db16|S.ERROR                                 ;
-; debounce_switches:db|debounce:db15|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db15|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db15|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db15|S.ERROR                                 ;
-; debounce_switches:db|debounce:db14|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db14|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db14|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db14|S.ERROR                                 ;
-; debounce_switches:db|debounce:db13|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db13|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db13|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db13|S.ERROR                                 ;
-; debounce_switches:db|debounce:db12|S.ZERO   ; Lost Fanouts       ; debounce_switches:db|debounce:db12|S.ONE,                                  ;
-;                                             ;                    ; debounce_switches:db|debounce:db12|S.MAYBE_ZERO,                           ;
-;                                             ;                    ; debounce_switches:db|debounce:db12|S.ERROR                                 ;
-; debounce_switches:db|debounce:db12|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db12|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db12|count[7]                                ;
-; debounce_switches:db|debounce:db19|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db19|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db19|count[7]                                ;
-; debounce_switches:db|debounce:db18|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db18|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db18|count[7]                                ;
-; debounce_switches:db|debounce:db17|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db17|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db17|count[7]                                ;
-; debounce_switches:db|debounce:db16|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db16|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db16|count[7]                                ;
-; debounce_switches:db|debounce:db15|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db15|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db15|count[7]                                ;
-; debounce_switches:db|debounce:db14|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db14|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db14|count[7]                                ;
-; debounce_switches:db|debounce:db13|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db13|count[6],                               ;
-;                                             ;                    ; debounce_switches:db|debounce:db13|count[7]                                ;
-; Background:bg_inst|state~7                  ; Lost Fanouts       ; Background:bg_inst|state.STATE_PULSE                                       ;
-; debounce_switches:db|debounce:db11|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.ERROR                                 ;
-; debounce_switches:db|debounce:db11|S~5      ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.ZERO                                  ;
-; debounce_switches:db|debounce:db11|S~6      ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.ONE                                   ;
-; debounce_switches:db|debounce:db10|S~4      ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.ERROR                                 ;
-; debounce_switches:db|debounce:db10|S~5      ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.ZERO                                  ;
-; debounce_switches:db|debounce:db10|S~6      ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.ONE                                   ;
-; debounce_switches:db|debounce:db7|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.ERROR                                  ;
-; debounce_switches:db|debounce:db7|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.ZERO                                   ;
-; debounce_switches:db|debounce:db7|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.ONE                                    ;
-; debounce_switches:db|debounce:db6|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.ERROR                                  ;
-; debounce_switches:db|debounce:db6|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.ZERO                                   ;
-; debounce_switches:db|debounce:db6|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.ONE                                    ;
-; debounce_switches:db|debounce:db5|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.ERROR                                  ;
-; debounce_switches:db|debounce:db5|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.ZERO                                   ;
-; debounce_switches:db|debounce:db5|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.ONE                                    ;
-; debounce_switches:db|debounce:db4|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.ERROR                                  ;
-; debounce_switches:db|debounce:db4|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.ZERO                                   ;
-; debounce_switches:db|debounce:db4|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.ONE                                    ;
-; debounce_switches:db|debounce:db3|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.ERROR                                  ;
-; debounce_switches:db|debounce:db3|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.ZERO                                   ;
-; debounce_switches:db|debounce:db3|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.ONE                                    ;
-; debounce_switches:db|debounce:db2|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ERROR                                  ;
-; debounce_switches:db|debounce:db2|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ZERO                                   ;
-; debounce_switches:db|debounce:db2|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.ONE                                    ;
-; debounce_switches:db|debounce:db1|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.ERROR                                  ;
-; debounce_switches:db|debounce:db1|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.ZERO                                   ;
-; debounce_switches:db|debounce:db1|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.ONE                                    ;
-; debounce_switches:db|debounce:db0|S~4       ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.ERROR                                  ;
-; debounce_switches:db|debounce:db0|S~5       ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.ZERO                                   ;
-; debounce_switches:db|debounce:db0|S~6       ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.ONE                                    ;
-; debounce_switches:db|debounce:db11|count[1] ; Lost Fanouts       ; debounce_switches:db|debounce:db11|S.START                                 ;
-; debounce_switches:db|debounce:db10|count[1] ; Lost Fanouts       ; debounce_switches:db|debounce:db10|S.START                                 ;
-; debounce_switches:db|debounce:db7|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db7|S.START                                  ;
-; debounce_switches:db|debounce:db6|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db6|S.START                                  ;
-; debounce_switches:db|debounce:db5|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db5|S.START                                  ;
-; debounce_switches:db|debounce:db4|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db4|S.START                                  ;
-; debounce_switches:db|debounce:db3|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db3|S.START                                  ;
-; debounce_switches:db|debounce:db2|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db2|S.START                                  ;
-; debounce_switches:db|debounce:db1|count[1]  ; Lost Fanouts       ; debounce_switches:db|debounce:db1|S.START                                  ;
-; debounce_switches:db|debounce:db0|count[0]  ; Lost Fanouts       ; debounce_switches:db|debounce:db0|S.START                                  ;
-+---------------------------------------------+--------------------+----------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                          ;
++---------------------------------------------+---------------------------+----------------------------------------------------------------------------+
+; Register name                               ; Reason for Removal        ; Registers Removed due to This Register                                     ;
++---------------------------------------------+---------------------------+----------------------------------------------------------------------------+
+; Background:bg_inst|state~6                  ; Lost Fanouts              ; Background:bg_inst|mem_address[14], Background:bg_inst|mem_address[13],    ;
+;                                             ;                           ; Background:bg_inst|mem_address[0], Background:bg_inst|mem_address[1],      ;
+;                                             ;                           ; Background:bg_inst|mem_address[2], Background:bg_inst|mem_address[3],      ;
+;                                             ;                           ; Background:bg_inst|mem_address[4], Background:bg_inst|mem_address[5],      ;
+;                                             ;                           ; Background:bg_inst|state.STATE_SETUP, Background:bg_inst|state.STATE_HOLD, ;
+;                                             ;                           ; Background:bg_inst|state.STATE_DONE                                        ;
+; debounce_switches:db|debounce:db13|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db13|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db13|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db13|S.ERROR                                 ;
+; debounce_switches:db|debounce:db19|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db19|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db19|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db19|S.ERROR                                 ;
+; debounce_switches:db|debounce:db18|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db18|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db18|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db18|S.ERROR                                 ;
+; debounce_switches:db|debounce:db17|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db17|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db17|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db17|S.ERROR                                 ;
+; debounce_switches:db|debounce:db16|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db16|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db16|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db16|S.ERROR                                 ;
+; debounce_switches:db|debounce:db15|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db15|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db15|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db15|S.ERROR                                 ;
+; debounce_switches:db|debounce:db14|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db14|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db14|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db14|S.ERROR                                 ;
+; debounce_switches:db|debounce:db12|S.ZERO   ; Lost Fanouts              ; debounce_switches:db|debounce:db12|S.ONE,                                  ;
+;                                             ;                           ; debounce_switches:db|debounce:db12|S.MAYBE_ZERO,                           ;
+;                                             ;                           ; debounce_switches:db|debounce:db12|S.ERROR                                 ;
+; debounce_switches:db|debounce:db16|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db16|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db16|count[7]                                ;
+; debounce_switches:db|debounce:db13|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db13|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db13|count[7]                                ;
+; debounce_switches:db|debounce:db19|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db19|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db19|count[7]                                ;
+; debounce_switches:db|debounce:db18|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db18|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db18|count[7]                                ;
+; debounce_switches:db|debounce:db17|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db17|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db17|count[7]                                ;
+; debounce_switches:db|debounce:db12|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db12|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db12|count[7]                                ;
+; debounce_switches:db|debounce:db15|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db15|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db15|count[7]                                ;
+; debounce_switches:db|debounce:db14|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db14|count[6],                               ;
+;                                             ;                           ; debounce_switches:db|debounce:db14|count[7]                                ;
+; Background:bg_inst|state~7                  ; Lost Fanouts              ; Background:bg_inst|state.STATE_PULSE                                       ;
+; movement_fsm:movement|mario_x[0]            ; Stuck at GND              ; prev_mario_x[0]                                                            ;
+;                                             ; due to stuck port data_in ;                                                                            ;
+; debounce_switches:db|debounce:db11|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db11|S.ERROR                                 ;
+; debounce_switches:db|debounce:db11|S~5      ; Lost Fanouts              ; debounce_switches:db|debounce:db11|S.ZERO                                  ;
+; debounce_switches:db|debounce:db11|S~6      ; Lost Fanouts              ; debounce_switches:db|debounce:db11|S.ONE                                   ;
+; debounce_switches:db|debounce:db10|S~4      ; Lost Fanouts              ; debounce_switches:db|debounce:db10|S.ERROR                                 ;
+; debounce_switches:db|debounce:db10|S~5      ; Lost Fanouts              ; debounce_switches:db|debounce:db10|S.ZERO                                  ;
+; debounce_switches:db|debounce:db10|S~6      ; Lost Fanouts              ; debounce_switches:db|debounce:db10|S.ONE                                   ;
+; debounce_switches:db|debounce:db7|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db7|S.ERROR                                  ;
+; debounce_switches:db|debounce:db7|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db7|S.ZERO                                   ;
+; debounce_switches:db|debounce:db7|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db7|S.ONE                                    ;
+; debounce_switches:db|debounce:db6|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db6|S.ERROR                                  ;
+; debounce_switches:db|debounce:db6|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db6|S.ZERO                                   ;
+; debounce_switches:db|debounce:db6|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db6|S.ONE                                    ;
+; debounce_switches:db|debounce:db5|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db5|S.ERROR                                  ;
+; debounce_switches:db|debounce:db5|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db5|S.ZERO                                   ;
+; debounce_switches:db|debounce:db5|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db5|S.ONE                                    ;
+; debounce_switches:db|debounce:db4|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db4|S.ERROR                                  ;
+; debounce_switches:db|debounce:db4|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db4|S.ZERO                                   ;
+; debounce_switches:db|debounce:db4|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db4|S.ONE                                    ;
+; debounce_switches:db|debounce:db3|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db3|S.ERROR                                  ;
+; debounce_switches:db|debounce:db3|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db3|S.ZERO                                   ;
+; debounce_switches:db|debounce:db3|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db3|S.ONE                                    ;
+; debounce_switches:db|debounce:db2|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db2|S.ERROR                                  ;
+; debounce_switches:db|debounce:db2|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db2|S.ZERO                                   ;
+; debounce_switches:db|debounce:db2|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db2|S.ONE                                    ;
+; debounce_switches:db|debounce:db1|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db1|S.ERROR                                  ;
+; debounce_switches:db|debounce:db1|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db1|S.ZERO                                   ;
+; debounce_switches:db|debounce:db1|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db1|S.ONE                                    ;
+; debounce_switches:db|debounce:db0|S~4       ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.ERROR                                  ;
+; debounce_switches:db|debounce:db0|S~5       ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.ZERO                                   ;
+; debounce_switches:db|debounce:db0|S~6       ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.ONE                                    ;
+; debounce_switches:db|debounce:db11|count[1] ; Lost Fanouts              ; debounce_switches:db|debounce:db11|S.START                                 ;
+; debounce_switches:db|debounce:db10|count[0] ; Lost Fanouts              ; debounce_switches:db|debounce:db10|S.START                                 ;
+; debounce_switches:db|debounce:db7|count[1]  ; Lost Fanouts              ; debounce_switches:db|debounce:db7|S.START                                  ;
+; debounce_switches:db|debounce:db6|count[1]  ; Lost Fanouts              ; debounce_switches:db|debounce:db6|S.START                                  ;
+; debounce_switches:db|debounce:db5|count[1]  ; Lost Fanouts              ; debounce_switches:db|debounce:db5|S.START                                  ;
+; debounce_switches:db|debounce:db4|count[0]  ; Lost Fanouts              ; debounce_switches:db|debounce:db4|S.START                                  ;
+; debounce_switches:db|debounce:db3|count[1]  ; Lost Fanouts              ; debounce_switches:db|debounce:db3|S.START                                  ;
+; debounce_switches:db|debounce:db2|count[0]  ; Lost Fanouts              ; debounce_switches:db|debounce:db2|S.START                                  ;
+; debounce_switches:db|debounce:db1|count[1]  ; Lost Fanouts              ; debounce_switches:db|debounce:db1|S.START                                  ;
+; debounce_switches:db|debounce:db0|count[0]  ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.START                                  ;
++---------------------------------------------+---------------------------+----------------------------------------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -989,56 +1018,84 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 157   ;
+; Total registers                              ; 211   ;
 ; Number of registers using Synchronous Clear  ; 52    ;
 ; Number of registers using Synchronous Load   ; 17    ;
-; Number of registers using Asynchronous Clear ; 136   ;
+; Number of registers using Asynchronous Clear ; 190   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 137   ;
+; Number of registers using Clock Enable       ; 189   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+--------------------------------------------------+
-; Inverted Register Statistics                     ;
-+----------------------------------------+---------+
-; Inverted Register                      ; Fan out ;
-+----------------------------------------+---------+
-; movement_fsm:movement|mario_x[4]       ; 7       ;
-; Total number of inverted registers = 1 ;         ;
-+----------------------------------------+---------+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; screen_vx[3]                            ; 7       ;
+; screen_vy[4]                            ; 22      ;
+; screen_vy[6]                            ; 19      ;
+; on_ground                               ; 1       ;
+; prev_mario_x[5]                         ; 1       ;
+; movement_fsm:movement|mario_x[5]        ; 3       ;
+; prev_mario_x[2]                         ; 1       ;
+; movement_fsm:movement|mario_x[2]        ; 3       ;
+; prev_mario_x[3]                         ; 1       ;
+; movement_fsm:movement|mario_x[3]        ; 3       ;
+; prev_mario_x[4]                         ; 1       ;
+; movement_fsm:movement|mario_x[4]        ; 3       ;
+; movement_fsm:movement|mario_y[7]        ; 5       ;
+; movement_fsm:movement|mario_y[6]        ; 5       ;
+; Total number of inverted registers = 14 ;         ;
++-----------------------------------------+---------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                                                         ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                                                               ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|read_buf_mem_address[11]                                                                                                       ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[6]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[3]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|count[5]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[2]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[3]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[7]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[2]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[2]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[7]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[1]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[7]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|count[2]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[4]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[3]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|count[6]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|count[4]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[1]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[0]                                                                                                                      ;
-; 6:1                ; 7 bits    ; 28 LEs        ; 21 LEs               ; 7 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[3]                                                                                                                                ;
-; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2|l2_w23_n0_mux_dataout ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                           ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                           ;
-; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_B[0]                                                                                                                       ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|read_buf_mem_address[3]                                                                                                       ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[2]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[7]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|count[0]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[7]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[3]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[6]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[5]                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[1]                                                                                                                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[7]                                                                                                                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[0]                                                                                                                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[3]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|count[4]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[6]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[0]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|count[1]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|count[2]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[2]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[2]                                                                                                                     ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |vga_driver_to_frame_buf|screen_vy[5]                                                                                                                                                   ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |vga_driver_to_frame_buf|vel_y[4]                                                                                                                                                       ;
+; 8:1                ; 4 bits    ; 20 LEs        ; 4 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[8]                                                                                                                               ;
+; 5:1                ; 6 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_y[4]                                                                                                                               ;
+; 6:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|velocity[7]                                                                                                                              ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|velocity[0]                                                                                                                              ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |vga_driver_to_frame_buf|screen_vy[4]                                                                                                                                                   ;
+; 8:1                ; 4 bits    ; 20 LEs        ; 4 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[3]                                                                                                                               ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_y[7]                                                                                                                               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|next_vel_y[1]                                                                                                                                                  ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|next_vy                                                                                                                                                        ;
+; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2|l2_w5_n0_mux_dataout ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|scene6:u_scene6|color                                                                                                                                          ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|scene7:u_scene7|color                                                                                                                                          ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; No         ; |vga_driver_to_frame_buf|scene1:u_scene1|color                                                                                                                                          ;
+; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_G[2]                                                                                                                      ;
+; 7:1                ; 8 bits    ; 32 LEs        ; 24 LEs               ; 8 LEs                  ; No         ; |vga_driver_to_frame_buf|next_vx                                                                                                                                                        ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 16 LEs               ; 24 LEs                 ; No         ; |vga_driver_to_frame_buf|movement_fsm:movement|Add0                                                                                                                                     ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 9 LEs                ; 3 LEs                  ; No         ; |vga_driver_to_frame_buf|movement_fsm:movement|S                                                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 +----------------------------------------------------------------------------------------------------------------------------------------------+
@@ -1610,11 +1667,40 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+-------+-------------------------------------------+
 ; Parameter Name ; Value ; Type                                      ;
 +----------------+-------+-------------------------------------------+
-; START          ; 000   ; Unsigned Binary                           ;
-; IDLE           ; 001   ; Unsigned Binary                           ;
-; RIGHT          ; 010   ; Unsigned Binary                           ;
-; LEFT           ; 011   ; Unsigned Binary                           ;
+; START          ; 0000  ; Unsigned Binary                           ;
+; IDLE           ; 0001  ; Unsigned Binary                           ;
+; RIGHT          ; 0010  ; Unsigned Binary                           ;
+; LEFT           ; 0011  ; Unsigned Binary                           ;
+; JUMP           ; 0100  ; Unsigned Binary                           ;
+; JUMP_R         ; 0101  ; Unsigned Binary                           ;
+; JUMP_L         ; 0110  ; Unsigned Binary                           ;
+; FALL           ; 0111  ; Unsigned Binary                           ;
+; FALL_R         ; 1000  ; Unsigned Binary                           ;
+; FALL_L         ; 1001  ; Unsigned Binary                           ;
 +----------------+-------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 8              ; Untyped                ;
+; LPM_WIDTHD             ; 2              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_3am ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -1669,14 +1755,14 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+-------+----------+-----------------------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "movement_fsm:movement"                                                                    ;
-+------------+--------+----------+-------------------------------------------------------------------------------------+
-; Port       ; Type   ; Severity ; Details                                                                             ;
-+------------+--------+----------+-------------------------------------------------------------------------------------+
-; mario_x[0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-; frame      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+------------+--------+----------+-------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "movement_fsm:movement"                                                                 ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; mario_y ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; frame   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -1743,39 +1829,42 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 157                         ;
-;     CLR               ; 12                          ;
+; arriav_ff             ; 211                         ;
+;     CLR               ; 14                          ;
 ;     CLR SLD           ; 2                           ;
 ;     ENA               ; 15                          ;
-;     ENA CLR           ; 55                          ;
+;     ENA CLR           ; 107                         ;
 ;     ENA CLR SCLR      ; 52                          ;
 ;     ENA CLR SLD       ; 15                          ;
 ;     plain             ; 6                           ;
-; arriav_lcell_comb     ; 730                         ;
-;     arith             ; 86                          ;
-;         0 data inputs ; 1                           ;
-;         1 data inputs ; 81                          ;
-;         2 data inputs ; 4                           ;
-;     extend            ; 4                           ;
-;         7 data inputs ; 4                           ;
-;     normal            ; 600                         ;
+; arriav_lcell_comb     ; 1924                        ;
+;     arith             ; 245                         ;
+;         0 data inputs ; 9                           ;
+;         1 data inputs ; 150                         ;
+;         2 data inputs ; 49                          ;
+;         3 data inputs ; 12                          ;
+;         4 data inputs ; 17                          ;
+;         5 data inputs ; 8                           ;
+;     extend            ; 59                          ;
+;         7 data inputs ; 59                          ;
+;     normal            ; 1564                        ;
 ;         0 data inputs ; 2                           ;
-;         1 data inputs ; 2                           ;
-;         2 data inputs ; 108                         ;
-;         3 data inputs ; 102                         ;
-;         4 data inputs ; 91                          ;
-;         5 data inputs ; 122                         ;
-;         6 data inputs ; 173                         ;
-;     shared            ; 40                          ;
+;         1 data inputs ; 3                           ;
+;         2 data inputs ; 206                         ;
+;         3 data inputs ; 199                         ;
+;         4 data inputs ; 201                         ;
+;         5 data inputs ; 341                         ;
+;         6 data inputs ; 612                         ;
+;     shared            ; 56                          ;
 ;         1 data inputs ; 16                          ;
-;         2 data inputs ; 14                          ;
+;         2 data inputs ; 30                          ;
 ;         3 data inputs ; 8                           ;
 ;         4 data inputs ; 2                           ;
 ; boundary_port         ; 82                          ;
 ; stratixv_ram_block    ; 288                         ;
 ;                       ;                             ;
-; Max LUT depth         ; 8.00                        ;
-; Average LUT depth     ; 3.20                        ;
+; Max LUT depth         ; 21.10                       ;
+; Average LUT depth     ; 9.57                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1784,7 +1873,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:03     ;
+; Top            ; 00:00:05     ;
 +----------------+--------------+
 
 
@@ -1794,44 +1883,49 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Wed Dec  2 20:39:28 2026
+    Info: Processing started: Thu Dec  3 11:17:10 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file movement_fsm.v
-    Info (12023): Found entity 1: movement_fsm File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 1
+    Info (12023): Found entity 1: movement_fsm File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/movement_fsm.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file mario_sprite_rom.v
-    Info (12023): Found entity 1: mario_sprite_rom_inline File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/mario_sprite_rom.v Line: 1
+    Info (12023): Found entity 1: mario_sprite_rom_inline File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/mario_sprite_rom.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file background.v
-    Info (12023): Found entity 1: Background File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/Background.v Line: 1
+    Info (12023): Found entity 1: Background File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/Background.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
-    Info (12023): Found entity 1: vga_frame_driver File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 1
+    Info (12023): Found entity 1: vga_frame_driver File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame.v
-    Info (12023): Found entity 1: vga_frame File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 40
+    Info (12023): Found entity 1: vga_frame File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame.v Line: 40
 Info (12021): Found 2 design units, including 2 entities, in source file debounce.v
-    Info (12023): Found entity 1: debounce_switches File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 1
-    Info (12023): Found entity 2: debounce File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 29
+    Info (12023): Found entity 1: debounce_switches File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/debounce.v Line: 1
+    Info (12023): Found entity 2: debounce File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/debounce.v Line: 29
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver_to_frame_buf.v
-    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 1
+    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver.v
-    Info (12023): Found entity 1: vga_driver File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver.v Line: 11
-Info (12021): Found 3 design units, including 3 entities, in source file scenes.v
-    Info (12023): Found entity 1: scene1 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 6
-    Info (12023): Found entity 2: scene2 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 89
-    Info (12023): Found entity 3: scene3 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/scenes.v Line: 167
+    Info (12023): Found entity 1: vga_driver File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver.v Line: 11
+Info (12021): Found 8 design units, including 8 entities, in source file scenes.v
+    Info (12023): Found entity 1: scene1 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 6
+    Info (12023): Found entity 2: scene2 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 77
+    Info (12023): Found entity 3: scene3 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 150
+    Info (12023): Found entity 4: scene4 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 211
+    Info (12023): Found entity 5: scene5 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 267
+    Info (12023): Found entity 6: scene6 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 333
+    Info (12023): Found entity 7: scene7 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 399
+    Info (12023): Found entity 8: scene8 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 477
 Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
-Warning (10036): Verilog HDL or VHDL warning at vga_driver_to_frame_buf.v(191): object "idx_location" assigned a value but never read File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 191
-Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 112
-Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 8
-Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 59
-Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/debounce.v Line: 95
-Info (12128): Elaborating entity "Background" for hierarchy "Background:bg_inst" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 135
-Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 161
-Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 157
-Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 214
-Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 51
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
-Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
-Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
+Warning (10036): Verilog HDL or VHDL warning at vga_driver_to_frame_buf.v(194): object "idx_location" assigned a value but never read File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 194
+Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 112
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/debounce.v Line: 8
+Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/debounce.v Line: 59
+Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/debounce.v Line: 95
+Info (12128): Elaborating entity "Background" for hierarchy "Background:bg_inst" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 135
+Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 161
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v Line: 157
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v Line: 214
+Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v Line: 51
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame.v Line: 86
+Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame.v Line: 86
+Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame.v Line: 86
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
     Info (12134): Parameter "init_file" = "image.mif"
@@ -1848,91 +1942,106 @@ Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_fr
     Info (12134): Parameter "width_a" = "24"
     Info (12134): Parameter "width_byteena_a" = "1"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_1go1.tdf
-    Info (12023): Found entity 1: altsyncram_1go1 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 34
+    Info (12023): Found entity 1: altsyncram_1go1 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 34
 Info (12128): Elaborating entity "altsyncram_1go1" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated" File: c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Critical Warning (127003): Can't find Memory Initialization File or Hexadecimal (Intel-Format) File C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/image.mif -- setting all initial values to 0 File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame.v Line: 86
+Critical Warning (127003): Can't find Memory Initialization File or Hexadecimal (Intel-Format) File C:/Users/nelsong6/Documents/CEC_287_Project/background generator/image.mif -- setting all initial values to 0 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame.v Line: 86
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_8la.tdf
-    Info (12023): Found entity 1: decode_8la File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_8la.tdf Line: 23
-Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 44
+    Info (12023): Found entity 1: decode_8la File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/decode_8la.tdf Line: 23
+Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 44
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_11a.tdf
-    Info (12023): Found entity 1: decode_11a File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/decode_11a.tdf Line: 23
-Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 45
+    Info (12023): Found entity 1: decode_11a File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/decode_11a.tdf Line: 23
+Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 45
 Info (12021): Found 1 design units, including 1 entities, in source file db/mux_6hb.tdf
-    Info (12023): Found entity 1: mux_6hb File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/mux_6hb.tdf Line: 23
-Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 46
-Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_frame_driver.v Line: 139
-Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 223
-Warning (10240): Verilog HDL Always Construct warning at movement_fsm.v(60): inferring latch(es) for variable "frame", which holds its previous value in one or more paths through the always construct File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
-Info (10041): Inferred latch for "frame[0]" at movement_fsm.v(60) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
-Info (10041): Inferred latch for "frame[1]" at movement_fsm.v(60) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
-Info (10041): Inferred latch for "frame[2]" at movement_fsm.v(60) File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/movement_fsm.v Line: 60
-Info (12128): Elaborating entity "scene1" for hierarchy "scene1:u_scene1" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 254
-Info (12128): Elaborating entity "scene2" for hierarchy "scene2:u_scene2" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 260
-Info (12128): Elaborating entity "scene3" for hierarchy "scene3:u_scene3" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 266
-Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 302
+    Info (12023): Found entity 1: mux_6hb File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/mux_6hb.tdf Line: 23
+Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/altsyncram_1go1.tdf Line: 46
+Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v Line: 139
+Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 226
+Warning (10230): Verilog HDL assignment warning at movement_fsm.v(253): truncated value with size 8 to match size of target (1) File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/movement_fsm.v Line: 253
+Info (12128): Elaborating entity "scene1" for hierarchy "scene1:u_scene1" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 487
+Info (12128): Elaborating entity "scene2" for hierarchy "scene2:u_scene2" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 488
+Info (12128): Elaborating entity "scene3" for hierarchy "scene3:u_scene3" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 489
+Info (12128): Elaborating entity "scene4" for hierarchy "scene4:u_scene4" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 490
+Info (12128): Elaborating entity "scene5" for hierarchy "scene5:u_scene5" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 491
+Info (12128): Elaborating entity "scene6" for hierarchy "scene6:u_scene6" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 492
+Info (12128): Elaborating entity "scene7" for hierarchy "scene7:u_scene7" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 493
+Info (12128): Elaborating entity "scene8" for hierarchy "scene8:u_scene8" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 494
+Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 537
+Info (278001): Inferred 1 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 526
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 526
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 526
+    Info (12134): Parameter "LPM_WIDTHN" = "8"
+    Info (12134): Parameter "LPM_WIDTHD" = "2"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3am.tdf
+    Info (12023): Found entity 1: lpm_divide_3am File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/lpm_divide_3am.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9kh File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/sign_div_unsign_9kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ose.tdf
+    Info (12023): Found entity 1: alt_u_div_ose File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/db/alt_u_div_ose.tdf Line: 23
 Warning (12241): 4 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX0[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX1[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX2[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX3[0]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[1]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[2]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[3]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[4]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[5]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 80
+    Warning (13410): Pin "HEX0[0]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[2]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[3]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[4]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[5]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[6]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX1[0]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[1]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[2]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[3]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[4]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[5]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[6]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX2[0]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[1]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[2]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[3]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[4]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[5]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[6]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX3[0]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[2]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[3]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[4]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[5]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 80
 Info (286030): Timing-Driven Synthesis is running
 Info (17049): 338 registers lost all their fanouts during netlist optimizations.
-Info (144001): Generated suppressed messages file C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg
+Info (144001): Generated suppressed messages file C:/Users/nelsong6/Documents/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Warning (21074): Design contains 11 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
-Info (21057): Implemented 1136 device resources after synthesis - the final resource count might be different
+Warning (21074): Design contains 10 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_driver_to_frame_buf.v Line: 64
+Info (21057): Implemented 2342 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 67 output pins
-    Info (21061): Implemented 766 logic cells
+    Info (21061): Implemented 1972 logic cells
     Info (21064): Implemented 288 RAM segments
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 46 warnings
-    Info: Peak virtual memory: 4915 megabytes
-    Info: Processing ended: Wed Dec  2 20:39:37 2026
-    Info: Elapsed time: 00:00:09
-    Info: Total CPU time (on all processors): 00:00:15
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 45 warnings
+    Info: Peak virtual memory: 4948 megabytes
+    Info: Processing ended: Thu Dec  3 11:17:22 2026
+    Info: Elapsed time: 00:00:12
+    Info: Total CPU time (on all processors): 00:00:18
 
 
 +------------------------------------------+
 ; Analysis & Synthesis Suppressed Messages ;
 +------------------------------------------+
-The suppressed messages can be found in C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg.
+The suppressed messages can be found in C:/Users/nelsong6/Documents/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.map.smsg.
 
 
