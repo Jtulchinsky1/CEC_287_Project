@@ -1,5 +1,5 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Wed Dec  2 20:07:04 2026
+Sat Dec  5 20:00:09 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -13,19 +13,22 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
   5. Analysis & Synthesis Source Files Read
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
-  8. Registers Removed During Synthesis
-  9. General Register Statistics
- 10. Inverted Register Statistics
- 11. Multiplexer Restructuring Statistics (Restructuring Performed)
- 12. Parameter Settings for User Entity Instance: vga_driver:u_vga
- 13. Parameter Settings for User Entity Instance: movement_fsm:movement
- 14. Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom"
- 15. Port Connectivity Checks: "movement_fsm:movement"
- 16. Port Connectivity Checks: "vga_driver:u_vga"
- 17. Post-Synthesis Netlist Statistics for Top Partition
- 18. Elapsed Time Per Partition
- 19. Analysis & Synthesis Messages
- 20. Analysis & Synthesis Suppressed Messages
+  8. State Machine - |vga_driver_to_frame_buf|enemy_movement_fsm:u_goomba|S
+  9. State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S
+ 10. Registers Removed During Synthesis
+ 11. General Register Statistics
+ 12. Inverted Register Statistics
+ 13. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 14. Parameter Settings for User Entity Instance: vga_driver:u_vga
+ 15. Parameter Settings for User Entity Instance: movement_fsm:movement
+ 16. Parameter Settings for User Entity Instance: enemy_movement_fsm:u_goomba
+ 17. Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom"
+ 18. Port Connectivity Checks: "movement_fsm:movement"
+ 19. Port Connectivity Checks: "vga_driver:u_vga"
+ 20. Post-Synthesis Netlist Statistics for Top Partition
+ 21. Elapsed Time Per Partition
+ 22. Analysis & Synthesis Messages
+ 23. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -52,13 +55,13 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Wed Dec  2 20:07:04 2026          ;
+; Analysis & Synthesis Status     ; Successful - Sat Dec  5 20:00:09 2026          ;
 ; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 50                                             ;
+; Total registers                 ; 73                                             ;
 ; Total pins                      ; 82                                             ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 0                                              ;
@@ -177,16 +180,18 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 
 
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                ;
-+----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                            ; Library ;
-+----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------+---------+
-; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v ;         ;
-; vga_driver.v                     ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver.v              ;         ;
-; mario_sprite_rom.v               ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/mario_sprite_rom.v        ;         ;
-; movement_fsm.v                   ; yes             ; Auto-Found Verilog HDL File  ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v            ;         ;
-+----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------+---------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                             ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                         ; Library ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------+---------+
+; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v ;         ;
+; vga_driver.v                     ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver.v              ;         ;
+; mario_sprite_rom.v               ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/mario_sprite_rom.v        ;         ;
+; goomba_sprite_rom.v              ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/goomba_sprite_rom.v       ;         ;
+; enemy_movement_fsm.v             ; yes             ; User Verilog HDL File        ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/enemy_movement_fsm.v      ;         ;
+; movement_fsm.v                   ; yes             ; Auto-Found Verilog HDL File  ; C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/movement_fsm.v            ;         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------+---------+
 
 
 +--------------------------------------------------------------+
@@ -194,25 +199,25 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 107            ;
+; Estimate of Logic utilization (ALMs needed) ; 176            ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 179            ;
-;     -- 7 input functions                    ; 1              ;
-;     -- 6 input functions                    ; 34             ;
-;     -- 5 input functions                    ; 29             ;
-;     -- 4 input functions                    ; 30             ;
-;     -- <=3 input functions                  ; 85             ;
+; Combinational ALUT usage for logic          ; 283            ;
+;     -- 7 input functions                    ; 4              ;
+;     -- 6 input functions                    ; 63             ;
+;     -- 5 input functions                    ; 43             ;
+;     -- 4 input functions                    ; 48             ;
+;     -- <=3 input functions                  ; 125            ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 50             ;
+; Dedicated logic registers                   ; 73             ;
 ;                                             ;                ;
 ; I/O pins                                    ; 82             ;
 ;                                             ;                ;
 ; Total DSP Blocks                            ; 0              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 50             ;
-; Total fan-out                               ; 1006           ;
-; Average fan-out                             ; 2.56           ;
+; Maximum fan-out                             ; 73             ;
+; Total fan-out                               ; 1514           ;
+; Average fan-out                             ; 2.91           ;
 +---------------------------------------------+----------------+
 
 
@@ -221,23 +226,63 @@ https://fpgasoftware.intel.com/eula.
 +------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------+-------------------------+--------------+
 ; Compilation Hierarchy Node               ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                          ; Entity Name             ; Library Name ;
 +------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------+-------------------------+--------------+
-; |vga_driver_to_frame_buf                 ; 179 (51)            ; 50 (1)                    ; 0                 ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                     ; vga_driver_to_frame_buf ; work         ;
-;    |mario_sprite_rom_inline:u_mario_rom| ; 32 (32)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom ; mario_sprite_rom_inline ; work         ;
-;    |movement_fsm:movement|               ; 60 (60)             ; 28 (28)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement               ; movement_fsm            ; work         ;
-;    |vga_driver:u_vga|                    ; 36 (36)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_driver:u_vga                    ; vga_driver              ; work         ;
+; |vga_driver_to_frame_buf                 ; 283 (76)            ; 73 (1)                    ; 0                 ; 0          ; 82   ; 0            ; |vga_driver_to_frame_buf                                     ; vga_driver_to_frame_buf ; work         ;
+;    |enemy_movement_fsm:u_goomba|         ; 44 (44)             ; 16 (16)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|enemy_movement_fsm:u_goomba         ; enemy_movement_fsm      ; work         ;
+;    |goomba_sprite_rom:u_goomba_rom|      ; 12 (12)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|goomba_sprite_rom:u_goomba_rom      ; goomba_sprite_rom       ; work         ;
+;    |mario_sprite_rom_inline:u_mario_rom| ; 22 (22)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom ; mario_sprite_rom_inline ; work         ;
+;    |movement_fsm:movement|               ; 94 (94)             ; 35 (35)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|movement_fsm:movement               ; movement_fsm            ; work         ;
+;    |vga_driver:u_vga|                    ; 35 (35)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_driver:u_vga                    ; vga_driver              ; work         ;
 +------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------+-------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
-+--------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                             ;
-+---------------------------------------+----------------------------------------+
-; Register name                         ; Reason for Removal                     ;
-+---------------------------------------+----------------------------------------+
-; movement_fsm:movement|mario_x[0]      ; Stuck at GND due to stuck port data_in ;
-; movement_fsm:movement|gravity         ; Stuck at GND due to stuck port data_in ;
-; Total Number of Removed Registers = 2 ;                                        ;
-+---------------------------------------+----------------------------------------+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|enemy_movement_fsm:u_goomba|S ;
++----------------+---------+----------------+----------------------------+
+; Name           ; S.START ; S.PATROL_RIGHT ; S.PATROL_LEFT              ;
++----------------+---------+----------------+----------------------------+
+; S.START        ; 0       ; 0              ; 0                          ;
+; S.PATROL_LEFT  ; 1       ; 0              ; 1                          ;
+; S.PATROL_RIGHT ; 1       ; 1              ; 0                          ;
++----------------+---------+----------------+----------------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S                                             ;
++----------+----------+----------+--------+----------+----------+--------+--------+---------+--------+---------+
+; Name     ; S.FALL_L ; S.FALL_R ; S.FALL ; S.JUMP_L ; S.JUMP_R ; S.JUMP ; S.LEFT ; S.RIGHT ; S.IDLE ; S.START ;
++----------+----------+----------+--------+----------+----------+--------+--------+---------+--------+---------+
+; S.START  ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 0       ;
+; S.IDLE   ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 1      ; 1       ;
+; S.RIGHT  ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 1       ; 0      ; 1       ;
+; S.LEFT   ; 0        ; 0        ; 0      ; 0        ; 0        ; 0      ; 1      ; 0       ; 0      ; 1       ;
+; S.JUMP   ; 0        ; 0        ; 0      ; 0        ; 0        ; 1      ; 0      ; 0       ; 0      ; 1       ;
+; S.JUMP_R ; 0        ; 0        ; 0      ; 0        ; 1        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.JUMP_L ; 0        ; 0        ; 0      ; 1        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.FALL   ; 0        ; 0        ; 1      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.FALL_R ; 0        ; 1        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
+; S.FALL_L ; 1        ; 0        ; 0      ; 0        ; 0        ; 0      ; 0      ; 0       ; 0      ; 1       ;
++----------+----------+----------+--------+----------+----------+--------+--------+---------+--------+---------+
+
+
++----------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                           ;
++--------------------------------------------+-------------------------------------------------+
+; Register name                              ; Reason for Removal                              ;
++--------------------------------------------+-------------------------------------------------+
+; enemy_movement_fsm:u_goomba|goomba_y[6,7]  ; Stuck at VCC due to stuck port data_in          ;
+; enemy_movement_fsm:u_goomba|goomba_y[0..5] ; Stuck at GND due to stuck port data_in          ;
+; movement_fsm:movement|mario_x[0]           ; Stuck at GND due to stuck port data_in          ;
+; movement_fsm:movement|S~14                 ; Lost fanout                                     ;
+; movement_fsm:movement|S~15                 ; Lost fanout                                     ;
+; movement_fsm:movement|S~16                 ; Lost fanout                                     ;
+; movement_fsm:movement|S~17                 ; Lost fanout                                     ;
+; movement_fsm:movement|S.START              ; Merged with enemy_movement_fsm:u_goomba|S.START ;
+; enemy_movement_fsm:u_goomba|anim_cnt[3]    ; Stuck at GND due to stuck port data_in          ;
+; Total Number of Removed Registers = 15     ;                                                 ;
++--------------------------------------------+-------------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -245,40 +290,52 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 50    ;
-; Number of registers using Synchronous Clear  ; 28    ;
+; Total registers                              ; 73    ;
+; Number of registers using Synchronous Clear  ; 20    ;
 ; Number of registers using Synchronous Load   ; 0     ;
-; Number of registers using Asynchronous Clear ; 42    ;
+; Number of registers using Asynchronous Clear ; 73    ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 48    ;
+; Number of registers using Clock Enable       ; 65    ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+--------------------------------------------------+
-; Inverted Register Statistics                     ;
-+----------------------------------------+---------+
-; Inverted Register                      ; Fan out ;
-+----------------------------------------+---------+
-; movement_fsm:movement|mario_x[2]       ; 3       ;
-; movement_fsm:movement|mario_x[3]       ; 3       ;
-; movement_fsm:movement|mario_x[5]       ; 8       ;
-; movement_fsm:movement|mario_x[4]       ; 8       ;
-; Total number of inverted registers = 4 ;         ;
-+----------------------------------------+---------+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; movement_fsm:movement|mario_y[6]        ; 7       ;
+; movement_fsm:movement|mario_y[7]        ; 8       ;
+; movement_fsm:movement|mario_x[3]        ; 3       ;
+; movement_fsm:movement|mario_x[2]        ; 3       ;
+; movement_fsm:movement|mario_x[5]        ; 6       ;
+; movement_fsm:movement|mario_x[4]        ; 5       ;
+; enemy_movement_fsm:u_goomba|goomba_x[7] ; 8       ;
+; enemy_movement_fsm:u_goomba|goomba_x[2] ; 10      ;
+; enemy_movement_fsm:u_goomba|goomba_x[3] ; 6       ;
+; enemy_movement_fsm:u_goomba|goomba_x[6] ; 8       ;
+; enemy_movement_fsm:u_goomba|goomba_x[4] ; 8       ;
+; Total number of inverted registers = 11 ;         ;
++-----------------------------------------+---------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                           ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                 ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
-; 7:1                ; 8 bits    ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_y[7]  ;
-; 7:1                ; 7 bits    ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|velocity[5] ;
-; 6:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[8]  ;
-; 6:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[2]  ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; No         ; |vga_driver_to_frame_buf|movement_fsm:movement|Add0        ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+; 8:1                ; 4 bits    ; 20 LEs        ; 4 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[1]        ;
+; 5:1                ; 6 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_y[1]        ;
+; 6:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|velocity[5]       ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|velocity[0]       ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |vga_driver_to_frame_buf|enemy_movement_fsm:u_goomba|goomba_x[3] ;
+; 8:1                ; 4 bits    ; 20 LEs        ; 4 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_x[4]        ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |vga_driver_to_frame_buf|movement_fsm:movement|mario_y[6]        ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|final_color[0]                          ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 16 LEs               ; 24 LEs                 ; No         ; |vga_driver_to_frame_buf|movement_fsm:movement|Add0              ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 9 LEs                ; 3 LEs                  ; No         ; |vga_driver_to_frame_buf|movement_fsm:movement|S                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
 
 
 +---------------------------------------------------------------------+
@@ -317,6 +374,22 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: enemy_movement_fsm:u_goomba ;
++----------------+-----------+---------------------------------------------+
+; Parameter Name ; Value     ; Type                                        ;
++----------------+-----------+---------------------------------------------+
+; START          ; 00        ; Unsigned Binary                             ;
+; PATROL_LEFT    ; 01        ; Unsigned Binary                             ;
+; PATROL_RIGHT   ; 10        ; Unsigned Binary                             ;
+; floor          ; 11000000  ; Unsigned Binary                             ;
+; START_X        ; 011011100 ; Unsigned Binary                             ;
+; MIN_X          ; 001111000 ; Unsigned Binary                             ;
+; MAX_X          ; 100000100 ; Unsigned Binary                             ;
++----------------+-----------+---------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 ; Port Connectivity Checks: "mario_sprite_rom_inline:u_mario_rom"                                                                                                                ;
 +----------+-------+----------+--------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -351,32 +424,33 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 50                          ;
-;     CLR               ; 2                           ;
-;     ENA CLR           ; 20                          ;
+; arriav_ff             ; 73                          ;
+;     CLR               ; 8                           ;
+;     ENA CLR           ; 45                          ;
 ;     ENA CLR SCLR      ; 20                          ;
-;     ENA SCLR          ; 8                           ;
-; arriav_lcell_comb     ; 187                         ;
-;     arith             ; 36                          ;
-;         1 data inputs ; 28                          ;
-;         3 data inputs ; 8                           ;
-;     extend            ; 1                           ;
-;         7 data inputs ; 1                           ;
-;     normal            ; 134                         ;
+; arriav_lcell_comb     ; 292                         ;
+;     arith             ; 70                          ;
+;         1 data inputs ; 54                          ;
+;         2 data inputs ; 8                           ;
+;         3 data inputs ; 1                           ;
+;         4 data inputs ; 7                           ;
+;     extend            ; 4                           ;
+;         7 data inputs ; 4                           ;
+;     normal            ; 198                         ;
 ;         0 data inputs ; 2                           ;
-;         1 data inputs ; 7                           ;
-;         2 data inputs ; 17                          ;
-;         3 data inputs ; 15                          ;
-;         4 data inputs ; 30                          ;
-;         5 data inputs ; 29                          ;
-;         6 data inputs ; 34                          ;
-;     shared            ; 16                          ;
+;         1 data inputs ; 10                          ;
+;         2 data inputs ; 16                          ;
+;         3 data inputs ; 23                          ;
+;         4 data inputs ; 41                          ;
+;         5 data inputs ; 43                          ;
+;         6 data inputs ; 63                          ;
+;     shared            ; 20                          ;
 ;         1 data inputs ; 1                           ;
-;         2 data inputs ; 15                          ;
+;         2 data inputs ; 19                          ;
 ; boundary_port         ; 82                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 7.30                        ;
-; Average LUT depth     ; 3.88                        ;
+; Max LUT depth         ; 8.30                        ;
+; Average LUT depth     ; 4.34                        ;
 +-----------------------+-----------------------------+
 
 
@@ -395,155 +469,112 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Wed Dec  2 20:06:58 2026
+    Info: Processing started: Sat Dec  5 20:00:01 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
-    Info (12023): Found entity 1: vga_frame_driver File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_frame_driver.v Line: 1
+    Info (12023): Found entity 1: vga_frame_driver File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_frame_driver.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame.v
-    Info (12023): Found entity 1: vga_frame File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_frame.v Line: 40
+    Info (12023): Found entity 1: vga_frame File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_frame.v Line: 40
 Info (12021): Found 2 design units, including 2 entities, in source file debounce.v
-    Info (12023): Found entity 1: debounce_switches File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/debounce.v Line: 1
-    Info (12023): Found entity 2: debounce File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/debounce.v Line: 29
+    Info (12023): Found entity 1: debounce_switches File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/debounce.v Line: 1
+    Info (12023): Found entity 2: debounce File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/debounce.v Line: 29
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver_to_frame_buf.v
-    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 3
+    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver.v
-    Info (12023): Found entity 1: vga_driver File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver.v Line: 11
+    Info (12023): Found entity 1: vga_driver File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver.v Line: 11
 Info (12021): Found 1 design units, including 1 entities, in source file mario_sprite_rom.v
-    Info (12023): Found entity 1: mario_sprite_rom_inline File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/mario_sprite_rom.v Line: 1
+    Info (12023): Found entity 1: mario_sprite_rom_inline File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/mario_sprite_rom.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file goomba_sprite_rom.v
+    Info (12023): Found entity 1: goomba_sprite_rom File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/goomba_sprite_rom.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file enemy_movement_fsm.v
+    Info (12023): Found entity 1: enemy_movement_fsm File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/enemy_movement_fsm.v Line: 2
 Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
-Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_driver:u_vga" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 61
+Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_driver:u_vga" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 60
 Warning (12125): Using design file movement_fsm.v, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
-    Info (12023): Found entity 1: movement_fsm File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 1
-Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 84
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(21): truncated value with size 8 to match size of target (1) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 21
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(34): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 34
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(44): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 44
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(49): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 49
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(51): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 51
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(53): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 53
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(55): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 55
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(57): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 57
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(59): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 59
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(64): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 64
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(66): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 66
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(68): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 68
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(70): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 70
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(72): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 72
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(74): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 74
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(79): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 79
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(81): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 81
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(83): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 83
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(85): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 85
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(87): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 87
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(89): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 89
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(95): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 95
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(97): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 97
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(99): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 99
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(103): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 103
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(105): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 105
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(107): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 107
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(113): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 113
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(115): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 115
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(117): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 117
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(121): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 121
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(123): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 123
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(125): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 125
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(131): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 131
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(133): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 133
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(135): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 135
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(139): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 139
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(141): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 141
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(143): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 143
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(151): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 151
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(153): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 153
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(155): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 155
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(159): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 159
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(161): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 161
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(163): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 163
-Warning (10199): Verilog HDL Case Statement warning at movement_fsm.v(166): case item expression never matches the case expression File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 166
-Warning (10199): Verilog HDL Case Statement warning at movement_fsm.v(185): case item expression never matches the case expression File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 185
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(206): truncated value with size 4 to match size of target (3) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 206
-Warning (10230): Verilog HDL assignment warning at movement_fsm.v(251): truncated value with size 8 to match size of target (1) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 251
-Warning (10199): Verilog HDL Case Statement warning at movement_fsm.v(318): case item expression never matches the case expression File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 318
-Warning (10199): Verilog HDL Case Statement warning at movement_fsm.v(333): case item expression never matches the case expression File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/movement_fsm.v Line: 333
-Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 112
+    Info (12023): Found entity 1: movement_fsm File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/movement_fsm.v Line: 4
+Info (12128): Elaborating entity "movement_fsm" for hierarchy "movement_fsm:movement" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 83
+Warning (10230): Verilog HDL assignment warning at movement_fsm.v(267): truncated value with size 8 to match size of target (1) File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/movement_fsm.v Line: 267
+Info (12128): Elaborating entity "enemy_movement_fsm" for hierarchy "enemy_movement_fsm:u_goomba" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 96
+Info (12128): Elaborating entity "mario_sprite_rom_inline" for hierarchy "mario_sprite_rom_inline:u_mario_rom" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 132
+Info (12128): Elaborating entity "goomba_sprite_rom" for hierarchy "goomba_sprite_rom:u_goomba_rom" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 139
 Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX0[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX0[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX0[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX0[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX0[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX0[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX0[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 8
-    Warning (13410): Pin "HEX1[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX1[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX1[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX1[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX1[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX1[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX1[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 9
-    Warning (13410): Pin "HEX2[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX2[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX2[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX2[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX2[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX2[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX2[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 10
-    Warning (13410): Pin "HEX3[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "HEX3[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "HEX3[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "HEX3[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "HEX3[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "HEX3[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "HEX3[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 11
-    Warning (13410): Pin "LEDR[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[2]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[3]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 18
-    Warning (13410): Pin "VGA_B[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 22
-    Warning (13410): Pin "VGA_B[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 22
-    Warning (13410): Pin "VGA_G[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 24
-    Warning (13410): Pin "VGA_G[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 24
-    Warning (13410): Pin "VGA_R[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 26
-    Warning (13410): Pin "VGA_R[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 26
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 27
+    Warning (13410): Pin "HEX0[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX0[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX0[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX0[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX0[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX0[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX0[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 7
+    Warning (13410): Pin "HEX1[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX1[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX1[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX1[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX1[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX1[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX1[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 8
+    Warning (13410): Pin "HEX2[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX2[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX2[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX2[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX2[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX2[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX2[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 9
+    Warning (13410): Pin "HEX3[0]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "HEX3[1]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "HEX3[2]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "HEX3[3]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "HEX3[4]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "HEX3[5]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "HEX3[6]" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 10
+    Warning (13410): Pin "LEDR[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[2]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[3]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 17
+    Warning (13410): Pin "VGA_B[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 21
+    Warning (13410): Pin "VGA_B[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 21
+    Warning (13410): Pin "VGA_G[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 23
+    Warning (13410): Pin "VGA_G[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 23
+    Warning (13410): Pin "VGA_R[0]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 25
+    Warning (13410): Pin "VGA_R[1]" is stuck at GND File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 25
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 26
 Info (286030): Timing-Driven Synthesis is running
-Info (144001): Generated suppressed messages file C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/output_files/vga_driver_to_frame_buf.map.smsg
+Info (17049): 4 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/output_files/vga_driver_to_frame_buf.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
 Warning (21074): Design contains 10 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 14
-    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/vga_driver_to_frame_buf.v Line: 15
-Info (21057): Implemented 261 device resources after synthesis - the final resource count might be different
+    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 13
+    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/vga_driver_to_frame_buf.v Line: 14
+Info (21057): Implemented 368 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 67 output pins
-    Info (21061): Implemented 179 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 110 warnings
-    Info: Peak virtual memory: 4870 megabytes
-    Info: Processing ended: Wed Dec  2 20:07:04 2026
-    Info: Elapsed time: 00:00:06
+    Info (21061): Implemented 286 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 60 warnings
+    Info: Peak virtual memory: 4878 megabytes
+    Info: Processing ended: Sat Dec  5 20:00:09 2026
+    Info: Elapsed time: 00:00:08
     Info: Total CPU time (on all processors): 00:00:15
 
 
 +------------------------------------------+
 ; Analysis & Synthesis Suppressed Messages ;
 +------------------------------------------+
-The suppressed messages can be found in C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Movement Tests/output_files/vga_driver_to_frame_buf.map.smsg.
+The suppressed messages can be found in C:/Users/joeyt/CEC_287_Project/CEC_287_Project/Enemy Tests/output_files/vga_driver_to_frame_buf.map.smsg.
 
 

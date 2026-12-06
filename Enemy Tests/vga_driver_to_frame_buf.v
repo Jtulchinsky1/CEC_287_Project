@@ -82,7 +82,18 @@ module vga_driver_to_frame_buf (
 		
 		movement_fsm movement( .clk(clk), .rst(rst), .frame_tick(frame_tick), .KEY(KEY[2:0]), .mario_x(mario_x), .mario_y(mario_y), .left(left), .frame(frame));
 		
-	 
+		 wire [8:0] goomba_x;
+		 wire [7:0] goomba_y;
+		 wire       walk_flip;
+
+		 enemy_movement_fsm u_goomba (
+			  .clk        (clk),
+			  .rst        (rst),
+			  .frame_tick (frame_tick),
+			  .goomba_x   (goomba_x),
+			  .goomba_y   (goomba_y),
+			  .walk_flip  (walk_flip)
+		 );
 
     // =========================================================================
     // 2. STATIC MARIO COORDINATES (320x240 Logical Screen)
@@ -98,6 +109,16 @@ module vga_driver_to_frame_buf (
     wire [3:0] rel_x = log_x[3:0] - mario_x[3:0];
     wire [3:0] rel_y = log_y[3:0] - mario_y[3:0];
     wire [3:0] rom_x = left ? ~rel_x : rel_x;
+	 
+	 
+	 wire in_goomba_box = ({1'b0, log_x} >= {1'b0, goomba_x}) &&
+                         ({1'b0, log_x} <  {1'b0, goomba_x} + 10'd16) &&
+                         ({1'b0, log_y} >= {1'b0, goomba_y}) &&
+                         ({1'b0, log_y} <  {1'b0, goomba_y} + 9'd16);
+
+    wire [3:0] g_rel_x = log_x[3:0] - goomba_x[3:0];
+    wire [3:0] g_rel_y = log_y[3:0] - goomba_y[3:0];
+    wire [3:0] g_rom_x = walk_flip ? ~g_rel_x : g_rel_x;
 
     // =========================================================================
     // 3. INLINE SPRITE ROM LOOKUP
@@ -109,13 +130,25 @@ module vga_driver_to_frame_buf (
         .col (rom_x),
         .color_idx (mario_color)
     );
+	 
+	 wire [3:0] goomba_color;
+    goomba_sprite_rom u_goomba_rom (
+        .row       (g_rel_y),
+        .col       (g_rom_x),
+        .color_id (goomba_color)
+    );
 
     // =========================================================================
     // 4. LAYER COMPOSITOR & RGB PALETTE
     // =========================================================================
-    wire draw_mario  = in_box && (mario_color != 4'h0);
+	 
+	 wire draw_mario  = in_box && (mario_color != 4'h0);
+    wire draw_goomba = in_goomba_box && (goomba_color != 4'h0);
     wire [3:0] bg_color = (log_y >= 8'd208) ? 4'h4 : 4'h0;
-    wire [3:0] final_color = draw_mario ? mario_color : bg_color;
+
+    wire [3:0] final_color = draw_mario  ? mario_color  :
+                             draw_goomba ? goomba_color :
+                                           bg_color;
 
     reg [23:0] rgb_out;
     always @(*) begin

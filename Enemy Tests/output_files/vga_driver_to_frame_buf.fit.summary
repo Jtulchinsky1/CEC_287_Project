@@ -1,12 +1,12 @@
-Fitter Status : Successful - Wed Dec  2 20:07:52 2026
+Fitter Status : Successful - Sat Dec  5 20:02:20 2026
 Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 Revision Name : vga_driver_to_frame_buf
 Top-level Entity Name : vga_driver_to_frame_buf
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 107 / 32,070 ( < 1 % )
-Total registers : 66
+Logic utilization (in ALMs) : 172 / 32,070 ( < 1 % )
+Total registers : 107
 Total pins : 82 / 457 ( 18 % )
 Total virtual pins : 0
 Total block memory bits : 0 / 4,065,280 ( 0 % )
