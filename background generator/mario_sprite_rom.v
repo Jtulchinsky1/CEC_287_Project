@@ -1,4 +1,4 @@
-module mario_sprite_rom_inline (
+module mario_sprite_rom (
     input  wire [2:0] frame_id,
     input  wire [3:0] row,
     input  wire [3:0] col,

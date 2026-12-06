@@ -74,7 +74,7 @@ endmodule
 // =========================================================================
 // SCENE 2: Warp Pipe Alley (Short, Medium, and Tall Pipes)
 // =========================================================================
-module scene2 (
+module scene2_v2 (
     input  wire [7:0]  vx,
     input  wire [6:0]  vy,
     output reg  [23:0] color

@@ -188,18 +188,19 @@ parameter VIRTUAL_PIXEL_WIDTH = VGA_WIDTH/PIXEL_VIRTUAL_SIZE; // 160
 parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
 
 localparam [7:0] MARIO_H   = 8'd16;
-localparam [7:0] GOOMBA_SZ = 8'd12; // 25% smaller than 16x16 (12x12 virtual pixels)
+localparam [7:0] GOOMBA_SZ = 8'd12; // Native 12x12 virtual pixels
 localparam [7:0] GROUND_VY = 8'd104;
 
 // Symmetric Mario body bounds inside his 16x16 sprite (3px transparent margin each side)
 localparam [7:0] BODY_L = 8'd3;
 localparam [7:0] BODY_R = 8'd12;
 
-// Flagpole win states (Climb to top of pole -> Slide down to base block)
-localparam [1:0] WIN_NONE  = 2'd0,
-                 WIN_CLIMB = 2'd1,
-                 WIN_SLIDE = 2'd2,
-                 WIN_DONE  = 2'd3;
+// Game / Flagpole states
+localparam [2:0] WIN_NONE  = 3'd0,
+                 WIN_CLIMB = 3'd1,
+                 WIN_SLIDE = 3'd2,
+                 WIN_DONE  = 3'd3,
+                 DEAD_DONE = 3'd4;
 
 /* idx_location stores all the locations in the */
 reg [14:0] idx_location;
@@ -209,7 +210,7 @@ reg flag1;
 reg flag2;
 
 // =========================================================================
-// 60Hz FRAME TICK, MARIO MOVEMENT FSM & GOOMBA MOVEMENT FSM
+// 60Hz FRAME TICK & MARIO MOVEMENT FSM
 // =========================================================================
 reg frame_done_check;
 always @(posedge clk or negedge rst) begin
@@ -220,6 +221,10 @@ always @(posedge clk or negedge rst) begin
 end
 wire frame_tick = frame_done && !frame_done_check;
 
+// Combined active-low reset: hardware reset (~SW[9]) OR post-win/death auto-reset pulse
+reg  win_reset_pulse;
+wire game_rst = rst && !win_reset_pulse;
+
 wire [8:0] mario_x;
 wire [7:0] mario_y;
 wire left;
@@ -229,7 +234,7 @@ reg        head_bonk;
 
 movement_fsm movement(
 	.clk(clk),
-	.rst(rst),
+	.rst(game_rst),
 	.frame_tick(frame_tick),
 	.KEY(KEY[2:0]),
 	.floor(dynamic_floor),
@@ -240,18 +245,53 @@ movement_fsm movement(
 	.frame(frame)
 );
 
-wire [8:0] goomba_x;
-wire [7:0] goomba_y;
-wire       walk_flip;
+// =========================================================================
+// HELPER: OPEN PIT GAP CHECK (Matches scenes.v ground cutouts)
+// Scene 3 (3'd2): vx 88..107
+// Scene 4 (3'd3): vx 20..39
+// Scene 6 (3'd5): vx 68..91
+// =========================================================================
+function is_in_pit_x;
+	input [2:0] sc;
+	input [7:0] px;
+	begin
+		is_in_pit_x = 1'b0;
+		case (sc)
+			3'd2: if (px >= 8'd88 && px <= 8'd107) is_in_pit_x = 1'b1;
+			3'd3: if (px >= 8'd20 && px <= 8'd39)  is_in_pit_x = 1'b1;
+			3'd5: if (px >= 8'd68 && px <= 8'd91)  is_in_pit_x = 1'b1;
+			default: is_in_pit_x = 1'b0;
+		endcase
+	end
+endfunction
 
-enemy_movement_fsm u_goomba (
-	.clk        (clk),
-	.rst        (rst),
-	.frame_tick (frame_tick),
-	.goomba_x   (goomba_x),
-	.goomba_y   (goomba_y),
-	.walk_flip  (walk_flip)
-);
+// Per-scene Goomba initial spawn X coordinate
+function [7:0] get_goomba_spawn_vx;
+	input [2:0] sc;
+	begin
+		case (sc)
+			3'd0: get_goomba_spawn_vx = 8'd92;  // Scene 1: centered on top of the 5-block row (68..127)
+			3'd1: get_goomba_spawn_vx = 8'd48;  // Scene 2: between 1st & 2nd warp pipes
+			3'd2: get_goomba_spawn_vx = 8'd70;  // Scene 3: between tall pipe (61) and pit (88)
+			3'd3: get_goomba_spawn_vx = 8'd96;  // Scene 4: right of pit (39) under high bricks
+			3'd4: get_goomba_spawn_vx = 8'd80;  // Scene 5: center ground stretch
+			3'd5: get_goomba_spawn_vx = 8'd144; // Scene 6: disabled (double-triangle stairs)
+			3'd6: get_goomba_spawn_vx = 8'd76;  // Scene 7: center between the two pipes
+			default: get_goomba_spawn_vx = 8'd60; // Scene 8: disabled (final flagpole scene)
+		endcase
+	end
+endfunction
+
+// Per-scene Goomba initial spawn Y coordinate (top of 12x12 sprite)
+function [7:0] get_goomba_spawn_vy;
+	input [2:0] sc;
+	begin
+		case (sc)
+			3'd0: get_goomba_spawn_vy = 8'd56;    // Scene 1: flush on top of boxes (top=68 -> 68-12=56)
+			default: get_goomba_spawn_vy = 8'd92; // Other scenes: flush on ground (104-12=92)
+		endcase
+	end
+endfunction
 
 // =========================================================================
 // EXACT SOLID GEOMETRY MATCHING scenes.v PIXEL-FOR-PIXEL (160x120)
@@ -264,7 +304,8 @@ function is_solid;
 		is_solid = 1'b0;
 
 		if (py >= GROUND_VY) begin
-			is_solid = 1'b1;
+			// Ground is solid everywhere EXCEPT inside open pit gaps
+			is_solid = !is_in_pit_x(sc, px);
 		end else begin
 			case (sc)
 				// SCENE 1: Low "?" (36..47, 68..79), 5-block row (68..127, 68..79), High "?" (92..103, 34..45)
@@ -339,13 +380,24 @@ function is_solid;
 endfunction
 
 // =========================================================================
-// BI-DIRECTIONAL WALLS, UNDERSIDE HEAD-BONK, FLOOR HEIGHT & FLAGPOLE WIN
+// BI-DIRECTIONAL WALLS, UNDERSIDE HEAD-BONK, FLOOR HEIGHT & COLLISIONS
 // =========================================================================
 reg [8:0] prev_mario_x;
+reg [7:0] prev_cur_vy;
 reg [7:0] screen_vx;       // Mario X in virtual coordinates (0..159)
 reg [2:0] scene_idx;
-reg [1:0] win_state;       // WIN_NONE -> WIN_CLIMB -> WIN_SLIDE -> WIN_DONE
+reg [2:0] win_state;       // WIN_NONE, WIN_CLIMB, WIN_SLIDE, WIN_DONE, DEAD_DONE
 reg [6:0] win_vy;          // Override virtual Y during flagpole climb & slide
+reg [7:0] win_frame_cnt;   // 60Hz frame counter for banner display
+
+// Goomba physics & per-scene patrol state
+reg       goomba_alive;    // 1 = active in current scene, 0 = stomped or disabled
+reg [7:0] goomba_vx;       // Goomba X in virtual coordinates (0..148)
+reg [7:0] goomba_vy;       // Goomba Y in virtual coordinates (56 on Scene 1 boxes, 92 on ground)
+reg       goomba_dir;      // 1 = walking left, 0 = walking right
+reg [3:0] goomba_anim_cnt; // Frame divider for smooth walking speed & foot flip
+
+wire walk_flip = goomba_anim_cnt[3]; // Toggle foot mirror every 8 frames (~7.5 Hz)
 
 wire signed [8:0] raw_dx  = $signed(mario_x - prev_mario_x);
 wire signed [7:0] step_vx = (raw_dx > 9'sd0) ? 8'sd1 :
@@ -401,6 +453,40 @@ always @(*) begin
 	             (feet_vy >= 8'd24);
 end
 
+// Goomba pit, box-edge & wall lookahead so he never walks off platforms or into pits
+wire goomba_on_s1_boxes = (scene_idx == 3'd0) && (goomba_vy == 8'd56);
+
+wire goomba_over_pit = !goomba_on_s1_boxes &&
+                       is_in_pit_x(scene_idx, goomba_vx + 8'd2) &&
+                       is_in_pit_x(scene_idx, goomba_vx + 8'd9);
+
+wire goomba_blocked_l = goomba_on_s1_boxes ? (goomba_vx <= 8'd68) :
+                        ((goomba_vx <= 8'd2) ||
+                         is_solid(scene_idx, goomba_vx - 8'd1, goomba_vy + 8'd8) ||
+                         is_in_pit_x(scene_idx, goomba_vx - 8'd1));
+
+wire goomba_blocked_r = goomba_on_s1_boxes ? (goomba_vx >= 8'd116) : // 116 + 12 = 128 (right edge of 68..127 boxes)
+                        ((goomba_vx >= 8'd146) ||
+                         is_solid(scene_idx, goomba_vx + 8'd12, goomba_vy + 8'd8) ||
+                         is_in_pit_x(scene_idx, goomba_vx + 8'd12));
+
+// Goomba AABB overlap with Mario's body (disabled in Scene 6 / 3'd5 and final Scene 8 / 3'd7)
+wire goomba_active = goomba_alive && (scene_idx != 3'd5) && (scene_idx != 3'd7);
+wire goomba_x_hit  = ((next_vx + BODY_R) >= (goomba_vx + 8'd1)) &&
+                     ((next_vx + BODY_L) <= (goomba_vx + 8'd10));
+wire goomba_y_hit  = (feet_vy >= (goomba_vy + 8'd2)) &&
+                     (cur_vy  <= (goomba_vy + 8'd11));
+
+// Stomp if Mario is falling downward onto the upper half of the Goomba
+wire mario_falling = (cur_vy > prev_cur_vy);
+wire goomba_stomp  = goomba_active && goomba_x_hit && goomba_y_hit &&
+                     mario_falling && (feet_vy <= (goomba_vy + 8'd6));
+wire goomba_kill   = goomba_active && goomba_x_hit && goomba_y_hit &&
+                     !goomba_stomp;
+
+// Pit fall death: Mario falls below the bottom of the screen (vy = 120)
+wire pit_fall = (feet_vy >= 8'd120);
+
 // 2. UNDERSIDE HEAD-BONK DETECTION (Prevents jumping through bottom of boxes)
 wire [7:0] hx1 = next_vx + BODY_L;
 wire [7:0] hx2 = next_vx + BODY_R;
@@ -419,11 +505,16 @@ end
 wire [7:0] fx1 = next_vx + BODY_L;
 wire [7:0] fx2 = next_vx + BODY_R;
 
+// Both left and right edges of Mario's feet must be inside the pit gap before he drops
+wire over_open_pit = is_in_pit_x(next_scene_idx, fx1) && is_in_pit_x(next_scene_idx, fx2);
+
 reg [7:0] found_surface_vy;
 reg [7:0] mario_top_vy;
 
 always @(*) begin
-	found_surface_vy = GROUND_VY; // Default: 104 (main floor)
+	// If Mario is over an open pit, drop floor below the bottom of the screen (128)
+	// Otherwise default to main ground level (104)
+	found_surface_vy = over_open_pit ? 8'd128 : GROUND_VY;
 
 	case (next_scene_idx)
 		// SCENE 1: High "?" (top=34, 92..103), Low "?" (36..47) & 5-block row (68..127, top=68)
@@ -510,58 +601,151 @@ always @(*) begin
 	endcase
 
 	mario_top_vy  = (found_surface_vy >= MARIO_H) ? (found_surface_vy - MARIO_H) : 8'd0;
-	dynamic_floor = (mario_top_vy + 8'd8) << 1; // 88 -> 192 on ground
+	dynamic_floor = (mario_top_vy + 8'd8) << 1; // 88 -> 192 on ground, 112 -> 240 in pit
 end
 
 // =========================================================================
-// SCENE PROGRESSION & FLAGPOLE WIN ANIMATION (Climb to Top -> Slide Down)
+// SCENE PROGRESSION, GOOMBA PATROL/PITS, DEATH, FLAGPOLE WIN & RESET
 // =========================================================================
 always @(posedge clk or negedge rst) begin
 	if (!rst) begin
-		prev_mario_x <= 9'd60;
-		screen_vx    <= 8'd8;
-		scene_idx    <= 3'd0;
-		win_state    <= WIN_NONE;
-		win_vy       <= 7'd88;
-	end else if (frame_tick) begin
-		prev_mario_x <= mario_x;
+		prev_mario_x    <= 9'd60;
+		prev_cur_vy     <= 8'd88;
+		screen_vx       <= 8'd8;
+		scene_idx       <= 3'd0;
+		win_state       <= WIN_NONE;
+		win_vy          <= 7'd88;
+		win_frame_cnt   <= 8'd0;
+		win_reset_pulse <= 1'b0;
+		goomba_alive    <= 1'b1;
+		goomba_vx       <= get_goomba_spawn_vx(3'd0);
+		goomba_vy       <= get_goomba_spawn_vy(3'd0);
+		goomba_dir      <= 1'b1;
+		goomba_anim_cnt <= 4'd0;
+	end else begin
+		win_reset_pulse <= 1'b0;
 
-		case (win_state)
-			WIN_NONE: begin
-				screen_vx <= next_vx;
-				scene_idx <= next_scene_idx;
-				if (pole_touch) begin
-					win_state <= WIN_CLIMB;
-					screen_vx <= 8'd72;       // Center Mario on flagpole shaft (vx: 79..80)
-					win_vy    <= cur_vy[6:0]; // Start climb from current height
+		if (frame_tick) begin
+			prev_mario_x <= mario_x;
+			prev_cur_vy  <= cur_vy;
+
+			case (win_state)
+				WIN_NONE: begin
+					screen_vx     <= next_vx;
+					scene_idx     <= next_scene_idx;
+					win_frame_cnt <= 8'd0;
+
+					// Spawn Goomba when entering a new scene (disabled in Scene 6 / 3'd5 & Scene 8 / 3'd7)
+					if (next_scene_idx != scene_idx) begin
+						goomba_alive    <= (next_scene_idx != 3'd5) && (next_scene_idx != 3'd7);
+						goomba_vx       <= get_goomba_spawn_vx(next_scene_idx);
+						goomba_vy       <= get_goomba_spawn_vy(next_scene_idx);
+						goomba_dir      <= 1'b1;
+						goomba_anim_cnt <= 4'd0;
+					end else if (goomba_stomp) begin
+						goomba_alive <= 1'b0;
+					end else if (goomba_active) begin
+						goomba_anim_cnt <= goomba_anim_cnt + 4'd1;
+
+						// If Goomba is over a pit, he falls down instead of floating across
+						if (goomba_over_pit || (!goomba_on_s1_boxes && (goomba_vy > 8'd92))) begin
+							if (goomba_vy < 8'd120)
+								goomba_vy <= goomba_vy + 8'd2;
+							else
+								goomba_alive <= 1'b0;
+						end else if (goomba_anim_cnt[1:0] == 2'b00) begin
+							// Walk 1px every 4 frames (15 px/sec) and turn around at box edges, pits, or walls
+							if (goomba_dir) begin
+								if (goomba_blocked_l)
+									goomba_dir <= 1'b0;
+								else
+									goomba_vx <= goomba_vx - 8'd1;
+							end else begin
+								if (goomba_blocked_r)
+									goomba_dir <= 1'b1;
+								else
+									goomba_vx <= goomba_vx + 8'd1;
+							end
+						end
+					end
+
+					if (goomba_kill || pit_fall) begin
+						win_state     <= DEAD_DONE;
+						win_vy        <= pit_fall ? 7'd120 : cur_vy[6:0];
+						win_frame_cnt <= 8'd0;
+					end else if (pole_touch) begin
+						win_state <= WIN_CLIMB;
+						screen_vx <= 8'd72;       // Center Mario on flagpole shaft (vx: 79..80)
+						win_vy    <= cur_vy[6:0]; // Start climb from current height
+					end
 				end
-			end
 
-			WIN_CLIMB: begin
-				screen_vx <= 8'd72;
-				if (win_vy > 7'd24) begin
-					win_vy <= win_vy - 7'd1;  // Rise smoothly to top finial (vy = 24)
-				end else begin
-					win_vy    <= 7'd24;
-					win_state <= WIN_SLIDE;
+				WIN_CLIMB: begin
+					screen_vx <= 8'd72;
+					if (win_vy > 7'd24) begin
+						win_vy <= win_vy - 7'd1;  // Rise smoothly to top finial (vy = 24)
+					end else begin
+						win_vy    <= 7'd24;
+						win_state <= WIN_SLIDE;
+					end
 				end
-			end
 
-			WIN_SLIDE: begin
-				screen_vx <= 8'd72;
-				if (win_vy < 7'd76) begin
-					win_vy <= win_vy + 7'd1;  // Slide down onto flagpole base block (feet at 92)
-				end else begin
+				WIN_SLIDE: begin
+					screen_vx <= 8'd72;
+					if (win_vy < 7'd76) begin
+						win_vy <= win_vy + 7'd1;  // Slide down onto flagpole base block (feet at 92)
+					end else begin
+						win_vy        <= 7'd76;
+						win_frame_cnt <= 8'd0;
+						win_state     <= WIN_DONE;
+					end
+				end
+
+				WIN_DONE: begin
+					screen_vx <= 8'd72;
 					win_vy    <= 7'd76;
-					win_state <= WIN_DONE;
+					// Display "YOU WIN!" banner for 180 frames (~3 seconds @ 60Hz), then reset to Scene 1
+					if (win_frame_cnt < 8'd180) begin
+						win_frame_cnt <= win_frame_cnt + 8'd1;
+					end else begin
+						win_reset_pulse <= 1'b1;
+						prev_mario_x    <= 9'd60;
+						prev_cur_vy     <= 8'd88;
+						screen_vx       <= 8'd8;
+						scene_idx       <= 3'd0;
+						win_vy          <= 7'd88;
+						win_frame_cnt   <= 8'd0;
+						goomba_alive    <= 1'b1;
+						goomba_vx       <= get_goomba_spawn_vx(3'd0);
+						goomba_vy       <= get_goomba_spawn_vy(3'd0);
+						goomba_dir      <= 1'b1;
+						win_state       <= WIN_NONE;
+					end
 				end
-			end
 
-			WIN_DONE: begin
-				screen_vx <= 8'd72;
-				win_vy    <= 7'd76;           // Hold at base of flagpole until SW[9] reset
-			end
-		endcase
+				DEAD_DONE: begin
+					// Display "GAME OVER" banner for 120 frames (~2 seconds @ 60Hz), then reset to Scene 1
+					if (win_frame_cnt < 8'd120) begin
+						win_frame_cnt <= win_frame_cnt + 8'd1;
+					end else begin
+						win_reset_pulse <= 1'b1;
+						prev_mario_x    <= 9'd60;
+						prev_cur_vy     <= 8'd88;
+						screen_vx       <= 8'd8;
+						scene_idx       <= 3'd0;
+						win_vy          <= 7'd88;
+						win_frame_cnt   <= 8'd0;
+						goomba_alive    <= 1'b1;
+						goomba_vx       <= get_goomba_spawn_vx(3'd0);
+						goomba_vy       <= get_goomba_spawn_vy(3'd0);
+						goomba_dir      <= 1'b1;
+						win_state       <= WIN_NONE;
+					end
+				end
+
+				default: win_state <= WIN_NONE;
+			endcase
+		end
 	end
 end
 
@@ -575,7 +759,7 @@ wire [23:0] scene1_color, scene2_color, scene3_color, scene4_color;
 wire [23:0] scene5_color, scene6_color, scene7_color, scene8_color;
 
 scene1 u_scene1 (.vx(vx), .vy(vy), .color(scene1_color));
-scene2 u_scene2 (.vx(vx), .vy(vy), .color(scene2_color));
+scene2_v2 u_scene2 (.vx(vx), .vy(vy), .color(scene2_color));
 scene3 u_scene3 (.vx(vx), .vy(vy), .color(scene3_color));
 scene4 u_scene4 (.vx(vx), .vy(vy), .color(scene4_color));
 scene5 u_scene5 (.vx(vx), .vy(vy), .color(scene5_color));
@@ -598,7 +782,7 @@ always @(*) begin
 end
 
 // =========================================================================
-// MARIO & 25%-SHRUNK GOOMBA (12x12) SPRITE ROM LOOKUPS
+// MARIO & NATIVE 12x12 GOOMBA SPRITE ROM LOOKUPS
 // =========================================================================
 wire [7:0] mario_vx = screen_vx;
 wire [6:0] mario_vy = (win_state != WIN_NONE) ? win_vy : cur_vy[6:0];
@@ -617,49 +801,26 @@ wire [3:0] rel_y = diff_y[3:0];
 wire [3:0] rom_x = mario_dir ? ~rel_x : rel_x;
 
 wire [3:0] mario_color;
-mario_sprite_rom_inline u_mario_rom (
+mario_sprite_rom u_mario_rom (
 	.frame_id ({2'b00, mario_dir}),
 	.row (rel_y),
 	.col (rom_x),
 	.color_idx (mario_color)
 );
 
-// Goomba shrunk by 25%: 12x12 virtual bounding box sitting flush on GROUND_VY (104 - 12 = 92)
-wire [7:0] goomba_vx = goomba_x[8:1];
-wire [6:0] goomba_vy = (goomba_y[7:1] >= 7'd4) ? (goomba_y[7:1] - 7'd4) : 7'd0;
-
-wire in_goomba_box = (vx >= goomba_vx) &&
+// Goomba native 12x12 virtual bounding box
+wire in_goomba_box = goomba_active &&
+                     (vx >= goomba_vx) &&
                      (vx <  goomba_vx + GOOMBA_SZ) &&
-                     (vy >= goomba_vy) &&
-                     (vy <  goomba_vy + GOOMBA_SZ[6:0]);
+                     (vy >= goomba_vy[6:0]) &&
+                     (vy <  goomba_vy[6:0] + GOOMBA_SZ[6:0]);
 
 wire [7:0] g_diff_x = vx - goomba_vx;
-wire [6:0] g_diff_y = vy - goomba_vy;
+wire [6:0] g_diff_y = vy - goomba_vy[6:0];
 
-// Nearest-neighbor 3/4 scale map (0..11 -> 0..15) so 16x16 ROM renders cleanly at 12x12
-function [3:0] scale_12_to_16;
-	input [3:0] idx;
-	begin
-		case (idx)
-			4'd0:  scale_12_to_16 = 4'd0;
-			4'd1:  scale_12_to_16 = 4'd1;
-			4'd2:  scale_12_to_16 = 4'd3;
-			4'd3:  scale_12_to_16 = 4'd4;
-			4'd4:  scale_12_to_16 = 4'd5;
-			4'd5:  scale_12_to_16 = 4'd7;
-			4'd6:  scale_12_to_16 = 4'd8;
-			4'd7:  scale_12_to_16 = 4'd9;
-			4'd8:  scale_12_to_16 = 4'd11;
-			4'd9:  scale_12_to_16 = 4'd12;
-			4'd10: scale_12_to_16 = 4'd13;
-			default: scale_12_to_16 = 4'd15;
-		endcase
-	end
-endfunction
-
-wire [3:0] g_rel_x = scale_12_to_16(g_diff_x[3:0]);
-wire [3:0] g_rel_y = scale_12_to_16(g_diff_y[3:0]);
-wire [3:0] g_rom_x = walk_flip ? ~g_rel_x : g_rel_x;
+wire [3:0] g_rel_x = g_diff_x[3:0];
+wire [3:0] g_rel_y = g_diff_y[3:0];
+wire [3:0] g_rom_x = walk_flip ? (4'd11 - g_rel_x) : g_rel_x;
 
 wire [3:0] goomba_color;
 goomba_sprite_rom u_goomba_rom (
@@ -669,7 +830,108 @@ goomba_sprite_rom u_goomba_rom (
 );
 
 // =========================================================================
-// LAYER COMPOSITOR & RGB PALETTE (Mario -> Goomba -> Scene Background)
+// "YOU WIN!" / "GAME OVER" PIXEL BANNER OVERLAY
+// =========================================================================
+wire       banner_on     = (win_state == WIN_DONE) || (win_state == DEAD_DONE);
+wire       in_win_banner = banner_on &&
+                           (vx >= 8'd38) && (vx < 8'd122) &&
+                           (vy >= 7'd34) && (vy < 7'd50);
+
+wire       win_border    = (vx == 8'd38) || (vx == 8'd121) ||
+                           (vy == 7'd34) || (vy == 7'd49);
+
+wire [6:0] win_tx_x      = vx - 8'd44;
+wire [3:0] win_tx_y      = vy - 7'd38;
+wire [3:0] win_char_idx  = win_tx_x[6:3]; // Up to 9 characters ("YOU WIN!" / "GAME OVER")
+wire [2:0] win_cx        = win_tx_x[2:0];
+wire [2:0] win_cy        = win_tx_y[2:0];
+
+reg win_text_on;
+always @(*) begin
+	win_text_on = 1'b0;
+	if (banner_on &&
+	    (vx >= 8'd44) && (vx < 8'd116) &&
+	    (vy >= 7'd38) && (vy < 7'd46)) begin
+		if (win_state == WIN_DONE) begin
+			// "YOU WIN!" (chars 0..7)
+			case (win_char_idx)
+				4'd0: // 'Y'
+					win_text_on = ((win_cy < 3'd4) && (win_cx == win_cy || win_cx == (3'd6 - win_cy))) ||
+					              ((win_cy >= 3'd4) && (win_cx == 3'd3));
+				4'd1: // 'O'
+					win_text_on = ((win_cy == 3'd0 || win_cy == 3'd7) && win_cx >= 3'd1 && win_cx <= 3'd5) ||
+					              ((win_cx == 3'd1 || win_cx == 3'd5) && win_cy >= 3'd1 && win_cy <= 3'd6);
+				4'd2: // 'U'
+					win_text_on = ((win_cx == 3'd1 || win_cx == 3'd5) && win_cy <= 3'd6) ||
+					              (win_cy == 3'd7 && win_cx >= 3'd2 && win_cx <= 3'd4);
+				4'd3: // ' '
+					win_text_on = 1'b0;
+				4'd4: // 'W'
+					win_text_on = (win_cx == 3'd0 || win_cx == 3'd6) ||
+					              (win_cx == 3'd3 && win_cy >= 3'd3) ||
+					              (win_cy == 3'd7 && (win_cx == 3'd1 || win_cx == 3'd2 || win_cx == 3'd4 || win_cx == 3'd5));
+				4'd5: // 'I'
+					win_text_on = ((win_cy == 3'd0 || win_cy == 3'd7) && (win_cx >= 3'd1 && win_cx <= 3'd5)) ||
+					              (win_cx == 3'd3);
+				4'd6: // 'N'
+					win_text_on = (win_cx == 3'd1 || win_cx == 3'd5) ||
+					              (win_cx == win_cy && win_cx >= 3'd1 && win_cx <= 3'd5);
+				4'd7: // '!'
+					win_text_on = (win_cx == 3'd3 && (win_cy <= 3'd4 || win_cy == 3'd6 || win_cy == 3'd7));
+				default: win_text_on = 1'b0;
+			endcase
+		end else begin
+			// "GAME OVER" (chars 0..8)
+			case (win_char_idx)
+				4'd0: // 'G'
+					win_text_on = ((win_cy == 3'd0 || win_cy == 3'd7) && win_cx >= 3'd1 && win_cx <= 3'd5) ||
+					              (win_cx == 3'd1 && win_cy >= 3'd1 && win_cy <= 3'd6) ||
+					              (win_cx == 3'd5 && win_cy >= 3'd4 && win_cy <= 3'd6) ||
+					              (win_cy == 3'd4 && win_cx >= 3'd3 && win_cx <= 3'd5);
+				4'd1: // 'A'
+					win_text_on = (win_cy == 3'd0 && win_cx >= 3'd2 && win_cx <= 3'd4) ||
+					              ((win_cx == 3'd1 || win_cx == 3'd5) && win_cy >= 3'd1) ||
+					              (win_cy == 3'd4 && win_cx >= 3'd1 && win_cx <= 3'd5);
+				4'd2: // 'M'
+					win_text_on = (win_cx == 3'd0 || win_cx == 3'd6) ||
+					              (win_cy == 3'd1 && (win_cx == 3'd1 || win_cx == 3'd5)) ||
+					              (win_cy == 3'd2 && (win_cx == 3'd2 || win_cx == 3'd4)) ||
+					              (win_cy == 3'd3 && win_cx == 3'd3);
+				4'd3: // 'E'
+					win_text_on = (win_cx == 3'd1) ||
+					              ((win_cy == 3'd0 || win_cy == 3'd7) && win_cx >= 3'd1 && win_cx <= 3'd5) ||
+					              (win_cy == 3'd3 && win_cx >= 3'd1 && win_cx <= 3'd4);
+				4'd4: // ' '
+					win_text_on = 1'b0;
+				4'd5: // 'O'
+					win_text_on = ((win_cy == 3'd0 || win_cy == 3'd7) && win_cx >= 3'd1 && win_cx <= 3'd5) ||
+					              ((win_cx == 3'd1 || win_cx == 3'd5) && win_cy >= 3'd1 && win_cy <= 3'd6);
+				4'd6: // 'V'
+					win_text_on = ((win_cx == 3'd1 || win_cx == 3'd5) && win_cy <= 3'd4) ||
+					              ((win_cx == 3'd2 || win_cx == 3'd4) && (win_cy == 3'd5 || win_cy == 3'd6)) ||
+					              (win_cx == 3'd3 && win_cy == 3'd7);
+				4'd7: // 'E'
+					win_text_on = (win_cx == 3'd1) ||
+					              ((win_cy == 3'd0 || win_cy == 3'd7) && win_cx >= 3'd1 && win_cx <= 3'd5) ||
+					              (win_cy == 3'd3 && win_cx >= 3'd1 && win_cx <= 3'd4);
+				4'd8: // 'R'
+					win_text_on = (win_cx == 3'd1) ||
+					              ((win_cy == 3'd0 || win_cy == 3'd3) && win_cx >= 3'd1 && win_cx <= 3'd4) ||
+					              (win_cx == 3'd5 && (win_cy == 3'd1 || win_cy == 3'd2)) ||
+					              (win_cx == win_cy && win_cy >= 3'd4);
+				default: win_text_on = 1'b0;
+			endcase
+		end
+	end
+end
+
+wire [23:0] banner_text_color = (win_state == WIN_DONE) ? 24'hFC9838 : 24'hD82800; // Gold vs Red
+wire [23:0] win_banner_rgb    = win_border  ? 24'hFCFCFC :
+                                win_text_on ? banner_text_color :
+                                              24'h000000;
+
+// =========================================================================
+// LAYER COMPOSITOR & RGB PALETTE (Banner -> Mario -> Goomba -> Scene)
 // =========================================================================
 wire draw_mario  = in_box && (mario_color != 4'h0);
 wire draw_goomba = in_goomba_box && (goomba_color != 4'h0);
@@ -682,11 +944,14 @@ always @(*) begin
 		4'h1: sprite_rgb = 24'hD82800; // Mario Red / Goomba Cap
 		4'h2: sprite_rgb = 24'hFC9838; // Skin / Peach
 		4'h3: sprite_rgb = 24'h887000; // Hair / Boots / Goomba Feet Brown
+		4'h4: sprite_rgb = 24'hFCFCFC; // White eye sclera
 		default: sprite_rgb = 24'h5C94FC;
 	endcase
 end
 
-wire [23:0] final_rgb = (draw_mario || draw_goomba) ? sprite_rgb : scene_rgb;
+wire [23:0] final_rgb = in_win_banner               ? win_banner_rgb :
+                        (draw_mario || draw_goomba) ? sprite_rgb     :
+                                                      scene_rgb;
 
 // =========================================================================
 // WRITE TO FRAME BUFFER (Only during !active_pixels to prevent scanline lines)
@@ -744,7 +1009,7 @@ always @(posedge clk or negedge rst) begin
 	end
 end
 
-// LEDR[9:7] shows current scene (0..7), LEDR[6] shows flagpole win, LEDR[5:0] shows write address
+// LEDR[9:7] shows current scene (0..7), LEDR[6] shows flagpole win/death, LEDR[5:0] shows write address
 assign LEDR = {scene_idx, (win_state != WIN_NONE), the_vga_draw_frame_write_mem_address[5:0]};
 
 endmodule
