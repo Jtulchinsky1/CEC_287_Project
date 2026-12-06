@@ -1,5 +1,5 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Sat Dec  5 20:17:09 2026
+Sat Dec  5 20:27:24 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -109,7 +109,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Sat Dec  5 20:17:09 2026          ;
+; Analysis & Synthesis Status     ; Successful - Sat Dec  5 20:27:24 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
@@ -236,7 +236,8 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 5            ;   0.0%      ;
 ;     Processor 6            ;   0.0%      ;
 ;     Processor 7            ;   0.0%      ;
-;     Processors 8-16        ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -1841,7 +1842,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Sat Dec  5 20:17:00 2026
+    Info: Processing started: Sat Dec  5 20:27:15 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file movement_fsm.v
@@ -1976,8 +1977,8 @@ Info (21057): Implemented 2356 device resources after synthesis - the final reso
     Info (21061): Implemented 1986 logic cells
     Info (21064): Implemented 288 RAM segments
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 44 warnings
-    Info: Peak virtual memory: 4940 megabytes
-    Info: Processing ended: Sat Dec  5 20:17:09 2026
+    Info: Peak virtual memory: 4932 megabytes
+    Info: Processing ended: Sat Dec  5 20:27:24 2026
     Info: Elapsed time: 00:00:09
     Info: Total CPU time (on all processors): 00:00:15
 
