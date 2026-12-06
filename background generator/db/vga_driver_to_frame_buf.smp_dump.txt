@@ -5,6 +5,12 @@ wr_state.WR_SETUP 0 0 0
 wr_state.WR_PULSE 1 0 1 
 wr_state.WR_HOLD 1 1 0 
 
+State Machine - |vga_driver_to_frame_buf|enemy_movement_fsm:u_goomba|S
+Name S.START S.PATROL_RIGHT S.PATROL_LEFT 
+S.START 0 0 0 
+S.PATROL_LEFT 1 0 1 
+S.PATROL_RIGHT 1 1 0 
+
 State Machine - |vga_driver_to_frame_buf|movement_fsm:movement|S
 Name S.FALL_L S.FALL_R S.FALL S.JUMP_L S.JUMP_R S.JUMP S.LEFT S.RIGHT S.IDLE S.START 
 S.START 0 0 0 0 0 0 0 0 0 0 

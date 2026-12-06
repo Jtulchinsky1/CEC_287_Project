@@ -202,7 +202,7 @@ reg flag1;
 reg flag2;
 
 // =========================================================================
-// 60Hz FRAME TICK & MARIO MOVEMENT FSM (With Dynamic floor & head_bonk)
+// 60Hz FRAME TICK, MARIO MOVEMENT FSM & GOOMBA MOVEMENT FSM
 // =========================================================================
 reg frame_done_check;
 always @(posedge clk or negedge rst) begin
@@ -231,6 +231,19 @@ movement_fsm movement(
 	.mario_y(mario_y),
 	.left(left),
 	.frame(frame)
+);
+
+wire [8:0] goomba_x;
+wire [7:0] goomba_y;
+wire       walk_flip;
+
+enemy_movement_fsm u_goomba (
+	.clk        (clk),
+	.rst        (rst),
+	.frame_tick (frame_tick),
+	.goomba_x   (goomba_x),
+	.goomba_y   (goomba_y),
+	.walk_flip  (walk_flip)
 );
 
 // =========================================================================
@@ -381,7 +394,6 @@ always @(*) begin
 end
 
 // 2. UNDERSIDE HEAD-BONK DETECTION (Prevents jumping through bottom of boxes)
-// Checks 1..3 pixels above Mario's head (cur_vy + 1) across his body width.
 wire [7:0] hx1 = next_vx + BODY_L;
 wire [7:0] hx2 = next_vx + BODY_R;
 
@@ -395,8 +407,7 @@ always @(*) begin
 	end
 end
 
-// 3. TOP-SURFACE FLOOR LOOKUP (Exact same BODY_L..BODY_R span as wall checks!)
-// Only activates when feet_vy <= top_y (never snaps Mario upward from below).
+// 3. TOP-SURFACE FLOOR LOOKUP (Exact same BODY_L..BODY_R span as wall checks)
 wire [7:0] fx1 = next_vx + BODY_L;
 wire [7:0] fx2 = next_vx + BODY_R;
 
@@ -545,7 +556,7 @@ always @(*) begin
 end
 
 // =========================================================================
-// MARIO COORDINATES & ORIGINAL 16x16 SPRITE ROM LOOKUP
+// MARIO & GOOMBA COORDINATES & 16x16 SPRITE ROM LOOKUPS
 // =========================================================================
 wire [7:0] mario_vx = screen_vx;
 wire [6:0] mario_vy = cur_vy[6:0];
@@ -570,19 +581,48 @@ mario_sprite_rom_inline u_mario_rom (
 	.color_idx (mario_color)
 );
 
-wire draw_mario = in_box && (mario_color != 4'h0);
+// Goomba virtual coordinates (scaled from 320x240 logical space to 160x120)
+wire [7:0] goomba_vx = goomba_x[8:1];
+wire [6:0] goomba_vy = (goomba_y[7:1] >= 7'd8) ? (goomba_y[7:1] - 7'd8) : 7'd0;
 
-reg [23:0] mario_rgb;
+wire in_goomba_box = (vx >= goomba_vx) &&
+                     (vx <  goomba_vx + 8'd16) &&
+                     (vy >= goomba_vy) &&
+                     (vy <  goomba_vy + 7'd16);
+
+wire [7:0] g_diff_x = vx - goomba_vx;
+wire [6:0] g_diff_y = vy - goomba_vy;
+
+wire [3:0] g_rel_x = g_diff_x[3:0];
+wire [3:0] g_rel_y = g_diff_y[3:0];
+wire [3:0] g_rom_x = walk_flip ? ~g_rel_x : g_rel_x;
+
+wire [3:0] goomba_color;
+goomba_sprite_rom u_goomba_rom (
+	.row      (g_rel_y),
+	.col      (g_rom_x),
+	.color_id (goomba_color)
+);
+
+// =========================================================================
+// LAYER COMPOSITOR & RGB PALETTE (Mario -> Goomba -> Scene Background)
+// =========================================================================
+wire draw_mario  = in_box && (mario_color != 4'h0);
+wire draw_goomba = in_goomba_box && (goomba_color != 4'h0);
+
+wire [3:0] active_sprite_color = draw_mario ? mario_color : goomba_color;
+
+reg [23:0] sprite_rgb;
 always @(*) begin
-	case (mario_color)
-		4'h1: mario_rgb = 24'hD82800; // Mario Red
-		4'h2: mario_rgb = 24'hFC9838; // Skin / Peach
-		4'h3: mario_rgb = 24'h887000; // Hair / Boots Brown
-		default: mario_rgb = 24'h5C94FC;
+	case (active_sprite_color)
+		4'h1: sprite_rgb = 24'hD82800; // Mario Red / Goomba Cap
+		4'h2: sprite_rgb = 24'hFC9838; // Skin / Peach
+		4'h3: sprite_rgb = 24'h887000; // Hair / Boots / Goomba Feet Brown
+		default: sprite_rgb = 24'h5C94FC;
 	endcase
 end
 
-wire [23:0] final_rgb = draw_mario ? mario_rgb : scene_rgb;
+wire [23:0] final_rgb = (draw_mario || draw_goomba) ? sprite_rgb : scene_rgb;
 
 // =========================================================================
 // WRITE TO FRAME BUFFER (Only during !active_pixels to prevent scanline lines)
