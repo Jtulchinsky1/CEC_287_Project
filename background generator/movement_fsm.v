@@ -233,7 +233,7 @@ always @(posedge clk or negedge rst) begin
 				IDLE: begin
 					mario_y <= floor;
 					if(jump_btn) begin
-						velocity <= 8'd9;
+						velocity <= 8'd13;
 						gravity <= 1'b0;
 					end
 					else begin
@@ -249,7 +249,7 @@ always @(posedge clk or negedge rst) begin
 					mario_x <= mario_x + 9'd2;
 					
 					if(jump_btn) begin
-						velocity <= 8'd9;
+						velocity <= 8'd13;
 						gravity <= 8'd0;
 					end
 					else begin
@@ -265,7 +265,7 @@ always @(posedge clk or negedge rst) begin
 					mario_x <= mario_x - 9'd2;
 
 					if (jump_btn) begin
-						velocity <= 8'd9;
+						velocity <= 8'd13;
 						gravity <= 1'b0;
 					end
 					else begin

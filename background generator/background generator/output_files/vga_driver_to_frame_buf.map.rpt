@@ -1,0 +1,252 @@
+Analysis & Synthesis report for vga_driver_to_frame_buf
+Thu Dec  3 11:26:28 2026
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Messages
+  6. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2024  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++-----------------------------+------------------------------------------------+
+; Analysis & Synthesis Status ; Failed - Thu Dec  3 11:26:28 2026              ;
+; Quartus Prime Version       ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
+; Revision Name               ; vga_driver_to_frame_buf                        ;
+; Top-level Entity Name       ; vga_driver_to_frame_buf                        ;
+; Family                      ; Cyclone V                                      ;
+; Logic utilization (in ALMs) ; N/A until Partition Merge                      ;
+; Total registers             ; N/A until Partition Merge                      ;
+; Total pins                  ; N/A until Partition Merge                      ;
+; Total virtual pins          ; N/A until Partition Merge                      ;
+; Total block memory bits     ; N/A until Partition Merge                      ;
+; Total PLLs                  ; N/A until Partition Merge                      ;
+; Total DLLs                  ; N/A until Partition Merge                      ;
++-----------------------------+------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                                       ;
++---------------------------------------------------------------------------------+-------------------------+-------------------------+
+; Option                                                                          ; Setting                 ; Default Value           ;
++---------------------------------------------------------------------------------+-------------------------+-------------------------+
+; Device                                                                          ; 5CSEMA5F31C6            ;                         ;
+; Top-level entity name                                                           ; vga_driver_to_frame_buf ; vga_driver_to_frame_buf ;
+; Family name                                                                     ; Cyclone V               ; Cyclone V               ;
+; Maximum processors allowed for parallel compilation                             ; All                     ;                         ;
+; Use smart compilation                                                           ; Off                     ; Off                     ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                      ; On                      ;
+; Enable compact report table                                                     ; Off                     ; Off                     ;
+; Restructure Multiplexers                                                        ; Auto                    ; Auto                    ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                     ; Off                     ;
+; Create Debugging Nodes for IP Cores                                             ; Off                     ; Off                     ;
+; Preserve fewer node names                                                       ; On                      ; On                      ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable                  ; Enable                  ;
+; Verilog Version                                                                 ; Verilog_2001            ; Verilog_2001            ;
+; VHDL Version                                                                    ; VHDL_1993               ; VHDL_1993               ;
+; State Machine Processing                                                        ; Auto                    ; Auto                    ;
+; Safe State Machine                                                              ; Off                     ; Off                     ;
+; Extract Verilog State Machines                                                  ; On                      ; On                      ;
+; Extract VHDL State Machines                                                     ; On                      ; On                      ;
+; Ignore Verilog initial constructs                                               ; Off                     ; Off                     ;
+; Iteration limit for constant Verilog loops                                      ; 5000                    ; 5000                    ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                     ; 250                     ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                      ; On                      ;
+; Infer RAMs from Raw Logic                                                       ; On                      ; On                      ;
+; Parallel Synthesis                                                              ; On                      ; On                      ;
+; DSP Block Balancing                                                             ; Auto                    ; Auto                    ;
+; NOT Gate Push-Back                                                              ; On                      ; On                      ;
+; Power-Up Don't Care                                                             ; On                      ; On                      ;
+; Remove Redundant Logic Cells                                                    ; Off                     ; Off                     ;
+; Remove Duplicate Registers                                                      ; On                      ; On                      ;
+; Ignore CARRY Buffers                                                            ; Off                     ; Off                     ;
+; Ignore CASCADE Buffers                                                          ; Off                     ; Off                     ;
+; Ignore GLOBAL Buffers                                                           ; Off                     ; Off                     ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                     ; Off                     ;
+; Ignore LCELL Buffers                                                            ; Off                     ; Off                     ;
+; Ignore SOFT Buffers                                                             ; On                      ; On                      ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                     ; Off                     ;
+; Optimization Technique                                                          ; Balanced                ; Balanced                ;
+; Carry Chain Length                                                              ; 70                      ; 70                      ;
+; Auto Carry Chains                                                               ; On                      ; On                      ;
+; Auto Open-Drain Pins                                                            ; On                      ; On                      ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                     ; Off                     ;
+; Auto ROM Replacement                                                            ; On                      ; On                      ;
+; Auto RAM Replacement                                                            ; On                      ; On                      ;
+; Auto DSP Block Replacement                                                      ; On                      ; On                      ;
+; Auto Shift Register Replacement                                                 ; Auto                    ; Auto                    ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto                    ; Auto                    ;
+; Auto Clock Enable Replacement                                                   ; On                      ; On                      ;
+; Strict RAM Replacement                                                          ; Off                     ; Off                     ;
+; Allow Synchronous Control Signals                                               ; On                      ; On                      ;
+; Force Use of Synchronous Clear Signals                                          ; Off                     ; Off                     ;
+; Auto Resource Sharing                                                           ; Off                     ; Off                     ;
+; Allow Any RAM Size For Recognition                                              ; Off                     ; Off                     ;
+; Allow Any ROM Size For Recognition                                              ; Off                     ; Off                     ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                     ; Off                     ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                      ; On                      ;
+; Ignore translate_off and synthesis_off directives                               ; Off                     ; Off                     ;
+; Timing-Driven Synthesis                                                         ; On                      ; On                      ;
+; Report Parameter Settings                                                       ; On                      ; On                      ;
+; Report Source Assignments                                                       ; On                      ; On                      ;
+; Report Connectivity Checks                                                      ; On                      ; On                      ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                     ; Off                     ;
+; Synchronization Register Chain Length                                           ; 3                       ; 3                       ;
+; Power Optimization During Synthesis                                             ; Normal compilation      ; Normal compilation      ;
+; HDL message level                                                               ; Level2                  ; Level2                  ;
+; Suppress Register Optimization Related Messages                                 ; Off                     ; Off                     ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000                    ; 5000                    ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000                    ; 5000                    ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                     ; 100                     ;
+; Clock MUX Protection                                                            ; On                      ; On                      ;
+; Auto Gated Clock Conversion                                                     ; Off                     ; Off                     ;
+; Block Design Naming                                                             ; Auto                    ; Auto                    ;
+; SDC constraint protection                                                       ; Off                     ; Off                     ;
+; Synthesis Effort                                                                ; Auto                    ; Auto                    ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                      ; On                      ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                     ; Off                     ;
+; Analysis & Synthesis Message Level                                              ; Medium                  ; Medium                  ;
+; Disable Register Merging Across Hierarchies                                     ; Auto                    ; Auto                    ;
+; Resource Aware Inference For Block RAM                                          ; On                      ; On                      ;
+; Automatic Parallel Synthesis                                                    ; On                      ; On                      ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                     ; Off                     ;
++---------------------------------------------------------------------------------+-------------------------+-------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 28          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
++----------------------------+-------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+    Info: Processing started: Thu Dec  3 11:26:23 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
+Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file background.v
+    Info (12023): Found entity 1: Background File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/Background.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
+    Info (12023): Found entity 1: vga_frame_driver File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame_driver.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file vga_frame.v
+    Info (12023): Found entity 1: vga_frame File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame.v Line: 40
+Info (12021): Found 2 design units, including 2 entities, in source file debounce.v
+    Info (12023): Found entity 1: debounce_switches File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/debounce.v Line: 1
+    Info (12023): Found entity 2: debounce File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/debounce.v Line: 29
+Info (12021): Found 1 design units, including 1 entities, in source file vga_driver_to_frame_buf.v
+    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file vga_driver.v
+    Info (12023): Found entity 1: vga_driver File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver.v Line: 11
+Warning (12019): Can't analyze file -- file scenes.v is missing
+Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at vga_driver_to_frame_buf.v(194): object "idx_location" assigned a value but never read File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 194
+Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 112
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/debounce.v Line: 8
+Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/debounce.v Line: 59
+Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/debounce.v Line: 95
+Info (12128): Elaborating entity "Background" for hierarchy "Background:bg_inst" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 135
+Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 161
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame_driver.v Line: 157
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame_driver.v Line: 214
+Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame_driver.v Line: 51
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame.v Line: 86
+Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame.v Line: 86
+Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame.v Line: 86
+    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
+    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
+    Info (12134): Parameter "init_file" = "image.mif"
+    Info (12134): Parameter "intended_device_family" = "Cyclone IV E"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+    Info (12134): Parameter "numwords_a" = "32768"
+    Info (12134): Parameter "operation_mode" = "SINGLE_PORT"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "power_up_uninitialized" = "FALSE"
+    Info (12134): Parameter "read_during_write_mode_port_a" = "NEW_DATA_NO_NBE_READ"
+    Info (12134): Parameter "widthad_a" = "15"
+    Info (12134): Parameter "width_a" = "24"
+    Info (12134): Parameter "width_byteena_a" = "1"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_1go1.tdf
+    Info (12023): Found entity 1: altsyncram_1go1 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/altsyncram_1go1.tdf Line: 34
+Info (12128): Elaborating entity "altsyncram_1go1" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated" File: c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Critical Warning (127003): Can't find Memory Initialization File or Hexadecimal (Intel-Format) File C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/image.mif -- setting all initial values to 0 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame.v Line: 86
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_8la.tdf
+    Info (12023): Found entity 1: decode_8la File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/decode_8la.tdf Line: 23
+Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_8la:decode3" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/altsyncram_1go1.tdf Line: 44
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_11a.tdf
+    Info (12023): Found entity 1: decode_11a File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/decode_11a.tdf Line: 23
+Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|decode_11a:rden_decode" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/altsyncram_1go1.tdf Line: 45
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_6hb.tdf
+    Info (12023): Found entity 1: mux_6hb File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/mux_6hb.tdf Line: 23
+Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_1go1:auto_generated|mux_6hb:mux2" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/db/altsyncram_1go1.tdf Line: 46
+Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_frame_driver.v Line: 139
+Error (12006): Node instance "u_scene1" instantiates undefined entity "scene1". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/Background.v Line: 20
+Error (12006): Node instance "u_scene2" instantiates undefined entity "scene2". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/Background.v Line: 21
+Error (12006): Node instance "u_scene3" instantiates undefined entity "scene3". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/Background.v Line: 22
+Error (12006): Node instance "movement" instantiates undefined entity "movement_fsm". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 226
+Error (12006): Node instance "u_scene1" instantiates undefined entity "scene1". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 487
+Error (12006): Node instance "u_scene2" instantiates undefined entity "scene2". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 488
+Error (12006): Node instance "u_scene3" instantiates undefined entity "scene3". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 489
+Error (12006): Node instance "u_scene4" instantiates undefined entity "scene4". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 490
+Error (12006): Node instance "u_scene5" instantiates undefined entity "scene5". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 491
+Error (12006): Node instance "u_scene6" instantiates undefined entity "scene6". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 492
+Error (12006): Node instance "u_scene7" instantiates undefined entity "scene7". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 493
+Error (12006): Node instance "u_scene8" instantiates undefined entity "scene8". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 494
+Error (12006): Node instance "u_mario_rom" instantiates undefined entity "mario_sprite_rom_inline". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/vga_driver_to_frame_buf.v Line: 535
+Info (144001): Generated suppressed messages file C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/output_files/vga_driver_to_frame_buf.map.smsg
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 13 errors, 3 warnings
+    Error: Peak virtual memory: 4816 megabytes
+    Error: Processing ended: Thu Dec  3 11:26:28 2026
+    Error: Elapsed time: 00:00:05
+    Error: Total CPU time (on all processors): 00:00:11
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/nelsong6/Documents/CEC_287_Project/background generator/background generator/output_files/vga_driver_to_frame_buf.map.smsg.
+
+
