@@ -1,0 +1,64 @@
+module movement(input clk,
+						input rst,
+						input mario_x,
+						input KEY[2:0])
+						
+PARAMETER  START: 1'd0;
+			  IDLE: 1'd1;
+			  RIGHT: 1'd2;
+			  LEFT: 1'd3;
+			  DEFAULT: 1'd9;
+			  
+			  
+S[2:0];
+NS[2:0];
+
+always @(posedge clk or negedge rst) begin
+	if (rst == 1'b0)
+		S <= START;
+	else
+		S <= NS;
+end
+
+
+always @(*) begin
+
+	case(S): begin 
+			
+			START: begin
+				NS = IDLE;
+			end
+			
+			IDLE:
+				if (KEY[0] == 1'b0) begin
+					NS = RIGHT;
+				end
+				else if (KEY[2] == 1'b0) begin
+					NS = LEFT;
+				end
+				else begin
+					NS = IDLE;
+				end
+			RIGHT:
+				if(KEY[0] == 1'b0) begin
+					NS = RIGHT;
+				end 
+				else begin
+					NS = IDLE;
+				end
+			LEFT: 
+				if(KEY[2] == 1'b0) begin
+					NS = LEFT;
+				end
+				else begin
+					NS = IDLE;
+				end
+			DEFAULT:
+				NS = IDLE;
+		endcase
+end
+
+always @(*)
+					
+			
+	
