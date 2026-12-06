@@ -3,6 +3,8 @@ module movement_fsm(
     input  wire       rst,
     input  wire       frame_tick,
     input  wire [2:0] KEY,
+    input  wire [7:0] floor,
+    input  wire       head_bonk,
     output reg  [8:0] mario_x,
     output reg  [7:0] mario_y,
     output reg        left,
@@ -19,8 +21,6 @@ parameter START  = 4'd0,
           FALL   = 4'd7,
           FALL_R = 4'd8,
           FALL_L = 4'd9;
-
-reg [7:0] floor = 8'd192;
 
 reg [3:0] S;
 reg [3:0] NS;
@@ -44,12 +44,14 @@ always @(*) begin
         START: NS = IDLE;
 
         IDLE: begin
-            if (jump_btn && right_btn)
+            if (jump_btn && right_btn && mario_y >= floor)
                 NS = JUMP_R;
-            else if (jump_btn && left_btn)
+            else if (jump_btn && left_btn && mario_y >= floor)
                 NS = JUMP_L;
-            else if (jump_btn)
+            else if (jump_btn && mario_y >= floor)
                 NS = JUMP;
+            else if (mario_y < floor)
+                NS = FALL;
             else if (right_btn)
                 NS = RIGHT;
             else if (left_btn)
@@ -59,12 +61,14 @@ always @(*) begin
         end
 
         RIGHT: begin
-            if (jump_btn && right_btn)
+            if (jump_btn && right_btn && mario_y >= floor)
                 NS = JUMP_R;
-            else if (jump_btn && left_btn)
+            else if (jump_btn && left_btn && mario_y >= floor)
                 NS = JUMP_L;
-            else if (jump_btn)
+            else if (jump_btn && mario_y >= floor)
                 NS = JUMP;
+            else if (mario_y < floor)
+                NS = FALL_R;
             else if (right_btn)
                 NS = RIGHT;
             else if (left_btn)
@@ -74,12 +78,14 @@ always @(*) begin
         end
 
         LEFT: begin
-            if (jump_btn && left_btn)
+            if (jump_btn && left_btn && mario_y >= floor)
                 NS = JUMP_L;
-            else if (jump_btn && right_btn)
+            else if (jump_btn && right_btn && mario_y >= floor)
                 NS = JUMP_R;
-            else if (jump_btn)
+            else if (jump_btn && mario_y >= floor)
                 NS = JUMP;
+            else if (mario_y < floor)
+                NS = FALL_L;
             else if (left_btn)
                 NS = LEFT;
             else if (right_btn)
@@ -89,7 +95,7 @@ always @(*) begin
         end
 
         JUMP, JUMP_R, JUMP_L: begin
-            if (velocity == 8'd0 || !jump_btn) begin
+            if (head_bonk || velocity == 8'd0 || !jump_btn) begin
                 if (right_btn)
                     NS = FALL_R;
                 else if (left_btn)
@@ -132,7 +138,7 @@ end
 always @(posedge clk or negedge rst) begin
     if (rst == 1'b0) begin
         mario_x  <= 9'd60;
-        mario_y  <= floor;
+        mario_y  <= 8'd192;
         left     <= 1'b0;
         frame    <= 3'd0;
         velocity <= 8'd0;
@@ -142,7 +148,7 @@ always @(posedge clk or negedge rst) begin
         case(S)
             START: begin
                 mario_x  <= 9'd60;
-                mario_y  <= floor;
+                mario_y  <= 8'd192;
                 left     <= 1'b0;
                 frame    <= 3'd0;
                 velocity <= 8'd0;
@@ -150,10 +156,13 @@ always @(posedge clk or negedge rst) begin
             end
 
             IDLE: begin
-                mario_y <= floor;
-                if (jump_btn) begin
-                    velocity <= 8'd9;
+                if (mario_y >= floor)
+                    mario_y <= floor;
+                if (jump_btn && mario_y >= floor) begin
+                    velocity <= 8'd8;
                     gravity  <= 1'b0;
+                end else if (mario_y < floor) begin
+                    velocity <= 8'd2;
                 end else begin
                     velocity <= 8'd0;
                 end
@@ -162,10 +171,13 @@ always @(posedge clk or negedge rst) begin
             RIGHT: begin
                 left    <= 1'b0;
                 mario_x <= mario_x + 9'd2;
-                mario_y <= floor;
-                if (jump_btn) begin
-                    velocity <= 8'd9;
+                if (mario_y >= floor)
+                    mario_y <= floor;
+                if (jump_btn && mario_y >= floor) begin
+                    velocity <= 8'd8;
                     gravity  <= 1'b0;
+                end else if (mario_y < floor) begin
+                    velocity <= 8'd2;
                 end else begin
                     velocity <= 8'd0;
                 end
@@ -174,47 +186,62 @@ always @(posedge clk or negedge rst) begin
             LEFT: begin
                 left    <= 1'b1;
                 mario_x <= mario_x - 9'd2;
-                mario_y <= floor;
-                if (jump_btn) begin
-                    velocity <= 8'd9;
+                if (mario_y >= floor)
+                    mario_y <= floor;
+                if (jump_btn && mario_y >= floor) begin
+                    velocity <= 8'd8;
                     gravity  <= 1'b0;
+                end else if (mario_y < floor) begin
+                    velocity <= 8'd2;
                 end else begin
                     velocity <= 8'd0;
                 end
             end
 
             JUMP: begin
-                if (mario_y > velocity)
-                    mario_y <= mario_y - velocity;
-                else
-                    mario_y <= 8'd0;
+                if (head_bonk) begin
+                    velocity <= 8'd0;
+                end else begin
+                    if (mario_y > velocity)
+                        mario_y <= mario_y - velocity;
+                    else
+                        mario_y <= 8'd0;
 
-                if (gravity && velocity > 8'd0)
-                    velocity <= velocity - 8'd1;
+                    if (gravity && velocity > 8'd0)
+                        velocity <= velocity - 8'd1;
+                end
             end
 
             JUMP_R: begin
                 left    <= 1'b0;
                 mario_x <= mario_x + 9'd2;
-                if (mario_y > velocity)
-                    mario_y <= mario_y - velocity;
-                else
-                    mario_y <= 8'd0;
+                if (head_bonk) begin
+                    velocity <= 8'd0;
+                end else begin
+                    if (mario_y > velocity)
+                        mario_y <= mario_y - velocity;
+                    else
+                        mario_y <= 8'd0;
 
-                if (gravity && velocity > 8'd0)
-                    velocity <= velocity - 8'd1;
+                    if (gravity && velocity > 8'd0)
+                        velocity <= velocity - 8'd1;
+                end
             end
 
             JUMP_L: begin
                 left    <= 1'b1;
                 mario_x <= mario_x - 9'd2;
-                if (mario_y > velocity)
-                    mario_y <= mario_y - velocity;
-                else
-                    mario_y <= 8'd0;
+                if (head_bonk) begin
+                    velocity <= 8'd0;
+                end else begin
+                    if (mario_y > velocity)
+                        mario_y <= mario_y - velocity;
+                    else
+                        mario_y <= 8'd0;
 
-                if (gravity && velocity > 8'd0)
-                    velocity <= velocity - 8'd1;
+                    if (gravity && velocity > 8'd0)
+                        velocity <= velocity - 8'd1;
+                end
             end
 
             FALL: begin
@@ -255,7 +282,8 @@ always @(posedge clk or negedge rst) begin
             end
 
             default: begin
-                mario_y  <= floor;
+                if (mario_y >= floor)
+                    mario_y <= floor;
                 velocity <= 8'd0;
             end
         endcase
