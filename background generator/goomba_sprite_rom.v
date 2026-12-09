@@ -1,30 +1,34 @@
+// This module is a ROM lookup table that stores the 12x12 pixel art for the Goomba.
+// It takes in the current row and column inside the sprite box and outputs a 4-bit color ID.
 module goomba_sprite_rom (
     input  wire [3:0] row,
     input  wire [3:0] col,
     output reg  [3:0] color_id
 );
 
-    // 12x12 Goomba: Sharp triangular cap (rows 0..6), tiny torso (row 8), feet (rows 9..11)
-    // 0 = Transparent, 1 = Red-Brown Cap, 2 = Tan Stem/Face, 3 = Dark Brown Brows/Pupils/Feet, 4 = White Eyes
+	 // Holds one 12-pixel row at a time (4 bits per pixel).
+    // 0 = clear, 1 = red-brown cap, 2 = tan body, 3 = dark brown, 4 = white eyes
     reg [47:0] row_bits;
 
+	 //sets the pattern row by row
     always @(*) begin
         case (row)
-            4'd0:  row_bits = 48'h000001100000; // Pointed triangular tip (2px)
-            4'd1:  row_bits = 48'h000011110000; // Upper triangle slope (4px)
+            4'd0:  row_bits = 48'h000001100000; // tip of head (2px)
+            4'd1:  row_bits = 48'h000011110000; // Upper part of head (4px)
             4'd2:  row_bits = 48'h000111111000; // Mid-upper slope (6px)
-            4'd3:  row_bits = 48'h001331133100; // Slanted brows along triangle edge (8px)
-            4'd4:  row_bits = 48'h011431134110; // Expanding triangle + upper eyes (10px)
-            4'd5:  row_bits = 48'h111432234111; // Wide triangle base + lower eyes (12px)
-            4'd6:  row_bits = 48'h111122221111; // Sharp flat triangle bottom edge (12px)
-            4'd7:  row_bits = 48'h000022220000; // Pinched neck (4px)
+            4'd3:  row_bits = 48'h001331133100; // Eyebrows (8px)
+            4'd4:  row_bits = 48'h011431134110; // Upper eyes (10px)
+            4'd5:  row_bits = 48'h111432234111; // lower eyes (12px)
+            4'd6:  row_bits = 48'h111122221111; // bottom edge of head (12px)
+            4'd7:  row_bits = 48'h000022220000; // neck (4px)
             4'd8:  row_bits = 48'h000022220000; // Compact torso (4px)
             4'd9:  row_bits = 48'h003322223330; // Upper feet (offset stride)
             4'd10: row_bits = 48'h033330033330; // Mid feet
-            4'd11: row_bits = 48'h003300003330; // Bottom soles (flush on surface)
+            4'd11: row_bits = 48'h003300003330; // Bottom of feet (flush on surface)
             default: row_bits = 48'h000000000000;
         endcase
 
+		  // Slices out the 4-bit color ID for the requested column (0 is leftmost, 11 is rightmost).
         case (col)
             4'd0:  color_id = row_bits[47:44];
             4'd1:  color_id = row_bits[43:40];

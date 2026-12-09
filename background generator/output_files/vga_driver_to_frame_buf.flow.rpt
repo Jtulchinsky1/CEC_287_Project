@@ -1,5 +1,5 @@
 Flow report for vga_driver_to_frame_buf
-Sun Dec  6 17:23:10 2026
+Wed Dec  9 16:55:06 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -41,7 +41,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +---------------------------------+------------------------------------------------+
-; Flow Status                     ; Successful - Sun Dec  6 17:23:04 2026          ;
+; Flow Status                     ; Successful - Wed Dec  9 16:55:00 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
@@ -68,7 +68,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+-------------------------+
 ; Option            ; Setting                 ;
 +-------------------+-------------------------+
-; Start date & time ; 12/06/2026 17:19:03     ;
+; Start date & time ; 12/09/2026 16:50:53     ;
 ; Main task         ; Compilation             ;
 ; Revision Name     ; vga_driver_to_frame_buf ;
 +-------------------+-------------------------+
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id ;
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID               ; 184978422678344.179659554312416        ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID               ; 184978422678119.179685305311536        ; --            ; --          ; --         ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --            ; --          ; --         ;
 ; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --            ; --          ; --         ;
 ; MISC_FILE                           ; vga_frame_inst.v                       ; --            ; --          ; --         ;
@@ -100,11 +100,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:11     ; 1.0                     ; 4947 MB             ; 00:00:17                           ;
-; Fitter               ; 00:03:42     ; 1.1                     ; 8016 MB             ; 00:26:50                           ;
+; Analysis & Synthesis ; 00:00:09     ; 1.0                     ; 4947 MB             ; 00:00:16                           ;
+; Fitter               ; 00:03:50     ; 1.1                     ; 8009 MB             ; 00:28:11                           ;
 ; Assembler            ; 00:00:05     ; 1.0                     ; 5267 MB             ; 00:00:05                           ;
-; Timing Analyzer      ; 00:00:05     ; 3.4                     ; 5504 MB             ; 00:00:13                           ;
-; Total                ; 00:04:03     ; --                      ; --                  ; 00:27:25                           ;
+; Timing Analyzer      ; 00:00:05     ; 3.4                     ; 5505 MB             ; 00:00:13                           ;
+; Total                ; 00:04:09     ; --                      ; --                  ; 00:28:45                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
@@ -113,10 +113,10 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+------------------+------------+------------+----------------+
 ; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
 +----------------------+------------------+------------+------------+----------------+
-; Analysis & Synthesis ; CEC-EGB267-05    ; Windows 10 ; 10.0       ; x86_64         ;
-; Fitter               ; CEC-EGB267-05    ; Windows 10 ; 10.0       ; x86_64         ;
-; Assembler            ; CEC-EGB267-05    ; Windows 10 ; 10.0       ; x86_64         ;
-; Timing Analyzer      ; CEC-EGB267-05    ; Windows 10 ; 10.0       ; x86_64         ;
+; Analysis & Synthesis ; CEC-EGB267-03    ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; CEC-EGB267-03    ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; CEC-EGB267-03    ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; CEC-EGB267-03    ; Windows 10 ; 10.0       ; x86_64         ;
 +----------------------+------------------+------------+------------+----------------+
 
 

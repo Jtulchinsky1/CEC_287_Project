@@ -1,5 +1,5 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Sun Dec  6 17:19:14 2026
+Wed Dec  9 16:51:03 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -110,7 +110,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Sun Dec  6 17:19:14 2026          ;
+; Analysis & Synthesis Status     ; Successful - Wed Dec  9 16:51:03 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
@@ -237,7 +237,8 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 5            ;   0.0%      ;
 ;     Processor 6            ;   0.0%      ;
 ;     Processor 7            ;   0.0%      ;
-;     Processors 8-16        ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -1884,7 +1885,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:05     ;
+; Top            ; 00:00:04     ;
 +----------------+--------------+
 
 
@@ -1894,7 +1895,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Sun Dec  6 17:19:03 2026
+    Info: Processing started: Wed Dec  9 16:50:53 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame.v
@@ -1904,7 +1905,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file movemen
 Info (12021): Found 1 design units, including 1 entities, in source file mario_sprite_rom.v
     Info (12023): Found entity 1: mario_sprite_rom File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/mario_sprite_rom.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file background.v
-    Info (12023): Found entity 1: Background File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/Background.v Line: 1
+    Info (12023): Found entity 1: Background File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/Background.v Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
     Info (12023): Found entity 1: vga_frame_driver File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/vga_frame_driver.v Line: 1
 Info (12021): Found 2 design units, including 2 entities, in source file debounce.v
@@ -1924,7 +1925,7 @@ Info (12021): Found 8 design units, including 8 entities, in source file scenes.
     Info (12023): Found entity 7: scene7 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 399
     Info (12023): Found entity 8: scene8 File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/scenes.v Line: 477
 Info (12021): Found 1 design units, including 1 entities, in source file goomba_sprite_rom.v
-    Info (12023): Found entity 1: goomba_sprite_rom File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/goomba_sprite_rom.v Line: 1
+    Info (12023): Found entity 1: goomba_sprite_rom File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/goomba_sprite_rom.v Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file enemy_movement_fsm.v
     Info (12023): Found entity 1: enemy_movement_fsm File: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/enemy_movement_fsm.v Line: 1
 Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
@@ -2037,8 +2038,8 @@ Info (21057): Implemented 2894 device resources after synthesis - the final reso
     Info (21064): Implemented 288 RAM segments
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 46 warnings
     Info: Peak virtual memory: 4947 megabytes
-    Info: Processing ended: Sun Dec  6 17:19:14 2026
-    Info: Elapsed time: 00:00:11
+    Info: Processing ended: Wed Dec  9 16:51:03 2026
+    Info: Elapsed time: 00:00:10
     Info: Total CPU time (on all processors): 00:00:17
 
 
