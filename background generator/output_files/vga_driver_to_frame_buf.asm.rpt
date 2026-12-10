@@ -1,5 +1,5 @@
 Assembler report for vga_driver_to_frame_buf
-Sat Dec  5 20:31:06 2026
+Wed Dec  9 16:55:00 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -10,7 +10,7 @@ Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
   2. Assembler Summary
   3. Assembler Settings
   4. Assembler Generated Files
-  5. Assembler Device Options: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.sof
+  5. Assembler Device Options: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.sof
   6. Assembler Messages
 
 
@@ -38,7 +38,7 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Sat Dec  5 20:31:06 2026 ;
+; Assembler Status      ; Successful - Wed Dec  9 16:55:00 2026 ;
 ; Revision Name         ; vga_driver_to_frame_buf               ;
 ; Top-level Entity Name ; vga_driver_to_frame_buf               ;
 ; Family                ; Cyclone V                             ;
@@ -53,23 +53,23 @@ https://fpgasoftware.intel.com/eula.
 +--------+---------+---------------+
 
 
-+------------------------------------------------------------------------------------------------------------------+
-; Assembler Generated Files                                                                                        ;
-+------------------------------------------------------------------------------------------------------------------+
-; File Name                                                                                                        ;
-+------------------------------------------------------------------------------------------------------------------+
-; C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.sof ;
-+------------------------------------------------------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------------------------+
+; Assembler Generated Files                                                                                 ;
++-----------------------------------------------------------------------------------------------------------+
+; File Name                                                                                                 ;
++-----------------------------------------------------------------------------------------------------------+
+; C:/Users/nelsong6/Documents/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.sof ;
++-----------------------------------------------------------------------------------------------------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------+
-; Assembler Device Options: C:/Users/nelsong6/Documents/GitHub/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.sof ;
-+----------------+---------------------------------------------------------------------------------------------------------------------------+
-; Option         ; Setting                                                                                                                   ;
-+----------------+---------------------------------------------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x068D95AC                                                                                                                ;
-; Checksum       ; 0x068D95AC                                                                                                                ;
-+----------------+---------------------------------------------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Assembler Device Options: C:/Users/nelsong6/Documents/CEC_287_Project/background generator/output_files/vga_driver_to_frame_buf.sof ;
++----------------+--------------------------------------------------------------------------------------------------------------------+
+; Option         ; Setting                                                                                                            ;
++----------------+--------------------------------------------------------------------------------------------------------------------+
+; JTAG usercode  ; 0x06983424                                                                                                         ;
+; Checksum       ; 0x06983424                                                                                                         ;
++----------------+--------------------------------------------------------------------------------------------------------------------+
 
 
 +--------------------+
@@ -78,12 +78,12 @@ https://fpgasoftware.intel.com/eula.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Sat Dec  5 20:31:01 2026
+    Info: Processing started: Wed Dec  9 16:54:55 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 5267 megabytes
-    Info: Processing ended: Sat Dec  5 20:31:06 2026
+    Info: Peak virtual memory: 5268 megabytes
+    Info: Processing ended: Wed Dec  9 16:55:00 2026
     Info: Elapsed time: 00:00:05
     Info: Total CPU time (on all processors): 00:00:05
 

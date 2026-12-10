@@ -38,7 +38,7 @@ LEDR[2] << the_vga_draw_frame_write_mem_address[2].DB_MAX_OUTPUT_PORT_TYPE
 LEDR[3] << the_vga_draw_frame_write_mem_address[3].DB_MAX_OUTPUT_PORT_TYPE
 LEDR[4] << the_vga_draw_frame_write_mem_address[4].DB_MAX_OUTPUT_PORT_TYPE
 LEDR[5] << the_vga_draw_frame_write_mem_address[5].DB_MAX_OUTPUT_PORT_TYPE
-LEDR[6] << flag_reached.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[6] << LEDR[6].DB_MAX_OUTPUT_PORT_TYPE
 LEDR[7] << scene_idx[0].DB_MAX_OUTPUT_PORT_TYPE
 LEDR[8] << scene_idx[1].DB_MAX_OUTPUT_PORT_TYPE
 LEDR[9] << scene_idx[2].DB_MAX_OUTPUT_PORT_TYPE
@@ -7423,7 +7423,7 @@ color[22] <= color.DB_MAX_OUTPUT_PORT_TYPE
 color[23] <= color.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|vga_driver_to_frame_buf|scene2:u_scene2
+|vga_driver_to_frame_buf|scene2_v2:u_scene2
 vx[0] => LessThan2.IN16
 vx[0] => LessThan3.IN16
 vx[0] => LessThan6.IN16
@@ -10016,7 +10016,7 @@ color[22] <= color.DB_MAX_OUTPUT_PORT_TYPE
 color[23] <= color.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|vga_driver_to_frame_buf|mario_sprite_rom_inline:u_mario_rom
+|vga_driver_to_frame_buf|mario_sprite_rom:u_mario_rom
 frame_id[0] => Decoder0.IN2
 frame_id[1] => Decoder0.IN1
 frame_id[2] => Decoder0.IN0
@@ -10044,5 +10044,31 @@ color_idx[0] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
 color_idx[1] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
 color_idx[2] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
 color_idx[3] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|vga_driver_to_frame_buf|goomba_sprite_rom:u_goomba_rom
+row[0] => Decoder1.IN3
+row[1] => Decoder0.IN2
+row[1] => Decoder1.IN2
+row[2] => Decoder0.IN1
+row[2] => Decoder1.IN1
+row[3] => Decoder0.IN0
+row[3] => Decoder1.IN0
+col[0] => Mux0.IN17
+col[0] => Mux1.IN9
+col[0] => Mux2.IN7
+col[1] => Mux0.IN16
+col[1] => Mux1.IN8
+col[1] => Mux2.IN6
+col[2] => Mux0.IN15
+col[2] => Mux1.IN7
+col[2] => Mux2.IN5
+col[3] => Mux0.IN14
+col[3] => Mux1.IN6
+col[3] => Mux2.IN4
+color_id[0] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
+color_id[1] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
+color_id[2] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+color_id[3] <= <GND>
 
 

@@ -29,4 +29,3 @@ DATE = "13:52:38  October 31, 2024"
 # Revisions
 
 PROJECT_REVISION = "vga_driver_to_frame_buf"
-PROJECT_REVISION = "vga_driver_memory_double_buf"

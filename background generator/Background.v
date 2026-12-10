@@ -1,3 +1,5 @@
+// Clears the VGA frame buffer on startup or reset by writing white (0xFFFFFF) to all 19,200 virtual pixels.
+// It takes in the clock and reset, and outputs the memory address, pixel color data, and write enable signal.
 module Background (
     input  wire        clk,
     input  wire        rst,
@@ -8,12 +10,14 @@ module Background (
 
     localparam MEMORY_SIZE = 15'd19200; // 160 * 120 virtual pixels
 
+	 //setting up state register and the four states for writing
     reg [1:0] state;
     localparam STATE_SETUP = 2'd0,
                STATE_PULSE = 2'd1,
                STATE_HOLD  = 2'd2,
                STATE_DONE  = 2'd3;
-
+	
+	 //loops through every pixel on reset and sets write_pixel to high for each pixel used
     always @(posedge clk or negedge rst) begin
         if (!rst) begin
             state       <= STATE_SETUP;
